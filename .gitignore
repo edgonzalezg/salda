@@ -1,0 +1,54 @@
+# dependencies
+node_modules/
+.pnpm-store/
+.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.import_linter_cache/
+.mypy_cache/
+.uv/
+
+# builds
+dist/
+build/
+.astro/
+apps/web/dist/
+*.egg-info/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# logs and coverage
+*.log
+coverage/
+.coverage
+htmlcov/
+playwright-report/
+test-results/
+
+# local brand sources (keep public assets only)
+apps/web/assets/brand-sources/
+
+# terraform
+infra/terraform/.terraform/
+infra/terraform/*.tfstate*
+infra/terraform/.terraform.lock.hcl
+
+# misc
+*.tmp
+*.bak
+.cache/
+.impeccable/
