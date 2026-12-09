@@ -1,0 +1,100 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@/styles/tokens/tokens.css';
+import '@/styles/base/base.css';
+import '@/styles/islands/islands.css';
+
+import ContinuousBackdrop from '@/components/organisms/ContinuousBackdrop/ContinuousBackdrop.astro';
+import SiteFooter from '@/components/organisms/SiteFooter/SiteFooter.astro';
+import SiteHeader from '@/components/organisms/SiteHeader/SiteHeader.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** marketing = landing motion; console = no Lenis/footer, quiet ink smoke */
+  chrome?: 'marketing' | 'console';
+}
+
+const {
+  title = 'Salda · Salas de cobro CoDi grupales y entre negocios',
+  description = 'Divide, compensa y salda cualquier cuenta en México por CoDi sin comisiones: salas en vivo, QR, Push al celular y links directos a cuenta.',
+  chrome = 'marketing'
+} = Astro.props;
+
+const isConsole = chrome === 'console';
+---
+
+<!doctype html>
+<html lang="es-MX" class:list={[isConsole && 'is-console']}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/salda.svg" />
+    <title>{title}</title>
+  </head>
+  <body class:list={[isConsole && 'console-body']}>
+    <ContinuousBackdrop mode={isConsole ? 'smoke' : 'animated'} />
+    {!isConsole && <SiteHeader />}
+    <main class="page-layer">
+      <slot />
+    </main>
+    {!isConsole && <SiteFooter />}
+
+    {isConsole ? null : (
+      <script>
+        import { bindSmoothAnchorLinks } from '@/features/motion/anchorNavigation/anchorNavigation';
+        import { initSmoothScroll } from '@/features/motion/lenisController/lenisController';
+        import { mountOverlayScrollbar } from '@/features/motion/overlayScrollbar/overlayScrollbar';
+        import { mountPageChoreography } from '@/features/motion/scrollChoreography/scrollChoreography';
+
+        const motion = initSmoothScroll();
+        const cleanupScrollbar = mountOverlayScrollbar(motion);
+        const cleanupChoreography = mountPageChoreography(document.body);
+        const cleanupAnchors = bindSmoothAnchorLinks();
+
+        window.addEventListener(
+          'pagehide',
+          () => {
+            cleanupAnchors();
+            cleanupChoreography();
+            cleanupScrollbar();
+            motion.destroy();
+          },
+          { once: true }
+        );
+      </script>
+    )}
+  </body>
+</html>
+
+<style is:global>
+  .page-layer {
+    position: relative;
+    z-index: 2;
+  }
+
+  html.is-console {
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  html.is-console body.console-body {
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+  }
+
+  html.is-console .page-layer {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: transparent;
+  }
+</style>
