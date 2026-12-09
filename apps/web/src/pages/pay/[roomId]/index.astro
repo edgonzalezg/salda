@@ -1,0 +1,40 @@
+---
+import { PublicRoomPayView } from '@/components/organisms/PublicRoomPayView/PublicRoomPayView';
+import RoomNotFoundCard from '@/components/organisms/RoomNotFoundCard/RoomNotFoundCard.astro';
+import { loadPublicRoom } from '@/features/rooms/loadPublicRoom/loadPublicRoom';
+import BaseLayout from '@/layouts/BaseLayout/BaseLayout.astro';
+
+const roomId = Astro.params.roomId?.trim() ?? '';
+const result = await loadPublicRoom(roomId);
+
+if (result.kind === 'not_found') {
+  Astro.response.status = 404;
+}
+
+const pageTitle =
+  result.kind === 'ready'
+    ? `Salda · ${result.room.title} (${result.room.room_id})`
+    : result.kind === 'not_found'
+      ? 'Salda · Sala no encontrada'
+      : `Salda · Sala ${roomId}`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description="Sala de cobro CoDi en vivo con QR, Push al celular y link directo a cuenta."
+>
+  <section class="public-room-section">
+    <div class="shell">
+      {result.kind === 'not_found' ? (
+        <RoomNotFoundCard roomId={roomId} />
+      ) : (
+        <PublicRoomPayView
+          client:load
+          roomId={roomId}
+          initialRoom={result.kind === 'ready' ? result.room : null}
+          initialStatus={result.gatewayStatus}
+        />
+      )}
+    </div>
+  </section>
+</BaseLayout>
