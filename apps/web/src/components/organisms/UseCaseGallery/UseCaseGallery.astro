@@ -1,0 +1,208 @@
+---
+import EyebrowBadge from '@/components/atoms/EyebrowBadge/EyebrowBadge.astro';
+import { USE_CASES } from '@/features/showcase/useCases/useCases';
+---
+
+<section id="channels" class="usecases-section" data-tour="site-usecases">
+  <div class="shell usecases-inner">
+    <div class="usecases-header" data-reveal>
+      <EyebrowBadge label="Cómo funciona" />
+      <h2 class="t-h5 usecases-title">Un solo flujo para dividir cuentas, cobrar en caja o compensar saldos</h2>
+    </div>
+
+    <div class="usecases-grid" data-reveal>
+      {USE_CASES.map((item) => (
+        <article class="usecase-cell">
+          <div class="usecase-top">
+            <div class="usecase-meta-row">
+              <span class="usecase-role">{item.role}</span>
+              <span class="usecase-metric">{item.metric}</span>
+            </div>
+            <h3 class="usecase-title">{item.title}</h3>
+            <p class="usecase-caption">{item.caption}</p>
+          </div>
+
+          <button
+            type="button"
+            class="usecase-link"
+            aria-label={`Probar ${item.title} en la demo`}
+            data-usecase-tab={item.workbenchTab}
+            data-usecase-channel={item.channel}
+            data-usecase-preset={item.presetIndex !== undefined ? String(item.presetIndex) : undefined}
+            data-usecase-scenario={item.scenarioId}
+          >
+            <span>Probar en la demo</span>
+          </button>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import type { PaymentChannel } from '@/features/payments/types/types';
+  import { buildAppPath } from '@/features/showcase/appLaunch/appLaunch';
+  import type { WorkbenchLaunchDetail } from '@/features/showcase/workbenchEvents/workbenchEvents';
+
+  const VALID_TABS = new Set<WorkbenchLaunchDetail['tab']>([
+    'rooms',
+    'settlements',
+    'direct',
+    'webhooks'
+  ]);
+  const VALID_CHANNELS = new Set<PaymentChannel>(['codi_qr', 'codi_push', 'payment_link']);
+
+  document.querySelectorAll<HTMLButtonElement>('[data-usecase-tab]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const rawTab = button.dataset.usecaseTab as WorkbenchLaunchDetail['tab'] | undefined;
+      if (!rawTab || !VALID_TABS.has(rawTab)) return;
+
+      const detail: WorkbenchLaunchDetail = { tab: rawTab };
+      const rawChannel = button.dataset.usecaseChannel as PaymentChannel | undefined;
+      if (rawChannel && VALID_CHANNELS.has(rawChannel)) {
+        detail.channel = rawChannel;
+      }
+      if (button.dataset.usecasePreset !== undefined) {
+        const parsed = Number.parseInt(button.dataset.usecasePreset, 10);
+        if (!Number.isNaN(parsed)) {
+          detail.presetIndex = parsed;
+        }
+      }
+      if (button.dataset.usecaseScenario) {
+        detail.scenarioId = button.dataset.usecaseScenario;
+      }
+
+      window.location.assign(buildAppPath(detail));
+    });
+  });
+</script>
+
+<style>
+  .usecases-section {
+    position: relative;
+    padding-block: clamp(4.5rem, 8vw, 7rem);
+    background: transparent;
+    overflow: clip;
+  }
+
+  .usecases-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .usecases-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+    max-width: 620px;
+  }
+
+  .usecases-title {
+    text-wrap: balance;
+    letter-spacing: -0.026em;
+  }
+
+  .usecases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background:
+      linear-gradient(160deg, rgba(245, 73, 0, 0.08) 0%, transparent 38%),
+      var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    box-shadow: var(--glass-shadow);
+  }
+
+  .usecase-cell {
+    padding: 1.55rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.65rem;
+    border-right: 1px solid var(--glass-border);
+    transition: background-color 160ms var(--ease-out);
+  }
+
+  .usecase-cell:last-child {
+    border-right: none;
+  }
+
+  .usecase-cell:hover {
+    background: rgba(255, 196, 150, 0.04);
+  }
+
+  .usecase-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .usecase-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .usecase-role {
+    font-size: var(--text-13);
+    color: var(--ink-gray-60);
+    font-weight: 500;
+  }
+
+  .usecase-metric {
+    font-size: var(--text-12);
+    color: var(--orange-soft, #ff7a3d);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .usecase-title {
+    font-size: var(--text-20);
+    font-weight: 650;
+    line-height: 1.22;
+    color: var(--ink-white);
+    letter-spacing: -0.022em;
+  }
+
+  .usecase-caption {
+    font-size: var(--text-14);
+    color: var(--ink-gray-60);
+    line-height: 1.55;
+  }
+
+  .usecase-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--text-14);
+    font-weight: 600;
+    color: var(--ink-white);
+    align-self: flex-start;
+    transition: color 150ms var(--ease-out);
+  }
+
+  .usecase-link:hover {
+    color: var(--orange);
+  }
+
+  @media (max-width: 920px) {
+    .usecases-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .usecase-cell {
+      border-right: none;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .usecase-cell:last-child {
+      border-bottom: none;
+    }
+  }
+</style>
