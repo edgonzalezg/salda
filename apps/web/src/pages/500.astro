@@ -1,0 +1,32 @@
+---
+import ErrorStatusPage from '@/components/organisms/ErrorStatusPage/ErrorStatusPage.astro';
+import BaseLayout from '@/layouts/BaseLayout/BaseLayout.astro';
+
+interface Props {
+  error: unknown;
+}
+
+const { error } = Astro.props;
+const isDev = import.meta.env.DEV;
+const detail =
+  isDev && error instanceof Error
+    ? error.message
+    : 'Hubo un fallo al renderizar esta vista. Reintenta en un momento o entra a la consola.';
+
+Astro.response.status = 500;
+---
+
+<BaseLayout
+  title="500 · Error del servidor · Salda"
+  description="Salda no pudo completar esta solicitud."
+>
+  <ErrorStatusPage
+    code={500}
+    title="Error del servidor"
+    description={detail}
+    primaryHref="/app"
+    primaryLabel="Abrir consola"
+    secondaryHref="/"
+    secondaryLabel="Inicio"
+  />
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+import PillButton from '@/components/atoms/PillButton/PillButton.astro';
+
+interface Props {
+  code: number;
+  title: string;
+  description: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const {
+  code,
+  title,
+  description,
+  primaryHref = '/app',
+  primaryLabel = 'Abrir consola',
+  secondaryHref = '/',
+  secondaryLabel = 'Inicio'
+} = Astro.props;
+---
+
+<section class="error-status" aria-labelledby="error-status-title">
+  <div class="shell error-status__shell">
+    <p class="error-status__code t-mono" aria-hidden="true">{code}</p>
+    <h1 id="error-status-title" class="t-h1 error-status__title">{title}</h1>
+    <p class="t-18 error-status__lead">{description}</p>
+    <div class="error-status__actions">
+      <PillButton href={primaryHref} label={primaryLabel} variant="orange" />
+      <PillButton href={secondaryHref} label={secondaryLabel} variant="ghost" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .error-status {
+    min-height: 70vh;
+    display: grid;
+    place-items: center;
+    padding: clamp(2rem, 6vw, 4rem) 0;
+  }
+
+  .error-status__shell {
+    max-width: 36rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .error-status__code {
+    margin: 0;
+    font-size: clamp(3.5rem, 2rem + 6vw, 5.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--orange);
+    font-weight: 500;
+  }
+
+  .error-status__title {
+    margin: 0.35rem 0 0;
+  }
+
+  .error-status__lead {
+    margin: 0;
+    color: var(--ink-gray-80);
+    max-width: 34ch;
+  }
+
+  .error-status__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.65rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .error-status__shell {
+      animation: error-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+
+  @keyframes error-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.55rem);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+</style>

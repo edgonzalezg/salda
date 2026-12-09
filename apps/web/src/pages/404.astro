@@ -1,0 +1,19 @@
+---
+export const prerender = true;
+
+import ErrorStatusPage from '@/components/organisms/ErrorStatusPage/ErrorStatusPage.astro';
+import BaseLayout from '@/layouts/BaseLayout/BaseLayout.astro';
+
+Astro.response.status = 404;
+---
+
+<BaseLayout
+  title="404 · Página no encontrada · Salda"
+  description="La ruta solicitada no existe en Salda."
+>
+  <ErrorStatusPage
+    code={404}
+    title="Página no encontrada"
+    description="Esa ruta no forma parte de Salda. Vuelve al inicio o abre la consola para operar cobros CoDi."
+  />
+</BaseLayout>
