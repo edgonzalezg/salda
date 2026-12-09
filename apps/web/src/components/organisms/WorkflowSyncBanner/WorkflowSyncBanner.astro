@@ -1,0 +1,203 @@
+---
+import PillButton from '@/components/atoms/PillButton/PillButton.astro';
+import ProtocolNodeGrid from '@/components/molecules/ProtocolNodeGrid/ProtocolNodeGrid.astro';
+---
+
+<section id="trust" class="workflow-section" data-tour="site-codi">
+  <div class="shell">
+    <div class="workflow-layout" data-reveal>
+      <div class="workflow-copy">
+        <p class="workflow-kicker">CoDi · Banxico</p>
+        <h2 class="t-h5 workflow-title">Cobrar por CoDi</h2>
+        <p class="workflow-subtitle">Sin intermediarios ni retenciones</p>
+        <p class="workflow-body">
+          Cada transferencia viaja directo del banco de quien paga a la cuenta destino en segundos.
+          Salda nunca retiene tu dinero ni almacena datos bancarios sensibles.
+        </p>
+
+        <ul class="workflow-specs" aria-label="Garantías del servicio">
+          <li>0% comisión CoDi</li>
+          <li>Liquidación 24/7</li>
+          <li>Cero custodia</li>
+        </ul>
+
+        <div class="workflow-action">
+          <PillButton variant="orange" label="Abrir consola" href="/app" />
+          <PillButton variant="link" label="Aviso de privacidad" href="/privacy" />
+        </div>
+      </div>
+
+      <div class="workflow-visual" aria-label="Canales de cobro">
+        <p class="workflow-visual-kicker">Red de cobro</p>
+        <strong class="workflow-visual-title">Canales listos</strong>
+        <ProtocolNodeGrid />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .workflow-section {
+    padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+    background: transparent;
+  }
+
+  .workflow-layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: stretch;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-surface);
+    background:
+      linear-gradient(145deg, rgba(245, 73, 0, 0.1) 0%, transparent 42%),
+      var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+  }
+
+  .workflow-layout::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 220, 180, 0.35), transparent);
+    pointer-events: none;
+  }
+
+  .workflow-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+
+  .workflow-kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-12);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  .workflow-title {
+    margin: 0;
+    max-width: 12ch;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .workflow-subtitle {
+    margin: 0;
+    font-size: var(--text-18);
+    font-weight: 550;
+    color: var(--ink-gray-80);
+    letter-spacing: -0.015em;
+    max-width: 28ch;
+  }
+
+  .workflow-body {
+    margin: 0.2rem 0 0;
+    font-size: var(--text-15);
+    color: var(--ink-gray-60);
+    line-height: 1.62;
+    max-width: 46ch;
+  }
+
+  .workflow-specs {
+    list-style: none;
+    margin: 0.55rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.1rem;
+  }
+
+  .workflow-specs li {
+    position: relative;
+    padding-left: 0.85rem;
+    font-size: var(--text-13);
+    font-weight: 550;
+    color: var(--ink-gray-80);
+  }
+
+  .workflow-specs li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 1px;
+    background: var(--orange);
+  }
+
+  .workflow-action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.1rem;
+    margin-top: 0.85rem;
+  }
+
+  .workflow-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100%;
+    padding-left: clamp(0.5rem, 2vw, 1.25rem);
+    border-left: 1px solid var(--glass-border);
+  }
+
+  .workflow-visual-kicker {
+    margin: 0 0 0.2rem;
+    padding-inline: var(--space-6, 1.25rem);
+    font-family: var(--font-mono);
+    font-size: var(--text-12);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-gray-50);
+  }
+
+  .workflow-visual-title {
+    display: block;
+    margin: 0 0 0.65rem;
+    padding-inline: var(--space-6, 1.25rem);
+    font-size: var(--text-16);
+    font-weight: 650;
+    color: var(--ink-white);
+    letter-spacing: -0.02em;
+  }
+
+  .workflow-visual > :global(.x-spec-list) {
+    flex: 1;
+  }
+
+  @media (max-width: 920px) {
+    .workflow-layout {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .workflow-visual {
+      padding-left: 0;
+      border-left: none;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1.25rem;
+    }
+
+    .workflow-visual-kicker,
+    .workflow-visual-title {
+      padding-inline: 0;
+    }
+  }
+</style>
