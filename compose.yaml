@@ -24,8 +24,9 @@ services:
       context: ./infra/envoy
       dockerfile: Dockerfile
     mem_limit: 256m
-    ports:
-      - "8080:8080"
+    # No host bind: Openship edge routes to container :8080 (avoids 127.0.0.1:8080 conflicts).
+    expose:
+      - "8080"
     networks: [edge]
     depends_on:
       api:
