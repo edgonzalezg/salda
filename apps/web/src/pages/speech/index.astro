@@ -94,7 +94,6 @@ const diagrams = [
         <div class="speech-actions" data-tour="speech-actions">
           <PillButton variant="orange" label="Abrir consola" href="/app" />
           <PillButton variant="ghost" label="Inicio" href="/" />
-          <button type="button" class="speech-tour-btn" data-start-site-tour>Tour</button>
         </div>
       </header>
 
@@ -160,14 +159,6 @@ const diagrams = [
   </section>
 </BaseLayout>
 
-<script>
-  import { startSiteTour } from '@/features/showcase/siteTour/siteTour';
-
-  document.querySelectorAll<HTMLElement>('[data-start-site-tour]').forEach((button) => {
-    button.addEventListener('click', () => startSiteTour({ force: true, surface: 'speech' }));
-  });
-</script>
-
 <style>
   .speech-page {
     padding-block: clamp(6.5rem, 10vw, 8.5rem) clamp(4rem, 8vw, 6.5rem);
@@ -227,24 +218,6 @@ const diagrams = [
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 0.35rem;
-  }
-
-  .speech-tour-btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.55rem 0.95rem;
-    border: 1px solid var(--app-border-soft);
-    border-radius: var(--radius-control);
-    background: transparent;
-    color: var(--ink-gray-100);
-    font-size: var(--text-14);
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .speech-tour-btn:hover {
-    border-color: var(--app-border);
-    color: var(--ink-white);
   }
 
   .speech-beats {

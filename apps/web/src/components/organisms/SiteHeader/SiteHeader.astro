@@ -29,9 +29,6 @@ const navLinks = [
     </ul>
 
     <div class="actions">
-      <button type="button" class="repo-link" data-tour="site-tour" data-start-site-tour>
-        <span>Tour</span>
-      </button>
       <a
         class="repo-link"
         href="https://github.com/edgonzalezg/salda"
@@ -74,17 +71,8 @@ const navLinks = [
 </header>
 
 <script>
-  import { startSiteTour } from '@/features/showcase/siteTour/siteTour';
-
   const header = document.querySelector<HTMLElement>('[data-nav]');
   const menu = header?.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
-
-  document.querySelectorAll<HTMLElement>('[data-start-site-tour]').forEach((button) => {
-    button.addEventListener('click', () => startSiteTour({ force: true }));
-  });
-
-  // One contextual pass for the visible section; shell/nav tips only once.
-  window.setTimeout(() => startSiteTour(), 900);
 
   if (header) {
     const updateHeader = () => {

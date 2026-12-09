@@ -1,6 +1,5 @@
 export {
   hasCompletedConsoleTour,
   markConsoleTourDone,
-  startConsoleTour,
-  startSiteTour
+  startConsoleTour
 } from '@/features/showcase/siteTour/siteTour';
