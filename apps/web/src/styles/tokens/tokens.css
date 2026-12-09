@@ -1,0 +1,113 @@
+:root {
+  --font-heading: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Obsidian ember — warm depth, not flat Twitter black */
+  --bg-black: #090706;
+  --bg-gray-5: #0d0a08;
+  --bg-gray: #140f0c;
+  --bg-gray-10: #1a1410;
+  --bg-gray-20: #241c16;
+  --bg-gray-30: #332820;
+
+  --border-subtle: rgba(255, 196, 150, 0.12);
+  --border-outline: rgba(255, 196, 150, 0.18);
+  --border-strong: rgba(255, 196, 150, 0.28);
+
+  --ink-white: #f4eee8;
+  --ink-gray-100: #f4eee8;
+  --ink-gray-80: #d7cfc6;
+  --ink-gray-60: #a89888;
+  --ink-gray-50: #8f8174;
+  --ink-gray-light: #a89888;
+  --ink-gray-40: #6e6258;
+
+  --x-surface: rgba(14, 10, 8, 0.72);
+  --x-surface-elevated: rgba(26, 20, 16, 0.88);
+  --x-hover: rgba(245, 73, 0, 0.06);
+  --x-hover-strong: rgba(245, 73, 0, 0.12);
+  --x-border: rgba(255, 196, 150, 0.14);
+  --x-btn-primary-bg: #f4eee8;
+  --x-btn-primary-fg: #120c0a;
+  --x-btn-primary-hover: #fff7f0;
+
+  --orange: #f54900;
+  --orange-hover: #ff5b14;
+  --orange-soft: #ff7a3d;
+  --orange-tint: rgba(245, 73, 0, 0.14);
+  --orange-glow: rgba(245, 73, 0, 0.32);
+
+  --app-bg: #090706;
+  --app-surface: rgba(22, 16, 12, 0.78);
+  --app-surface-2: rgba(34, 24, 18, 0.86);
+  --app-border: rgba(255, 196, 150, 0.14);
+  --app-border-soft: rgba(255, 196, 150, 0.1);
+  --app-ink: #f4eee8;
+  --app-ink-2: #d7cfc6;
+  --app-ink-muted: #a89888;
+
+  --status-paid: #3dcf8e;
+  --status-paid-bg: rgba(61, 207, 142, 0.14);
+  --status-pending: #f4eee8;
+  --status-pending-bg: rgba(244, 238, 232, 0.08);
+  --status-error: #ff5a5f;
+  --status-error-bg: rgba(255, 90, 95, 0.14);
+
+  --text-h1: clamp(2.35rem, 0.5rem + 3.75vw, 3.5rem);
+  --text-h2: clamp(1.95rem, 0.25rem + 3.4vw, 3.05rem);
+  --text-h3: clamp(1.75rem, 0.4375rem + 2.734375vw, 2.625rem);
+  --text-h4: clamp(1.625rem, 0.5rem + 2.34375vw, 2.375rem);
+  --text-h5: clamp(1.45rem, 0.7rem + 1.6vw, 2rem);
+  --text-28: clamp(1.45rem, 1.125rem + 0.78125vw, 1.75rem);
+  --text-20: clamp(1rem, 0.625rem + 0.78125vw, 1.25rem);
+  --text-18: clamp(0.9375rem, 0.65625rem + 0.5859375vw, 1.125rem);
+  --text-16: clamp(0.875rem, 0.6875rem + 0.390625vw, 1rem);
+  --text-15: clamp(0.875rem, 0.78125rem + 0.1953125vw, 0.9375rem);
+  --text-14: 0.875rem;
+  --text-13: 0.8125rem;
+  --text-12: 0.75rem;
+
+  --container-max: 1200px;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-stack: var(--space-4);
+  --space-stack-tight: var(--space-3);
+  --space-stack-loose: var(--space-6);
+  --space-section-sm: clamp(1.75rem, 3.5vw, 2.75rem);
+  --space-section: clamp(4rem, 7vw, 6.5rem);
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  --radius-chip: var(--radius-sm);
+  --radius-control: var(--radius-md);
+  --radius-surface: var(--radius-lg);
+
+  --radius-inner: var(--radius-control);
+  --radius-frame: var(--radius-surface);
+  --radius-card: var(--radius-surface);
+  --radius-pill: var(--radius-full);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --glass-bg: rgba(18, 12, 10, 0.42);
+  --glass-bg-strong: rgba(18, 12, 10, 0.62);
+  --glass-border: rgba(255, 196, 150, 0.16);
+  --glass-blur: 28px;
+  --glass-saturate: 165%;
+  --glass-shadow:
+    0 1px 0 rgba(255, 220, 180, 0.08) inset,
+    0 24px 64px rgba(0, 0, 0, 0.45);
+}
