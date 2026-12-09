@@ -1,87 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="424" viewBox="0 0 1380 424" role="img" aria-labelledby="t d">
-  <title id="t">salda system context</title>
-  <desc id="d">C4 L1 context with pey Banxico and banks</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1031" height="605" viewBox="0 0 1031 605" role="img" aria-labelledby="t d">
+  <title id="t">salda system context tree</title>
+  <desc id="d">C4 L1 curved tree</desc>
   <defs>
     <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
       <path d="M0,0 L6,3 L0,6" fill="none" stroke="#b4532a" stroke-width="1.2"/>
     </marker>
     <style>
-      .s { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; }
       .m { font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace; }
     </style>
   </defs>
-  <rect width="1380" height="424" fill="#0c0a09"/>
-  
-  <text x="40" y="36" class="m" font-size="16" font-weight="700" fill="#ebe4dc" text-anchor="start">salda — system context</text>
-  <text x="40" y="56" class="m" font-size="12" font-weight="400" fill="#8a7d70" text-anchor="start">C4 L1 · trust boundaries and protocols</text>
+  <rect width="1031" height="605" fill="#0c0a09"/>
+  <text x="40" y="34" class="m" font-size="16" font-weight="700" fill="#ebe4dc" text-anchor="start">salda — system context (tree)</text>
+<text x="40" y="54" class="m" font-size="12" font-weight="400" fill="#8a7d70" text-anchor="start">root platform · curved branches to actors and rails</text>
 
-  
-  <rect x="40" y="88" width="200" height="104" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
-  <text x="54" y="108" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">operator</text>
-  <text x="54" y="128" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">owns PEY credentials</text>
-<text x="54" y="144" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">calls apps/api HTTP</text>
-<text x="54" y="160" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">drives room creation</text>
-
-  
-  <rect x="340" y="88" width="300" height="104" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="354" y="108" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">salda</text>
-  <text x="354" y="128" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">apps/web  Astro+React</text>
-<text x="354" y="144" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">apps/api  FastAPI</text>
-<text x="354" y="160" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">payments | rooms | settlements</text>
-
-  
-  <rect x="740" y="88" width="200" height="104" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
-  <text x="754" y="108" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">participant</text>
-  <text x="754" y="128" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">opens /pay/:roomId</text>
-<text x="754" y="144" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">pays in bank CoDi UX</text>
-<text x="754" y="160" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">no API keys in browser</text>
+  <rect x="299" y="92" width="300" height="95" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
+  <text x="313" y="109" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">Salda platform</text>
+  <text x="313" y="128" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">apps/web Astro+React</text>
+<text x="313" y="143" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">apps/api FastAPI</text>
+<text x="313" y="158" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">payments | rooms | settlements</text>
 
 
-  
-  <line x1="240" y1="140" x2="340" y2="140" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="290.0" y="130" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">HTTPS JSON</text>
-
-  
-  <line x1="640" y1="140" x2="740" y2="140" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="690.0" y="130" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">public room URL</text>
+  <rect x="48" y="275" width="230" height="95" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
+  <text x="62" y="292" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">operator</text>
+  <text x="62" y="311" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">owns PEY credentials</text>
+<text x="62" y="326" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">HTTPS JSON → API</text>
+<text x="62" y="341" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">drives rooms</text>
 
 
-  
-  <rect x="360" y="264" width="260" height="104" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="374" y="284" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">pey  api.pey.mx</text>
-  <text x="374" y="304" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">POST codi qr|push|link</text>
-<text x="374" y="320" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">auth: server API key</text>
-<text x="374" y="336" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Standard Webhooks out</text>
-
-  
-  <rect x="720" y="264" width="260" height="104" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
-  <text x="734" y="284" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">Banxico SPEI</text>
-  <text x="734" y="304" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">instant MXN rails</text>
-<text x="734" y="320" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">bank → bank credit</text>
-<text x="734" y="336" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Salda holds $0</text>
-
-  
-  <rect x="1080" y="264" width="260" height="104" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
-  <text x="1094" y="284" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">payer bank</text>
-  <text x="1094" y="304" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">CoDi challenge UI</text>
-<text x="1094" y="320" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">SPEI authorization</text>
-<text x="1094" y="336" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">status → pey</text>
+  <rect x="334" y="275" width="230" height="95" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
+  <text x="348" y="292" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">participant</text>
+  <text x="348" y="311" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">opens /pay/:roomId</text>
+<text x="348" y="326" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">pays in bank CoDi</text>
+<text x="348" y="341" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">no API keys</text>
 
 
-  
-  <line x1="490" y1="192" x2="490" y2="264" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="500" y="232.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="start">PeyGatewayPort</text>
-
-  
-  <line x1="620" y1="316" x2="720" y2="316" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="670.0" y="306" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">SPEI</text>
-
-  
-  <line x1="980" y1="316" x2="1080" y2="316" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="1030.0" y="306" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">present MC</text>
+  <rect x="620" y="275" width="230" height="95" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
+  <text x="634" y="292" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">pey api.pey.mx</text>
+  <text x="634" y="311" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">CoDi QR · Push · link</text>
+<text x="634" y="326" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">API key server-only</text>
+<text x="634" y="341" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Standard Webhooks</text>
 
 
-  <text x="40" y="404" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">secrets: PEY_API_KEY + webhook HMAC stay in apps/api process env</text>
+  <path d="M449 187 C449 226.6 163 235.4 163 275" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="306.0" y="223.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">HTTPS</text>
 
+
+  <path d="M449 187 C485 226.6 413 235.4 449 275" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="454.4" y="223.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">/pay</text>
+
+
+  <path d="M449 187 C449 226.6 735 235.4 735 275" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="592.0" y="223.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">PeyGateway</text>
+
+
+  <rect x="487" y="458" width="220" height="95" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
+  <text x="501" y="475" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">Banxico SPEI</text>
+  <text x="501" y="494" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">instant MXN rails</text>
+<text x="501" y="509" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">bank → bank</text>
+<text x="501" y="524" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Salda holds $0</text>
+
+
+  <rect x="763" y="458" width="220" height="95" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
+  <text x="777" y="475" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">payer bank</text>
+  <text x="777" y="494" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">CoDi challenge</text>
+<text x="777" y="509" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">SPEI authorize</text>
+<text x="777" y="524" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">status → pey</text>
+
+
+  <path d="M735 370 C735 409.6 597 418.4 597 458" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="666.0" y="406.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">SPEI</text>
+
+
+  <path d="M735 370 C735 409.6 873 418.4 873 458" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="804.0" y="406.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">present</text>
+
+<text x="40" y="587" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">leaves = external money path; Salda never custodies funds</text>
 </svg>

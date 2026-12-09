@@ -1,92 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="488" viewBox="0 0 1060 488" role="img" aria-labelledby="t d">
-  <title id="t">salda hexagonal map</title>
-  <desc id="d">Ports adapters and modules in apps/api</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="988" height="848" viewBox="0 0 988 848" role="img" aria-labelledby="t d">
+  <title id="t">salda hexagonal tree</title>
+  <desc id="d">Clean Architecture curved tree</desc>
   <defs>
     <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
       <path d="M0,0 L6,3 L0,6" fill="none" stroke="#b4532a" stroke-width="1.2"/>
     </marker>
     <style>
-      .s { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; }
       .m { font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace; }
     </style>
   </defs>
-  <rect width="1060" height="488" fill="#0c0a09"/>
-  
-  <text x="40" y="36" class="m" font-size="16" font-weight="700" fill="#ebe4dc" text-anchor="start">salda — hexagonal map</text>
-  <text x="40" y="56" class="m" font-size="12" font-weight="400" fill="#8a7d70" text-anchor="start">apps/api/src/salda · ports are typing.Protocol</text>
+  <rect width="988" height="848" fill="#0c0a09"/>
+  <text x="40" y="34" class="m" font-size="16" font-weight="700" fill="#ebe4dc" text-anchor="start">salda — hexagonal map (tree)</text>
+<text x="40" y="54" class="m" font-size="12" font-weight="400" fill="#8a7d70" text-anchor="start">inward dependency trunk · curved fan to adapters</text>
 
-  
-  <rect x="40" y="88" width="260" height="136" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="54" y="108" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">entrypoints/</text>
-  <text x="54" y="128" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">payments_router.py</text>
-<text x="54" y="144" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">webhooks_router.py</text>
-<text x="54" y="160" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">rooms/.../router.py</text>
-<text x="54" y="176" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">settlements/.../router.py</text>
-<text x="54" y="192" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">security_middleware.py</text>
-
-  
-  <rect x="400" y="88" width="260" height="136" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
-  <text x="414" y="108" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">application/</text>
-  <text x="414" y="128" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">CodiUseCases</text>
-<text x="414" y="144" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PaymentLinkUseCases</text>
-<text x="414" y="160" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">WebhookUseCases</text>
-<text x="414" y="176" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">rooms.use_cases</text>
-<text x="414" y="192" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">OptimizeSettlement</text>
-
-  
-  <rect x="760" y="88" width="260" height="136" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="774" y="108" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">domain/</text>
-  <text x="774" y="128" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PaymentCharge</text>
-<text x="774" y="144" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">ClearingRoom / RoomLeg</text>
-<text x="774" y="160" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Obligation</text>
-<text x="774" y="176" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">optimizer.py</text>
-<text x="774" y="192" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">splitter.py</text>
+  <rect x="370" y="92" width="260" height="110" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
+  <text x="384" y="109" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">entrypoints/</text>
+  <text x="384" y="128" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">payments_router</text>
+<text x="384" y="143" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">webhooks_router</text>
+<text x="384" y="158" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">rooms · settlements</text>
+<text x="384" y="173" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">security_middleware</text>
 
 
-  
-  <line x1="300" y1="156" x2="400" y2="156" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="350.0" y="146" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">DTO → UC</text>
-
-  
-  <line x1="660" y1="156" x2="760" y2="156" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="710.0" y="146" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">entities</text>
-
-
-  
-  <rect x="40" y="296" width="260" height="136" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
-  <text x="54" y="316" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">adapters/pey + ledger</text>
-  <text x="54" y="336" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PeyGatewayAdapter</text>
-<text x="54" y="352" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PeyHttpTransport</text>
-<text x="54" y="368" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">StandardWebhookVerifier</text>
-<text x="54" y="384" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">MemoryPaymentLedger</text>
-<text x="54" y="400" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">S3LedgerSnapshotStore?</text>
-
-  
-  <rect x="400" y="296" width="260" height="136" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
-  <text x="414" y="316" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">adapters/rooms</text>
-  <text x="414" y="336" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">InMemoryRoomRepository</text>
-<text x="414" y="352" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">implements RoomRepositoryPort</text>
-
-  
-  <rect x="760" y="296" width="260" height="136" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="774" y="316" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">application/ports/</text>
-  <text x="774" y="336" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PeyGatewayPort</text>
-<text x="774" y="352" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PaymentLedgerPort</text>
-<text x="774" y="368" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">WebhookVerifierPort</text>
-<text x="774" y="384" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">RoomRepositoryPort</text>
-<text x="774" y="400" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PresetCatalogPort</text>
+  <rect x="370" y="290" width="260" height="110" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
+  <text x="384" y="307" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">application/</text>
+  <text x="384" y="326" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">CodiUseCases</text>
+<text x="384" y="341" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">WebhookUseCases</text>
+<text x="384" y="356" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">RoomUseCases</text>
+<text x="384" y="371" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">OptimizeSettlement</text>
 
 
-  
-  <line x1="170" y1="224" x2="170" y2="296" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="180" y="264.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="start">implements</text>
-
-  
-  <line x1="890" y1="224" x2="890" y2="296" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="880" y="264.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="end">contracts</text>
+  <path d="M500 202 C536 241.6 464 250.4 500 290" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="505.4" y="238.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">DTO → UC</text>
 
 
-  <text x="40" y="468" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">wiring: modules/*/bootstrap/providers.py — UCs never import adapters</text>
+  <rect x="370" y="488" width="260" height="110" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
+  <text x="384" y="505" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">domain/</text>
+  <text x="384" y="524" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PaymentCharge</text>
+<text x="384" y="539" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">ClearingRoom / RoomLeg</text>
+<text x="384" y="554" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Obligation · SettlementPlan</text>
+<text x="384" y="569" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">optimizer · splitter</text>
 
+
+  <path d="M500 400 C536 439.6 464 448.4 500 488" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="505.4" y="436.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">entities</text>
+
+
+  <rect x="48" y="686" width="260" height="110" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
+  <text x="62" y="703" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">adapters/pey+ledger</text>
+  <text x="62" y="722" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PeyGatewayAdapter</text>
+<text x="62" y="737" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PeyHttpTransport</text>
+<text x="62" y="752" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">StandardWebhookVerifier</text>
+<text x="62" y="767" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">MemoryPaymentLedger</text>
+
+
+  <rect x="364" y="686" width="260" height="80" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
+  <text x="378" y="703" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">adapters/rooms</text>
+  <text x="378" y="722" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">InMemoryRoomRepository</text>
+<text x="378" y="737" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">implements RoomRepositoryPort</text>
+
+
+  <rect x="680" y="686" width="260" height="110" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
+  <text x="694" y="703" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">application/ports/</text>
+  <text x="694" y="722" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PeyGatewayPort</text>
+<text x="694" y="737" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PaymentLedgerPort</text>
+<text x="694" y="752" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">WebhookVerifierPort</text>
+<text x="694" y="767" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">RoomRepositoryPort</text>
+
+
+  <path d="M500 598 C500 637.6 178 646.4 178 686" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="339.0" y="634.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">out</text>
+
+
+  <path d="M500 598 C536 637.6 458 646.4 494 686" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="502.4" y="634.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">out</text>
+
+
+  <path d="M500 598 C500 637.6 810 646.4 810 686" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="655.0" y="634.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">contracts</text>
+
+<text x="40" y="830" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">wiring: modules/*/bootstrap/providers.py — UCs never import adapters</text>
 </svg>

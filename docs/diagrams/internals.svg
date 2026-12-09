@@ -1,166 +1,166 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="912" viewBox="0 0 1240 912" role="img" aria-labelledby="t d">
-  <title id="t">salda internal architecture</title>
-  <desc id="d">Unified actors stack modules NATS events and pey rail</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1008" height="1367" viewBox="0 0 1008 1367" role="img" aria-labelledby="t d">
+  <title id="t">salda internal architecture tree</title>
+  <desc id="d">Curved unified internals tree</desc>
   <defs>
     <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
       <path d="M0,0 L6,3 L0,6" fill="none" stroke="#b4532a" stroke-width="1.2"/>
     </marker>
     <style>
-      .s { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; }
       .m { font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace; }
     </style>
   </defs>
-  <rect width="1240" height="912" fill="#0c0a09"/>
-  
-  <text x="40" y="34" class="m" font-size="16" font-weight="700" fill="#ebe4dc" text-anchor="start">salda — internal architecture</text>
-  <text x="40" y="52" class="m" font-size="12" font-weight="400" fill="#8a7d70" text-anchor="start">organization · stack · modules · NATS messaging · pey rail (one map)</text>
+  <rect width="1008" height="1367" fill="#0c0a09"/>
+  <text x="40" y="34" class="m" font-size="16" font-weight="700" fill="#ebe4dc" text-anchor="start">salda — internal architecture (tree)</text>
+<text x="40" y="54" class="m" font-size="12" font-weight="400" fill="#8a7d70" text-anchor="start">one curved tree: actors · stack · modules · NATS · pey</text>
 
-  <text x="40" y="74" class="m" font-size="11" font-weight="600" fill="#e24a00" text-anchor="start">actors + clients</text>
-  
-  <rect x="40" y="92" width="300" height="104" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
-  <text x="54" y="112" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">operator</text>
-  <text x="54" y="132" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">drives /app console</text>
-<text x="54" y="148" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PEY secrets server-side</text>
-<text x="54" y="164" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">HTTPS → apps/api</text>
+  <rect x="334" y="92" width="320" height="95" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
+  <text x="348" y="109" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">salda monorepo</text>
+  <text x="348" y="128" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">apps/web · Astro + React</text>
+<text x="348" y="143" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">apps/api · FastAPI hexagonal</text>
+<text x="348" y="158" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">infra/compose · nats:2.12</text>
 
 
-  <rect x="470" y="92" width="300" height="104" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="484" y="112" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">apps/web + apps/api</text>
-  <text x="484" y="132" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Astro/React clients</text>
-<text x="484" y="148" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">FastAPI create_app()</text>
-<text x="484" y="164" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">monorepo · uv + pnpm</text>
+  <rect x="48" y="275" width="260" height="95" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
+  <text x="62" y="292" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">operator</text>
+  <text x="62" y="311" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">drives /app</text>
+<text x="62" y="326" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PEY secrets server-side</text>
+<text x="62" y="341" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">HTTPS → API</text>
 
 
-  <rect x="900" y="92" width="300" height="104" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
-  <text x="914" y="112" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">participant</text>
-  <text x="914" y="132" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">opens /pay/:roomId</text>
-<text x="914" y="148" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">pays in bank CoDi UX</text>
-<text x="914" y="164" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">WS room progress</text>
-
-  
-  <line x1="340" y1="144" x2="470" y2="144" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="405.0" y="134" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">HTTPS</text>
-
-  
-  <line x1="770" y1="144" x2="900" y2="144" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="835.0" y="134" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">/pay</text>
+  <rect x="364" y="275" width="260" height="95" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
+  <text x="378" y="292" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">orchestrator</text>
+  <text x="378" y="311" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">create_app() + lifespan</text>
+<text x="378" y="326" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">bus → payments → rooms</text>
+<text x="378" y="341" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">no Temporal/Celery</text>
 
 
-  <text x="40" y="214" class="m" font-size="11" font-weight="600" fill="#e24a00" text-anchor="start">how it is built</text>
-  
-  <rect x="40" y="296" width="300" height="120" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="54" y="316" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">runtime stack</text>
-  <text x="54" y="336" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Python ≥3.14 · uv</text>
-<text x="54" y="352" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">FastAPI + uvicorn</text>
-<text x="54" y="368" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">httpx · pydantic-settings</text>
-<text x="54" y="384" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">boto3 ledger snapshots</text>
+  <rect x="680" y="275" width="260" height="95" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
+  <text x="694" y="292" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">participant</text>
+  <text x="694" y="311" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">/pay/:roomId</text>
+<text x="694" y="326" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">bank CoDi UX</text>
+<text x="694" y="341" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">WS progress</text>
 
 
-  <rect x="470" y="296" width="300" height="120" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="484" y="316" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">orchestrator</text>
-  <text x="484" y="336" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">lifespan: bus→pay→rooms</text>
-<text x="484" y="352" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">bootstrap/providers.py</text>
-<text x="484" y="368" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">SecurityMiddleware</text>
-<text x="484" y="384" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">no Temporal/Celery</text>
+  <path d="M494 187 C494 226.6 178 235.4 178 275" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="336.0" y="223.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">HTTPS</text>
 
 
-  <rect x="900" y="296" width="300" height="120" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
-  <text x="914" y="316" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">NATS EventBusPort</text>
-  <text x="914" y="336" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">NatsJetStreamEventBus</text>
-<text x="914" y="352" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">stream SALDA_PAYMENTS</text>
-<text x="914" y="368" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">or InMemoryEventBus</text>
-<text x="914" y="384" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">event_catalog.py routes</text>
-
-  
-  <line x1="620" y1="196" x2="620" y2="296" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="630" y="250.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="start">compose</text>
-
-  
-  <line x1="340" y1="356" x2="470" y2="356" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="405.0" y="346" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">create_app</text>
-
-  
-  <line x1="770" y1="356" x2="900" y2="356" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="835.0" y="346" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">lifespan</text>
+  <path d="M494 187 C530 226.6 458 235.4 494 275" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="499.4" y="223.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">compose</text>
 
 
-  <text x="40" y="434" class="m" font-size="11" font-weight="600" fill="#e24a00" text-anchor="start">bounded contexts</text>
-  
-  <rect x="40" y="516" width="300" height="120" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="54" y="536" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">modules/settlements</text>
-  <text x="54" y="556" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">SettlementUseCases</text>
-<text x="54" y="572" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">optimizer · splitter</text>
-<text x="54" y="588" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">sync HTTP only</text>
-<text x="54" y="604" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">no NATS publish/sub</text>
+  <path d="M494 187 C494 226.6 810 235.4 810 275" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="652.0" y="223.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">/pay</text>
 
 
-  <rect x="470" y="516" width="300" height="120" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="484" y="536" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">modules/rooms</text>
-  <text x="484" y="556" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">RoomUseCases · ClearingRoom</text>
-<text x="484" y="572" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">sub ChargePaidEvent</text>
-<text x="484" y="588" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">pub RoomUpdatedEvent</text>
-<text x="484" y="604" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">WS fan-out</text>
+  <rect x="48" y="458" width="260" height="110" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
+  <text x="62" y="475" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">runtime stack</text>
+  <text x="62" y="494" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Python ≥3.14 · uv</text>
+<text x="62" y="509" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">FastAPI + uvicorn</text>
+<text x="62" y="524" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">httpx · pydantic-settings</text>
+<text x="62" y="539" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">boto3 snapshots</text>
 
 
-  <rect x="900" y="516" width="300" height="120" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="914" y="536" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">modules/payments</text>
-  <text x="914" y="556" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">CodiUseCases · webhooks</text>
-<text x="914" y="572" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PeyGatewayAdapter</text>
-<text x="914" y="588" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">ledger + HMAC verify</text>
-<text x="914" y="604" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">pub ChargePaidEvent</text>
-
-  
-  <line x1="620" y1="416" x2="620" y2="516" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="630" y="470.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="start">wire UCs</text>
-
-  
-  <line x1="340" y1="576" x2="470" y2="576" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="405.0" y="566" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">residual</text>
-
-  
-  <line x1="770" y1="576" x2="900" y2="576" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="835.0" y="566" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">issue MC</text>
+  <rect x="364" y="458" width="260" height="110" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
+  <text x="378" y="475" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">EventBusPort / NATS</text>
+  <text x="378" y="494" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">NatsJetStreamEventBus</text>
+<text x="378" y="509" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">stream SALDA_PAYMENTS</text>
+<text x="378" y="524" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">or InMemoryEventBus</text>
+<text x="378" y="539" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">event_catalog.py</text>
 
 
-  <text x="40" y="654" class="m" font-size="11" font-weight="600" fill="#e24a00" text-anchor="start">NATS events + external rail</text>
-  
-  <rect x="40" y="736" width="300" height="120" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="54" y="756" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">ChargePaid · JetStream</text>
-  <text x="54" y="776" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">salda.payments.paid</text>
-<text x="54" y="792" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">durable salda-rooms-reconciler</text>
-<text x="54" y="808" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Nats-Msg-Id = charge_id</text>
-<text x="54" y="824" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">pey webhook → PAID</text>
+  <rect x="680" y="458" width="260" height="110" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
+  <text x="694" y="475" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">pey · Banxico rail</text>
+  <text x="694" y="494" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">api.pey.mx CoDi</text>
+<text x="694" y="509" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Standard Webhooks</text>
+<text x="694" y="524" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">SPEI bank→bank</text>
+<text x="694" y="539" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Salda holds $0</text>
 
 
-  <rect x="470" y="736" width="300" height="120" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
-  <text x="484" y="756" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">on_charge_paid → Core</text>
-  <text x="484" y="776" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">leg PAID · progress_ratio</text>
-<text x="484" y="792" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">RoomUpdatedEvent</text>
-<text x="484" y="808" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">salda.rooms.{room_id}</text>
-<text x="484" y="824" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Core realtime</text>
+  <path d="M494 370 C494 409.6 178 418.4 178 458" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="336.0" y="406.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">stack</text>
 
 
-  <rect x="900" y="736" width="300" height="120" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="914" y="756" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">pey · Banxico rail</text>
-  <text x="914" y="776" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">api.pey.mx CoDi</text>
-<text x="914" y="792" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Standard Webhooks</text>
-<text x="914" y="808" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">SPEI bank→bank</text>
-<text x="914" y="824" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Salda holds $0</text>
-
-  
-  <line x1="1050" y1="636" x2="1050" y2="736" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="1040" y="690.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="end">publish</text>
-
-  
-  <line x1="340" y1="796" x2="470" y2="796" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="405.0" y="786" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">JetStream</text>
-
-  
-  <line x1="770" y1="796" x2="900" y2="796" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="835.0" y="786" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">CoDi/SPEI</text>
+  <path d="M494 370 C530 409.6 458 418.4 494 458" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="499.4" y="406.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">bus</text>
 
 
-  <text x="40" y="894" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">E2E: webhook → ChargePaid (JetStream) → rooms → RoomUpdated (Core) → WS · settlements = sync HTTP only</text>
+  <path d="M494 370 C494 409.6 810 418.4 810 458" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="652.0" y="406.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">rail</text>
 
+
+  <rect x="48" y="656" width="260" height="110" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
+  <text x="62" y="673" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">modules/settlements</text>
+  <text x="62" y="692" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">SettlementUseCases</text>
+<text x="62" y="707" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">optimizer · splitter</text>
+<text x="62" y="722" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">sync HTTP only</text>
+<text x="62" y="737" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">no NATS I/O</text>
+
+
+  <rect x="364" y="656" width="260" height="110" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
+  <text x="378" y="673" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">modules/rooms</text>
+  <text x="378" y="692" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">RoomUseCases · ClearingRoom</text>
+<text x="378" y="707" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">sub ChargePaidEvent</text>
+<text x="378" y="722" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">pub RoomUpdatedEvent</text>
+<text x="378" y="737" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">WS fan-out</text>
+
+
+  <rect x="680" y="656" width="260" height="110" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
+  <text x="694" y="673" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">modules/payments</text>
+  <text x="694" y="692" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">CodiUseCases · webhooks</text>
+<text x="694" y="707" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PeyGatewayAdapter</text>
+<text x="694" y="722" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">ledger + HMAC</text>
+<text x="694" y="737" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">pub ChargePaidEvent</text>
+
+
+  <path d="M178 568 C214 607.6 142 616.4 178 656" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="183.4" y="604.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">HTTP</text>
+
+
+  <path d="M494 568 C530 607.6 458 616.4 494 656" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="499.4" y="604.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">sub/pub</text>
+
+
+  <path d="M494 568 C494 607.6 810 616.4 810 656" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="652.0" y="604.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">publish</text>
+
+
+  <path d="M810 568 C846 607.6 774 616.4 810 656" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="815.4" y="604.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">gateway</text>
+
+
+  <rect x="660" y="854" width="300" height="95" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
+  <text x="674" y="871" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">ChargePaid · JetStream</text>
+  <text x="674" y="890" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">salda.payments.paid</text>
+<text x="674" y="905" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">durable salda-rooms-reconciler</text>
+<text x="674" y="920" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Nats-Msg-Id = charge_id</text>
+
+
+  <path d="M810 766 C846 805.6 774 814.4 810 854" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="815.4" y="802.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">publish</text>
+
+
+  <rect x="660" y="1037" width="300" height="95" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
+  <text x="674" y="1054" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">rooms.on_charge_paid</text>
+  <text x="674" y="1073" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">leg PAID · progress_ratio</text>
+<text x="674" y="1088" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">then publish RoomUpdated</text>
+<text x="674" y="1103" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">reason LEG_PAID</text>
+
+
+  <path d="M810 949 C846 988.6 774 997.4 810 1037" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="815.4" y="985.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">JetStream</text>
+
+
+  <rect x="660" y="1220" width="300" height="95" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
+  <text x="674" y="1237" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">RoomUpdated · Core → WS</text>
+  <text x="674" y="1256" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">salda.rooms.{room_id}</text>
+<text x="674" y="1271" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">wildcard salda.rooms.*</text>
+<text x="674" y="1286" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">WS subscribers / disconnect</text>
+
+
+  <path d="M810 1132 C846 1171.6 774 1180.4 810 1220" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="815.4" y="1168.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">Core</text>
+
+<text x="40" y="1349" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">E2E: pey webhook → ChargePaid (JetStream) → rooms → RoomUpdated (Core) → WS</text>
 </svg>

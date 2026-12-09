@@ -53,27 +53,27 @@ const diagrams = [
   {
     src: '/diagrams/context.svg',
     title: 'System context (C4 L1)',
-    caption: 'Límites de confianza y protocolos entre operador, Salda, participante, pey y Banxico SPEI.'
+    caption: 'Árbol C4 L1: raíz Salda → operador, participante y pey → Banxico/banca (conexiones curvas).'
   },
   {
     src: '/diagrams/internals.svg',
     title: 'Internal architecture',
-    caption: 'Mapa único: actores, stack FastAPI/uv, orquestador lifespan, módulos, NATS (subjects y eventos) y rail pey/Banxico.'
+    caption: 'Árbol curvo unificado: actores → stack/orquestador/NATS → módulos → ChargePaid → RoomUpdated → WS.'
   },
   {
     src: '/diagrams/hexagonal.svg',
     title: 'Hexagonal map',
-    caption: 'entrypoints → application → domain · ports y adapters reales en apps/api/src/salda.'
+    caption: 'Tronco entrypoints → application → domain; abanico curvo a adapters y ports.'
   },
   {
     src: '/diagrams/codi-flow.svg',
     title: 'CoDi issue + confirm',
-    caption: 'HTTP → CodiUseCases → PeyGatewayAdapter → Banxico → webhook HMAC → ledger PAID.'
+    caption: 'Tronco curvo HTTP → CodiUseCases → pey → Banxico → webhook → ledger/room.'
   },
   {
     src: '/diagrams/settlement-flow.svg',
     title: 'Settlement → clearing',
-    caption: 'Obligation graph → optimizer → SettlementPlan → ClearingRoom → residual CoDi → SETTLED.'
+    caption: 'Tronco de netting y abanico curvo a ClearingRoom, CoDi residual y SETTLED.'
   }
 ] as const;
 ---

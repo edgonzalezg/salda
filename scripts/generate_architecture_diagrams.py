@@ -1,19 +1,14 @@
 #!/usr/bin/env python3
-"""Hand-authored technical SVGs for Salda architecture.
+"""Salda architecture SVGs — hierarchical trees with curved connectors.
 
-Layout contract (no overlaps):
-  - Fixed column/row grid with ≥88px gutters for edge labels
-  - Edge labels sit in gutters only (never inside nodes)
-  - Node height fits title + N lines with padding
-  - Flat field, hairline boxes, real package/port names
-  - No UI mockups, no demo names, no decorative filler
+Rules:
+  - Root at top; children below; leaves at the bottom
+  - Rounded rect nodes; every edge is a cubic Bezier (no straight/orthogonal)
+  - Gutters large enough that nodes, labels and curves never overlap
+  - Real package/port/subject names; no UI mockups; no AI filler
 
-Outputs:
-  context.svg | hexagonal.svg | codi-flow.svg | settlement-flow.svg
-  internals.svg   (unified: actors, stack, modules, NATS events, pey rail)
-
-Removed / not published:
-  room-flow.svg | netting-flow.svg | nats-flow.svg | internal-errors.svg
+Outputs: context | hexagonal | codi-flow | settlement-flow | internals
+Discarded: room-flow | netting-flow | nats-flow | internal-errors
 """
 
 from __future__ import annotations
@@ -31,18 +26,35 @@ ACCENT = "#e24a00"
 EDGE = "#b4532a"
 OK = "#2f9e6e"
 
-REMOVED = ("room-flow.svg", "netting-flow.svg")
+REMOVED = (
+    "room-flow.svg",
+    "netting-flow.svg",
+    "nats-flow.svg",
+    "internal-errors.svg",
+)
 
-TITLE_H = 22
-LINE_H = 16
-PAD_TOP = 18
-PAD_BOT = 16
-GUTTER_X = 100
-GUTTER_Y = 72
+TITLE_H = 20
+LINE_H = 15
+PAD_TOP = 16
+PAD_BOT = 14
+RX = 10
+# Vertical gap between layers (curve + label live here)
+LAYER_GAP = 88
+# Horizontal gap between sibling nodes
+SIB_GAP = 56
+
+
+def xml_escape(text: str) -> str:
+    return (
+        text.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
 
 
 def node_h(n_lines: int) -> int:
-    return PAD_TOP + TITLE_H + n_lines * LINE_H + PAD_BOT
+    return PAD_TOP + TITLE_H + max(n_lines, 1) * LINE_H + PAD_BOT
 
 
 def svg(w: int, h: int, body: str, title: str, desc: str) -> str:
@@ -55,7 +67,6 @@ def svg(w: int, h: int, body: str, title: str, desc: str) -> str:
       <path d="M0,0 L6,3 L0,6" fill="none" stroke="{EDGE}" stroke-width="1.2"/>
     </marker>
     <style>
-      .s {{ font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; }}
       .m {{ font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace; }}
     </style>
   </defs>
@@ -65,16 +76,16 @@ def svg(w: int, h: int, body: str, title: str, desc: str) -> str:
 '''
 
 
-def xml_escape(text: str) -> str:
-    return (
-        text.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace('"', "&quot;")
-    )
-
-
-def txt(x: float, y: float, text: str, *, size: int = 12, fill: str = INK, weight: str = "600", anchor: str = "start") -> str:
+def txt(
+    x: float,
+    y: float,
+    text: str,
+    *,
+    size: int = 12,
+    fill: str = INK,
+    weight: str = "600",
+    anchor: str = "start",
+) -> str:
     safe = xml_escape(text)
     return (
         f'<text x="{x}" y="{y}" class="m" font-size="{size}" font-weight="{weight}" '
@@ -82,375 +93,458 @@ def txt(x: float, y: float, text: str, *, size: int = 12, fill: str = INK, weigh
     )
 
 
-def node(x: int, y: int, w: int, title: str, lines: list[str], *, strong: bool = False) -> str:
-    h = node_h(len(lines))
-    stroke = ACCENT if strong else STROKE
-    sw = 1.25 if strong else 1
-    rows = "\n".join(
-        txt(x + 14, y + PAD_TOP + TITLE_H + i * LINE_H, line, size=11, fill=DIM, weight="400")
-        for i, line in enumerate(lines)
-    )
-    return f'''
-  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{PANEL}" stroke="{stroke}" stroke-width="{sw}"/>
-  {txt(x + 14, y + PAD_TOP + 2, title, size=12, fill=INK, weight="650")}
+class Box:
+    __slots__ = ("x", "y", "w", "h", "title", "lines", "strong", "markup")
+
+    def __init__(
+        self,
+        x: int,
+        y: int,
+        w: int,
+        title: str,
+        lines: list[str],
+        *,
+        strong: bool = False,
+    ) -> None:
+        self.x = x
+        self.y = y
+        self.w = w
+        self.h = node_h(len(lines))
+        self.title = title
+        self.lines = lines
+        self.strong = strong
+        stroke = ACCENT if strong else STROKE
+        sw = 1.35 if strong else 1.05
+        rows = "\n".join(
+            txt(x + 14, y + PAD_TOP + TITLE_H + i * LINE_H, line, size=11, fill=DIM, weight="400")
+            for i, line in enumerate(lines)
+        )
+        self.markup = f'''
+  <rect x="{x}" y="{y}" width="{w}" height="{self.h}" rx="{RX}" fill="{PANEL}" stroke="{stroke}" stroke-width="{sw}"/>
+  {txt(x + 14, y + PAD_TOP + 1, title, size=12, fill=INK, weight="650")}
   {rows}
 '''
 
+    @property
+    def cx(self) -> int:
+        return self.x + self.w // 2
 
-def h_edge(x1: int, y: int, x2: int, label: str) -> str:
-    """Horizontal connector; label centered in gutter, well above the stroke."""
-    mid = (x1 + x2) / 2
+    @property
+    def top(self) -> int:
+        return self.y
+
+    @property
+    def bottom(self) -> int:
+        return self.y + self.h
+
+
+def curve(parent: Box, child: Box, label: str = "") -> str:
+    """Cubic Bezier from parent bottom-center to child top-center (always curved)."""
+    x1, y1 = parent.cx, parent.bottom
+    x2, y2 = child.cx, child.top
+    dy = max(y2 - y1, 40)
+    # Control points pull vertically so the arc bows even when aligned
+    c1y = y1 + dy * 0.45
+    c2y = y2 - dy * 0.45
+    # Horizontal offset when parent/child share x — still a visible curve
+    bend = 0 if abs(x2 - x1) > 12 else 36
+    c1x = x1 + bend
+    c2x = x2 - bend
+    mid_x = (x1 + x2) / 2 + bend * 0.15
+    mid_y = (y1 + y2) / 2 - 8
+    tip = (
+        txt(mid_x, mid_y, label, size=10, fill=DIM, weight="400", anchor="middle")
+        if label
+        else ""
+    )
     return f'''
-  <line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="{EDGE}" stroke-width="1.15" marker-end="url(#a)"/>
-  {txt(mid, y - 10, label, size=10, fill=DIM, weight="400", anchor="middle")}
+  <path d="M{x1} {y1} C{c1x} {c1y} {c2x} {c2y} {x2} {y2}" fill="none" stroke="{EDGE}" stroke-width="1.25" marker-end="url(#a)"/>
+  {tip}
 '''
 
 
-def v_edge(x: int, y1: int, y2: int, label: str, *, label_side: str = "right") -> str:
-    """Vertical connector; label parked beside the gutter, not on the line."""
-    mid = (y1 + y2) / 2 + 4
-    lx = x + 10 if label_side == "right" else x - 10
-    anchor = "start" if label_side == "right" else "end"
-    return f'''
-  <line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" stroke="{EDGE}" stroke-width="1.15" marker-end="url(#a)"/>
-  {txt(lx, mid, label, size=10, fill=DIM, weight="400", anchor=anchor)}
-'''
+def place_row(y: int, widths: list[int], canvas_pad: int = 48) -> list[int]:
+    """Return x origins for equal-spaced siblings across available width."""
+    n = len(widths)
+    total_w = sum(widths) + SIB_GAP * (n - 1)
+    # Caller sets canvas; we center the row starting at canvas_pad if tighter
+    start = canvas_pad
+    xs: list[int] = []
+    x = start
+    for i, w in enumerate(widths):
+        xs.append(x)
+        x += w + SIB_GAP
+    return xs
+
+
+def assert_no_overlap(boxes: list[Box]) -> None:
+    for i, a in enumerate(boxes):
+        for b in boxes[i + 1 :]:
+            if a.x < b.x + b.w and a.x + a.w > b.x and a.y < b.y + b.h and a.y + a.h > b.y:
+                raise RuntimeError(f"node overlap: {a.title!r} vs {b.title!r}")
 
 
 def write_context() -> None:
-    # Row 1 actors. Row 2 infra aligned under salda→pey vertical.
-    w1, w2, w3 = 200, 300, 200
-    x1, x2, x3 = 40, 40 + w1 + GUTTER_X, 40 + w1 + GUTTER_X + w2 + GUTTER_X
-    y1 = 88
-    lines1 = ["owns PEY credentials", "calls apps/api HTTP", "drives room creation"]
-    lines2 = ["apps/web  Astro+React", "apps/api  FastAPI", "payments | rooms | settlements"]
-    lines3 = ["opens /pay/:roomId", "pays in bank CoDi UX", "no API keys in browser"]
-    h1 = max(node_h(len(lines1)), node_h(len(lines2)), node_h(len(lines3)))
+    """Tree: Salda root → operator | participant | pey → Banxico | bank."""
+    root_w = 300
+    cw = 230
+    canvas_pad = 48
+    y0 = 92
+    boxes: list[Box] = []
+    parts: list[str] = [
+        txt(40, 34, "salda — system context (tree)", size=16, weight="700"),
+        txt(40, 54, "root platform · curved branches to actors and rails", size=12, fill=DIM, weight="400"),
+    ]
 
-    y2 = y1 + h1 + GUTTER_Y
-    bw = 260
-    # pey centered under salda so the vertical edge lands cleanly
-    bx1 = x2 + (w2 - bw) // 2
-    bx2 = bx1 + bw + GUTTER_X
-    bx3 = bx2 + bw + GUTTER_X
-    bl1 = ["POST codi qr|push|link", "auth: server API key", "Standard Webhooks out"]
-    bl2 = ["instant MXN rails", "bank → bank credit", "Salda holds $0"]
-    bl3 = ["CoDi challenge UI", "SPEI authorization", "status → pey"]
-    h2 = node_h(len(bl1))
+    row1_total = 3 * cw + 2 * SIB_GAP
+    root_x = canvas_pad + (row1_total - root_w) // 2
+    root = Box(root_x, y0, root_w, "Salda platform", [
+        "apps/web Astro+React",
+        "apps/api FastAPI",
+        "payments | rooms | settlements",
+    ], strong=True)
+    boxes.append(root)
+    parts.append(root.markup)
 
-    canvas_w = max(x3 + w3, bx3 + bw) + 40
-    canvas_h = y2 + h2 + 56
-    pey_cx = bx1 + bw // 2
+    y1 = root.bottom + LAYER_GAP
+    xs = place_row(y1, [cw, cw, cw], canvas_pad)
+    children = [
+        Box(xs[0], y1, cw, "operator", ["owns PEY credentials", "HTTPS JSON → API", "drives rooms"]),
+        Box(xs[1], y1, cw, "participant", ["opens /pay/:roomId", "pays in bank CoDi", "no API keys"]),
+        Box(xs[2], y1, cw, "pey api.pey.mx", ["CoDi QR · Push · link", "API key server-only", "Standard Webhooks"], strong=True),
+    ]
+    boxes.extend(children)
+    for c in children:
+        parts.append(c.markup)
+    parts.append(curve(root, children[0], "HTTPS"))
+    parts.append(curve(root, children[1], "/pay"))
+    parts.append(curve(root, children[2], "PeyGateway"))
 
-    body = f'''
-  {txt(40, 36, "salda — system context", size=16, weight="700")}
-  {txt(40, 56, "C4 L1 · trust boundaries and protocols", size=12, fill=DIM, weight="400")}
+    y2 = max(c.bottom for c in children) + LAYER_GAP
+    # Subtree under pey only
+    leaf_w = 220
+    leaf_xs = [children[2].cx - leaf_w - SIB_GAP // 2, children[2].cx + SIB_GAP // 2]
+    # Keep leaves inside canvas
+    leaf_xs[0] = max(canvas_pad, leaf_xs[0])
+    leaves = [
+        Box(leaf_xs[0], y2, leaf_w, "Banxico SPEI", ["instant MXN rails", "bank → bank", "Salda holds $0"]),
+        Box(leaf_xs[1], y2, leaf_w, "payer bank", ["CoDi challenge", "SPEI authorize", "status → pey"]),
+    ]
+    boxes.extend(leaves)
+    for leaf in leaves:
+        parts.append(leaf.markup)
+    parts.append(curve(children[2], leaves[0], "SPEI"))
+    parts.append(curve(children[2], leaves[1], "present"))
 
-  {node(x1, y1, w1, "operator", lines1)}
-  {node(x2, y1, w2, "salda", lines2, strong=True)}
-  {node(x3, y1, w3, "participant", lines3)}
-
-  {h_edge(x1 + w1, y1 + h1 // 2, x2, "HTTPS JSON")}
-  {h_edge(x2 + w2, y1 + h1 // 2, x3, "public room URL")}
-
-  {node(bx1, y2, bw, "pey  api.pey.mx", bl1, strong=True)}
-  {node(bx2, y2, bw, "Banxico SPEI", bl2)}
-  {node(bx3, y2, bw, "payer bank", bl3)}
-
-  {v_edge(pey_cx, y1 + h1, y2, "PeyGatewayPort", label_side="right")}
-  {h_edge(bx1 + bw, y2 + h2 // 2, bx2, "SPEI")}
-  {h_edge(bx2 + bw, y2 + h2 // 2, bx3, "present MC")}
-
-  {txt(40, canvas_h - 20, "secrets: PEY_API_KEY + webhook HMAC stay in apps/api process env", size=11, fill=DIM, weight="400")}
-'''
+    assert_no_overlap(boxes)
+    canvas_w = max(b.x + b.w for b in boxes) + canvas_pad
+    canvas_h = max(b.bottom for b in boxes) + 52
+    parts.append(txt(40, canvas_h - 18, "leaves = external money path; Salda never custodies funds", size=11, fill=DIM, weight="400"))
     (OUT / "context.svg").write_text(
-        svg(canvas_w, canvas_h, body, "salda system context", "C4 L1 context with pey Banxico and banks"),
+        svg(canvas_w, canvas_h, "\n".join(parts), "salda system context tree", "C4 L1 curved tree"),
         encoding="utf-8",
     )
 
 
 def write_hexagonal() -> None:
-    col_w = 260
-    x1, x2, x3 = 40, 40 + col_w + GUTTER_X, 40 + 2 * (col_w + GUTTER_X)
-    y1 = 88
+    """Vertical trunk: entry → app → domain, then curved fan to adapters/ports."""
+    w = 260
+    canvas_pad = 48
+    y0 = 92
+    boxes: list[Box] = []
+    parts: list[str] = [
+        txt(40, 34, "salda — hexagonal map (tree)", size=16, weight="700"),
+        txt(40, 54, "inward dependency trunk · curved fan to adapters", size=12, fill=DIM, weight="400"),
+    ]
 
-    e_lines = [
-        "payments_router.py",
-        "webhooks_router.py",
-        "rooms/.../router.py",
-        "settlements/.../router.py",
-        "security_middleware.py",
-    ]
-    a_lines = [
+    trunk_x = 370
+    entry = Box(trunk_x, y0, w, "entrypoints/", [
+        "payments_router",
+        "webhooks_router",
+        "rooms · settlements",
+        "security_middleware",
+    ], strong=True)
+    boxes.append(entry)
+    parts.append(entry.markup)
+
+    y1 = entry.bottom + LAYER_GAP
+    app = Box(trunk_x, y1, w, "application/", [
         "CodiUseCases",
-        "PaymentLinkUseCases",
         "WebhookUseCases",
-        "rooms.use_cases",
+        "RoomUseCases",
         "OptimizeSettlement",
-    ]
-    d_lines = [
+    ])
+    boxes.append(app)
+    parts.append(app.markup)
+    parts.append(curve(entry, app, "DTO → UC"))
+
+    y2 = app.bottom + LAYER_GAP
+    domain = Box(trunk_x, y2, w, "domain/", [
         "PaymentCharge",
         "ClearingRoom / RoomLeg",
-        "Obligation",
-        "optimizer.py",
-        "splitter.py",
+        "Obligation · SettlementPlan",
+        "optimizer · splitter",
+    ], strong=True)
+    boxes.append(domain)
+    parts.append(domain.markup)
+    parts.append(curve(app, domain, "entities"))
+
+    y3 = domain.bottom + LAYER_GAP
+    xs = place_row(y3, [w, w, w], canvas_pad)
+    leaves = [
+        Box(xs[0], y3, w, "adapters/pey+ledger", [
+            "PeyGatewayAdapter",
+            "PeyHttpTransport",
+            "StandardWebhookVerifier",
+            "MemoryPaymentLedger",
+        ]),
+        Box(xs[1], y3, w, "adapters/rooms", [
+            "InMemoryRoomRepository",
+            "implements RoomRepositoryPort",
+        ]),
+        Box(xs[2], y3, w, "application/ports/", [
+            "PeyGatewayPort",
+            "PaymentLedgerPort",
+            "WebhookVerifierPort",
+            "RoomRepositoryPort",
+        ], strong=True),
     ]
-    h1 = node_h(len(e_lines))
+    boxes.extend(leaves)
+    for leaf in leaves:
+        parts.append(leaf.markup)
+    parts.append(curve(domain, leaves[0], "out"))
+    parts.append(curve(domain, leaves[1], "out"))
+    parts.append(curve(domain, leaves[2], "contracts"))
 
-    y2 = y1 + h1 + GUTTER_Y
-    p_lines = [
-        "PeyGatewayAdapter",
-        "PeyHttpTransport",
-        "StandardWebhookVerifier",
-        "MemoryPaymentLedger",
-        "S3LedgerSnapshotStore?",
-    ]
-    r_lines = [
-        "InMemoryRoomRepository",
-        "implements RoomRepositoryPort",
-    ]
-    port_lines = [
-        "PeyGatewayPort",
-        "PaymentLedgerPort",
-        "WebhookVerifierPort",
-        "RoomRepositoryPort",
-        "PresetCatalogPort",
-    ]
-    # Pad shorter columns to same visual band via node_h of max lines
-    h2 = node_h(max(len(p_lines), len(r_lines), len(port_lines)))
-
-    canvas_w = x3 + col_w + 40
-    canvas_h = y2 + h2 + 56
-
-    body = f'''
-  {txt(40, 36, "salda — hexagonal map", size=16, weight="700")}
-  {txt(40, 56, "apps/api/src/salda · ports are typing.Protocol", size=12, fill=DIM, weight="400")}
-
-  {node(x1, y1, col_w, "entrypoints/", e_lines, strong=True)}
-  {node(x2, y1, col_w, "application/", a_lines)}
-  {node(x3, y1, col_w, "domain/", d_lines, strong=True)}
-
-  {h_edge(x1 + col_w, y1 + h1 // 2, x2, "DTO → UC")}
-  {h_edge(x2 + col_w, y1 + h1 // 2, x3, "entities")}
-
-  {node(x1, y2, col_w, "adapters/pey + ledger", p_lines)}
-  {_node_fixed(x2, y2, col_w, h2, "adapters/rooms", r_lines)}
-  {node(x3, y2, col_w, "application/ports/", port_lines, strong=True)}
-
-  {v_edge(x1 + col_w // 2, y1 + h1, y2, "implements", label_side="right")}
-  {v_edge(x3 + col_w // 2, y1 + h1, y2, "contracts", label_side="left")}
-
-  {txt(40, canvas_h - 20, "wiring: modules/*/bootstrap/providers.py — UCs never import adapters", size=11, fill=DIM, weight="400")}
-'''
+    assert_no_overlap(boxes)
+    canvas_w = max(b.x + b.w for b in boxes) + canvas_pad
+    canvas_h = max(b.bottom for b in boxes) + 52
+    parts.append(
+        txt(40, canvas_h - 18, "wiring: modules/*/bootstrap/providers.py — UCs never import adapters", size=11, fill=DIM, weight="400")
+    )
     (OUT / "hexagonal.svg").write_text(
-        svg(canvas_w, canvas_h, body, "salda hexagonal map", "Ports adapters and modules in apps/api"),
+        svg(canvas_w, canvas_h, "\n".join(parts), "salda hexagonal tree", "Clean Architecture curved tree"),
         encoding="utf-8",
     )
 
 
-def _node_fixed(x: int, y: int, w: int, h: int, title: str, lines: list[str], *, strong: bool = False) -> str:
-    stroke = ACCENT if strong else STROKE
-    sw = 1.25 if strong else 1
-    rows = "\n".join(
-        txt(x + 14, y + PAD_TOP + TITLE_H + i * LINE_H, line, size=11, fill=DIM, weight="400")
-        for i, line in enumerate(lines)
-    )
-    return f'''
-  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{PANEL}" stroke="{stroke}" stroke-width="{sw}"/>
-  {txt(x + 14, y + PAD_TOP + 2, title, size=12, fill=INK, weight="650")}
-  {rows}
-'''
-
-
 def write_codi() -> None:
-    # Two rows of three; gutters wide enough for long edge labels.
-    col_w = 280
-    x1, x2, x3 = 40, 40 + col_w + GUTTER_X, 40 + 2 * (col_w + GUTTER_X)
-    y1 = 88
-
-    r1 = [
-        (x1, "1  HTTP", ["POST /payments/codi/qr", "POST /payments/codi/push", "POST /payments/links"], True),
-        (x2, "2  CodiUseCases", ["_select(PeyGatewayPort)", "_quantize(MXN)", "ledger.save_charge()"], False),
-        (x3, "3  PeyGatewayAdapter", ["PeyHttpTransport.request", "api.pey.mx + API key", "external_id on charge"], True),
+    """Single trunk chain with curved links between steps."""
+    w = 340
+    x = 330
+    y = 92
+    boxes: list[Box] = []
+    parts: list[str] = [
+        txt(40, 34, "salda — CoDi pipeline (tree)", size=16, weight="700"),
+        txt(40, 54, "single trunk · curved issue → confirm chain", size=12, fill=DIM, weight="400"),
     ]
-    h1 = node_h(3)
-    y2 = y1 + h1 + GUTTER_Y
-    r2 = [
-        (x1, "4  Banxico CoDi", ["MC presented to payer", "SPEI credit destination", "Salda not on money path"], False),
-        (x2, "5  webhooks_router", ["POST /webhooks/pey", "StandardWebhookVerifier", "idempotent msg_id"], True),
-        (x3, "6  ledger", ["status → PAID", "RoomLeg.mark_paid", "maybe room SETTLED"], False),
+    steps = [
+        ("1  HTTP", ["POST /payments/codi/qr|push", "POST /payments/links", "DTO validation"], True, "command"),
+        ("2  CodiUseCases", ["_select(PeyGatewayPort)", "_quantize(MXN)", "ledger.save_charge()"], False, "UC"),
+        ("3  PeyGatewayAdapter", ["PeyHttpTransport → api.pey.mx", "API key header", "external_id on charge"], True, "gateway"),
+        ("4  Banxico CoDi / SPEI", ["MC to payer bank", "credit destination", "Salda off money path"], False, "rails"),
+        ("5  webhooks_router", ["POST /webhooks/pey", "StandardWebhookVerifier", "idempotent msg_id"], True, "HMAC"),
+        ("6  ledger / room", ["status → PAID", "RoomLeg.mark_paid", "maybe room SETTLED"], False, "state"),
     ]
-    h2 = node_h(3)
-    canvas_w = x3 + col_w + 40
-    canvas_h = y2 + h2 + 72
+    prev: Box | None = None
+    for title, lines, strong, edge in steps:
+        box = Box(x, y, w, title, lines, strong=strong)
+        boxes.append(box)
+        parts.append(box.markup)
+        if prev is not None:
+            parts.append(curve(prev, box, edge))
+        y = box.bottom + LAYER_GAP
+        prev = box
 
-    nodes = "\n".join(node(x, y1, col_w, title, lines, strong=strong) for x, title, lines, strong in r1)
-    nodes2 = "\n".join(node(x, y2, col_w, title, lines, strong=strong) for x, title, lines, strong in r2)
-
-    body = f'''
-  {txt(40, 36, "salda — CoDi issue + confirm", size=16, weight="700")}
-  {txt(40, 56, "live path only · Standard Webhooks · zero custody", size=12, fill=DIM, weight="400")}
-
-  {nodes}
-  {h_edge(x1 + col_w, y1 + h1 // 2, x2, "create_qr | push")}
-  {h_edge(x2 + col_w, y1 + h1 // 2, x3, "gateway.call")}
-
-  {nodes2}
-  {v_edge(x3 + col_w // 2, y1 + h1, y2, "async callback", label_side="left")}
-  {h_edge(x1 + col_w, y2 + h2 // 2, x2, "HMAC body")}
-  {h_edge(x2 + col_w, y2 + h2 // 2, x3, "transition")}
-
-  {txt(40, canvas_h - 36, "fail-closed: missing webhook secret → reject · upstream pey errors → typed HTTP", size=11, fill=DIM, weight="400")}
-  {txt(40, canvas_h - 16, "channels = codi_qr | codi_push | payment_link", size=11, fill=OK, weight="500")}
-'''
+    assert_no_overlap(boxes)
+    canvas_w = 1000
+    canvas_h = boxes[-1].bottom + 52
+    parts.append(
+        txt(40, canvas_h - 18, "channels = codi_qr | codi_push | payment_link · fail-closed without webhook secret", size=11, fill=OK, weight="500")
+    )
     (OUT / "codi-flow.svg").write_text(
-        svg(canvas_w, canvas_h, body, "salda CoDi pipeline", "Issue charge via pey and confirm with Standard Webhooks"),
+        svg(canvas_w, canvas_h, "\n".join(parts), "salda CoDi tree", "Curved CoDi issue/confirm trunk"),
         encoding="utf-8",
     )
 
 
 def write_settlement() -> None:
-    col_w = 280
-    x1, x2, x3 = 40, 40 + col_w + GUTTER_X, 40 + 2 * (col_w + GUTTER_X)
-    band = 78
-    y1 = band + 16
-
-    top = [
-        (x1, "Obligation graph", ["from → to → amount", "or SplitBill lines", "domain/obligation.py"], True),
-        (x2, "optimizer / splitter", ["collapse cycles", "min transfer count", "domain/optimizer.py"], False),
-        (x3, "SettlementPlan", ["residual edges only", "input to rooms module", "no I/O here"], True),
+    """Trunk netting then curved fan to clearing leaves."""
+    trunk_w = 320
+    leaf_w = 250
+    canvas_pad = 48
+    y = 92
+    boxes: list[Box] = []
+    parts: list[str] = [
+        txt(40, 34, "salda — settlement → clearing (tree)", size=16, weight="700"),
+        txt(40, 54, "domain trunk · curved fan into rooms/payments leaves", size=12, fill=DIM, weight="400"),
     ]
-    h1 = node_h(3)
-    y2 = y1 + h1 + GUTTER_Y + 24
-    bottom = [
-        (x1, "ClearingRoom", ["POST /rooms → OPEN", "N × RoomLeg", "shareable room_id"], True),
-        (x2, "issue residual MCs", ["CodiUseCases per leg", "PeyGatewayPort live", "charge_id on leg"], False),
-        (x3, "confirm", ["webhook → PAID", "progress_ratio", "1.0 ⇒ SETTLED"], True),
+
+    # Center trunk over three leaves
+    row_w = 3 * leaf_w + 2 * SIB_GAP
+    trunk_x = canvas_pad + (row_w - trunk_w) // 2
+
+    trunk_steps = [
+        ("1  Obligation graph", ["from → to → amount", "or SplitBill lines", "domain/obligation.py"], True, ""),
+        ("2  optimizer / splitter", ["collapse cycles", "min transfer count", "domain/optimizer.py"], False, "optimize()"),
+        ("3  SettlementPlan", ["residual edges only", "RoomLeg candidates", "no I/O here"], True, "plan"),
     ]
-    h2 = node_h(3)
-    canvas_w = x3 + col_w + 40
-    canvas_h = y2 + h2 + 56
+    prev: Box | None = None
+    for title, lines, strong, edge in trunk_steps:
+        box = Box(trunk_x, y, trunk_w, title, lines, strong=strong)
+        boxes.append(box)
+        parts.append(box.markup)
+        if prev is not None:
+            parts.append(curve(prev, box, edge))
+        y = box.bottom + LAYER_GAP
+        prev = box
 
-    nodes1 = "\n".join(node(x, y1, col_w, title, lines, strong=strong) for x, title, lines, strong in top)
-    nodes2 = "\n".join(node(x, y2, col_w, title, lines, strong=strong) for x, title, lines, strong in bottom)
+    assert prev is not None
+    xs = place_row(y, [leaf_w, leaf_w, leaf_w], canvas_pad)
+    leaves = [
+        Box(xs[0], y, leaf_w, "4  ClearingRoom", ["POST /rooms → OPEN", "N × RoomLeg", "shareable room_id"], strong=True),
+        Box(xs[1], y, leaf_w, "5  issue residual MCs", ["CodiUseCases per leg", "PeyGatewayPort live", "charge_id on leg"]),
+        Box(xs[2], y, leaf_w, "6  confirm SETTLED", ["webhook → PAID", "progress_ratio", "1.0 ⇒ SETTLED"], strong=True),
+    ]
+    boxes.extend(leaves)
+    for leaf in leaves:
+        parts.append(leaf.markup)
+    parts.append(curve(prev, leaves[0], "create"))
+    parts.append(curve(prev, leaves[1], "issue"))
+    parts.append(curve(prev, leaves[2], "confirm"))
 
-    body = f'''
-  {txt(40, 36, "salda — settlement → clearing", size=16, weight="700")}
-  {txt(40, 56, "domain netting then residual CoDi legs", size=12, fill=DIM, weight="400")}
-  {txt(40, band, "settlements/", size=11, fill=ACCENT, weight="600")}
-
-  {nodes1}
-  {h_edge(x1 + col_w, y1 + h1 // 2, x2, "optimize()")}
-  {h_edge(x2 + col_w, y1 + h1 // 2, x3, "plan")}
-
-  {txt(40, y2 - 18, "rooms/ + payments/", size=11, fill=ACCENT, weight="600")}
-  {nodes2}
-  {h_edge(x1 + col_w, y2 + h2 // 2, x2, "create + attach")}
-  {h_edge(x2 + col_w, y2 + h2 // 2, x3, "HMAC webhook")}
-
-  {txt(40, canvas_h - 20, "pipeline ends when progress_ratio = 1.0 → room SETTLED", size=11, fill=DIM, weight="400")}
-'''
+    assert_no_overlap(boxes)
+    canvas_w = max(b.x + b.w for b in boxes) + canvas_pad
+    canvas_h = max(b.bottom for b in boxes) + 52
+    parts.append(
+        txt(40, canvas_h - 18, "pipeline ends when progress_ratio = 1.0 → room SETTLED", size=11, fill=DIM, weight="400")
+    )
     (OUT / "settlement-flow.svg").write_text(
-        svg(canvas_w, canvas_h, body, "salda settlement clearing", "Net obligations into ClearingRoom residual CoDi legs"),
+        svg(canvas_w, canvas_h, "\n".join(parts), "salda settlement tree", "Curved settlement to clearing tree"),
         encoding="utf-8",
     )
 
 
 def write_internals() -> None:
-    """One unified internals map: actors, stack, modules, NATS events, pey rail."""
-    gutter_x = 130
-    gap_y = 100
-    col_w = 300
-    x1, x2, x3 = 40, 40 + col_w + gutter_x, 40 + 2 * (col_w + gutter_x)
-
-    band1 = 74
-    y1 = 92
-    r1 = [
-        (x1, "operator", ["drives /app console", "PEY secrets server-side", "HTTPS → apps/api"], False),
-        (x2, "apps/web + apps/api", ["Astro/React clients", "FastAPI create_app()", "monorepo · uv + pnpm"], True),
-        (x3, "participant", ["opens /pay/:roomId", "pays in bank CoDi UX", "WS room progress"], False),
+    """Unified internals: top-down curved tree; event path is a vertical trunk leaf."""
+    w = 260
+    canvas_pad = 48
+    y0 = 92
+    boxes: list[Box] = []
+    parts: list[str] = [
+        txt(40, 34, "salda — internal architecture (tree)", size=16, weight="700"),
+        txt(40, 54, "one curved tree: actors · stack · modules · NATS · pey", size=12, fill=DIM, weight="400"),
     ]
-    h1 = node_h(3)
 
-    band2 = y1 + h1 + 18
-    y2 = y1 + h1 + gap_y
-    r2 = [
-        (x1, "runtime stack", ["Python ≥3.14 · uv", "FastAPI + uvicorn", "httpx · pydantic-settings", "boto3 ledger snapshots"], True),
-        (x2, "orchestrator", ["lifespan: bus→pay→rooms", "bootstrap/providers.py", "SecurityMiddleware", "no Temporal/Celery"], True),
-        (x3, "NATS EventBusPort", ["NatsJetStreamEventBus", "stream SALDA_PAYMENTS", "or InMemoryEventBus", "event_catalog.py routes"], False),
+    row_w = 3 * w + 2 * SIB_GAP
+    root_w = 320
+    root_x = canvas_pad + (row_w - root_w) // 2
+    root = Box(root_x, y0, root_w, "salda monorepo", [
+        "apps/web · Astro + React",
+        "apps/api · FastAPI hexagonal",
+        "infra/compose · nats:2.12",
+    ], strong=True)
+    boxes.append(root)
+    parts.append(root.markup)
+
+    y1 = root.bottom + LAYER_GAP
+    xs1 = place_row(y1, [w, w, w], canvas_pad)
+    l1 = [
+        Box(xs1[0], y1, w, "operator", ["drives /app", "PEY secrets server-side", "HTTPS → API"]),
+        Box(xs1[1], y1, w, "orchestrator", ["create_app() + lifespan", "bus → payments → rooms", "no Temporal/Celery"], strong=True),
+        Box(xs1[2], y1, w, "participant", ["/pay/:roomId", "bank CoDi UX", "WS progress"]),
     ]
-    h2 = node_h(4)
+    boxes.extend(l1)
+    for b in l1:
+        parts.append(b.markup)
+    parts.append(curve(root, l1[0], "HTTPS"))
+    parts.append(curve(root, l1[1], "compose"))
+    parts.append(curve(root, l1[2], "/pay"))
 
-    band3 = y2 + h2 + 18
-    y3 = y2 + h2 + gap_y
-    r3 = [
-        (x1, "modules/settlements", ["SettlementUseCases", "optimizer · splitter", "sync HTTP only", "no NATS publish/sub"], True),
-        (x2, "modules/rooms", ["RoomUseCases · ClearingRoom", "sub ChargePaidEvent", "pub RoomUpdatedEvent", "WS fan-out"], True),
-        (x3, "modules/payments", ["CodiUseCases · webhooks", "PeyGatewayAdapter", "ledger + HMAC verify", "pub ChargePaidEvent"], True),
+    y2 = max(b.bottom for b in l1) + LAYER_GAP
+    xs2 = place_row(y2, [w, w, w], canvas_pad)
+    l2 = [
+        Box(xs2[0], y2, w, "runtime stack", ["Python ≥3.14 · uv", "FastAPI + uvicorn", "httpx · pydantic-settings", "boto3 snapshots"], strong=True),
+        Box(xs2[1], y2, w, "EventBusPort / NATS", ["NatsJetStreamEventBus", "stream SALDA_PAYMENTS", "or InMemoryEventBus", "event_catalog.py"], strong=True),
+        Box(xs2[2], y2, w, "pey · Banxico rail", ["api.pey.mx CoDi", "Standard Webhooks", "SPEI bank→bank", "Salda holds $0"]),
     ]
-    h3 = node_h(4)
+    boxes.extend(l2)
+    for b in l2:
+        parts.append(b.markup)
+    parts.append(curve(l1[1], l2[0], "stack"))
+    parts.append(curve(l1[1], l2[1], "bus"))
+    parts.append(curve(l1[1], l2[2], "rail"))
 
-    band4 = y3 + h3 + 18
-    y4 = y3 + h3 + gap_y
-    r4 = [
-        (x1, "ChargePaid · JetStream", ["salda.payments.paid", "durable salda-rooms-reconciler", "Nats-Msg-Id = charge_id", "pey webhook → PAID"], True),
-        (x2, "on_charge_paid → Core", ["leg PAID · progress_ratio", "RoomUpdatedEvent", "salda.rooms.{room_id}", "Core realtime"], False),
-        (x3, "pey · Banxico rail", ["api.pey.mx CoDi", "Standard Webhooks", "SPEI bank→bank", "Salda holds $0"], True),
+    y3 = max(b.bottom for b in l2) + LAYER_GAP
+    xs3 = place_row(y3, [w, w, w], canvas_pad)
+    l3 = [
+        Box(xs3[0], y3, w, "modules/settlements", ["SettlementUseCases", "optimizer · splitter", "sync HTTP only", "no NATS I/O"]),
+        Box(xs3[1], y3, w, "modules/rooms", ["RoomUseCases · ClearingRoom", "sub ChargePaidEvent", "pub RoomUpdatedEvent", "WS fan-out"], strong=True),
+        Box(xs3[2], y3, w, "modules/payments", ["CodiUseCases · webhooks", "PeyGatewayAdapter", "ledger + HMAC", "pub ChargePaidEvent"], strong=True),
     ]
-    h4 = node_h(4)
+    boxes.extend(l3)
+    for b in l3:
+        parts.append(b.markup)
+    parts.append(curve(l2[0], l3[0], "HTTP"))
+    parts.append(curve(l2[1], l3[1], "sub/pub"))
+    parts.append(curve(l2[1], l3[2], "publish"))
+    parts.append(curve(l2[2], l3[2], "gateway"))
 
-    canvas_w = x3 + col_w + 40
-    canvas_h = y4 + h4 + 56
+    # Vertical event trunk under payments (avoids same-row sibling curves)
+    ew = 300
+    ex = l3[2].cx - ew // 2
+    y4 = max(b.bottom for b in l3) + LAYER_GAP
+    e1 = Box(ex, y4, ew, "ChargePaid · JetStream", [
+        "salda.payments.paid",
+        "durable salda-rooms-reconciler",
+        "Nats-Msg-Id = charge_id",
+    ], strong=True)
+    boxes.append(e1)
+    parts.append(e1.markup)
+    parts.append(curve(l3[2], e1, "publish"))
 
-    n1 = "\n".join(node(x, y1, col_w, t, lines, strong=s) for x, t, lines, s in r1)
-    n2 = "\n".join(node(x, y2, col_w, t, lines, strong=s) for x, t, lines, s in r2)
-    n3 = "\n".join(node(x, y3, col_w, t, lines, strong=s) for x, t, lines, s in r3)
-    n4 = "\n".join(node(x, y4, col_w, t, lines, strong=s) for x, t, lines, s in r4)
+    y5 = e1.bottom + LAYER_GAP
+    e2 = Box(ex, y5, ew, "rooms.on_charge_paid", [
+        "leg PAID · progress_ratio",
+        "then publish RoomUpdated",
+        "reason LEG_PAID",
+    ])
+    boxes.append(e2)
+    parts.append(e2.markup)
+    parts.append(curve(e1, e2, "JetStream"))
 
-    body = f'''
-  {txt(40, 34, "salda — internal architecture", size=16, weight="700")}
-  {txt(40, 52, "organization · stack · modules · NATS messaging · pey rail (one map)", size=12, fill=DIM, weight="400")}
+    y6 = e2.bottom + LAYER_GAP
+    e3 = Box(ex, y6, ew, "RoomUpdated · Core → WS", [
+        "salda.rooms.{room_id}",
+        "wildcard salda.rooms.*",
+        "WS subscribers / disconnect",
+    ], strong=True)
+    boxes.append(e3)
+    parts.append(e3.markup)
+    parts.append(curve(e2, e3, "Core"))
 
-  {txt(40, band1, "actors + clients", size=11, fill=ACCENT, weight="600")}
-  {n1}
-  {h_edge(x1 + col_w, y1 + h1 // 2, x2, "HTTPS")}
-  {h_edge(x2 + col_w, y1 + h1 // 2, x3, "/pay")}
-
-  {txt(40, band2, "how it is built", size=11, fill=ACCENT, weight="600")}
-  {n2}
-  {v_edge(x2 + col_w // 2, y1 + h1, y2, "compose", label_side="right")}
-  {h_edge(x1 + col_w, y2 + h2 // 2, x2, "create_app")}
-  {h_edge(x2 + col_w, y2 + h2 // 2, x3, "lifespan")}
-
-  {txt(40, band3, "bounded contexts", size=11, fill=ACCENT, weight="600")}
-  {n3}
-  {v_edge(x2 + col_w // 2, y2 + h2, y3, "wire UCs", label_side="right")}
-  {h_edge(x1 + col_w, y3 + h3 // 2, x2, "residual")}
-  {h_edge(x2 + col_w, y3 + h3 // 2, x3, "issue MC")}
-
-  {txt(40, band4, "NATS events + external rail", size=11, fill=ACCENT, weight="600")}
-  {n4}
-  {v_edge(x3 + col_w // 2, y3 + h3, y4, "publish", label_side="left")}
-  {h_edge(x1 + col_w, y4 + h4 // 2, x2, "JetStream")}
-  {h_edge(x2 + col_w, y4 + h4 // 2, x3, "CoDi/SPEI")}
-
-  {txt(40, canvas_h - 18, "E2E: webhook → ChargePaid (JetStream) → rooms → RoomUpdated (Core) → WS · settlements = sync HTTP only", size=11, fill=DIM, weight="400")}
-'''
+    assert_no_overlap(boxes)
+    canvas_w = max(b.x + b.w for b in boxes) + canvas_pad
+    canvas_h = max(b.bottom for b in boxes) + 52
+    parts.append(
+        txt(
+            40,
+            canvas_h - 18,
+            "E2E: pey webhook → ChargePaid (JetStream) → rooms → RoomUpdated (Core) → WS",
+            size=11,
+            fill=DIM,
+            weight="400",
+        )
+    )
     (OUT / "internals.svg").write_text(
-        svg(
-            canvas_w,
-            canvas_h,
-            body,
-            "salda internal architecture",
-            "Unified actors stack modules NATS events and pey rail",
-        ),
+        svg(canvas_w, canvas_h, "\n".join(parts), "salda internal architecture tree", "Curved unified internals tree"),
         encoding="utf-8",
     )
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for name in (*REMOVED, "nats-flow.svg", "internal-errors.svg"):
+    for name in REMOVED:
         path = OUT / name
         if path.exists():
             path.unlink()
@@ -460,7 +554,7 @@ def main() -> None:
     write_codi()
     write_settlement()
     write_internals()
-    print(f"wrote 5 diagrams → {OUT}")
+    print(f"wrote 5 curved-tree diagrams → {OUT}")
 
 
 if __name__ == "__main__":
