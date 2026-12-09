@@ -1,0 +1,10 @@
+region                   = "us-east-1"
+environment              = "prod"
+bucket_name              = "salda-artifacts-UNIQUE"
+snapshot_retention_days  = 30
+cloudfront_price_class   = "PriceClass_100"
+enable_cloudfront_logging = false
+
+# Optional custom domain (ACM must be in us-east-1):
+# cloudfront_aliases    = ["cdn.example.com"]
+# acm_certificate_arn   = "arn:aws:acm:us-east-1:123456789012:certificate/…"
