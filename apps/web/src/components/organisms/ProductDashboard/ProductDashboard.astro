@@ -1,0 +1,34 @@
+---
+import { BackOfficeWorkbench } from '@/components/organisms/BackOfficeWorkbench/BackOfficeWorkbench';
+import type { GatewayStatus } from '@/features/payments/types/types';
+import type { SettlementPreset } from '@/features/settlements/types/types';
+
+interface Props {
+  initialStatus: GatewayStatus | null;
+  initialPresets: SettlementPreset[];
+}
+
+const { initialStatus, initialPresets } = Astro.props;
+---
+
+<section class="product-dash" aria-label="Consola Salda">
+  <BackOfficeWorkbench
+    client:load
+    initialStatus={initialStatus}
+    initialPresets={initialPresets}
+  />
+</section>
+
+<style>
+  .product-dash {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-dash > :global(.console-layout) {
+    flex: 1;
+    min-height: 0;
+  }
+</style>
