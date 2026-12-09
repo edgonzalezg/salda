@@ -1,0 +1,106 @@
+---
+import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
+
+interface Props {
+  label: string;
+  href: string;
+  variant?: 'orange' | 'white' | 'ghost' | 'link';
+  icon?: 'up-right' | 'play' | 'arrow' | 'none';
+  external?: boolean;
+}
+
+const {
+  label,
+  href,
+  variant = 'orange',
+  icon = variant === 'link' ? 'arrow' : 'none',
+  external = false
+} = Astro.props;
+---
+
+<a
+  class:list={['pill-btn', variant]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  {icon === 'play' && <Play size={12} fill="currentColor" strokeWidth={2} aria-hidden="true" />}
+  <span>{label}</span>
+  {icon === 'up-right' && <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />}
+  {icon === 'arrow' && (
+    <span class="pill-arrow" aria-hidden="true">
+      <ArrowRight size={15} strokeWidth={2.1} />
+    </span>
+  )}
+</a>
+
+<style>
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-family: var(--font-body);
+    font-size: var(--text-14);
+    font-weight: 560;
+    line-height: 1;
+    border-radius: var(--radius-control);
+    white-space: nowrap;
+    transition:
+      background-color 180ms var(--ease-out),
+      color 180ms var(--ease-out),
+      border-color 180ms var(--ease-out);
+  }
+
+  .pill-btn.orange {
+    background: var(--orange);
+    color: var(--ink-white);
+    padding: 0.7rem 1.05rem;
+  }
+
+  .pill-btn.orange:hover {
+    background: var(--orange-hover);
+  }
+
+  .pill-btn.white {
+    background: var(--ink-white);
+    color: var(--bg-black);
+    padding: 0.7rem 1.15rem;
+    font-weight: 600;
+  }
+
+  .pill-btn.white:hover {
+    background: var(--ink-gray-100);
+  }
+
+  .pill-btn.ghost {
+    color: var(--ink-gray-80);
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .pill-btn.ghost:hover {
+    color: var(--ink-white);
+    border-color: var(--border-strong);
+  }
+
+  .pill-btn.link {
+    color: var(--orange);
+    padding: 0.25rem 0;
+    gap: 0.4rem;
+    border-radius: var(--radius-xs);
+  }
+
+  .pill-btn.link:hover {
+    color: var(--orange-soft);
+  }
+
+  .pill-arrow {
+    display: inline-flex;
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .pill-btn.link:hover .pill-arrow {
+    transform: translateX(3px);
+  }
+</style>
