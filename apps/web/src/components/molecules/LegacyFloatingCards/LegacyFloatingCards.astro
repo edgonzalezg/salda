@@ -1,0 +1,391 @@
+---
+import { Minus, Paperclip, Square, X } from 'lucide-react';
+---
+
+<div class="legacy-layer" aria-hidden="true">
+  <div class="legacy-cluster legacy-cluster--left">
+    <div class="retro-window" data-float-left>
+      <div class="retro-titlebar">
+        <span class="retro-title t-mono">Captura_CLABE_manual.exe</span>
+        <span class="retro-controls">
+          <span><Minus size={9} strokeWidth={2.5} /></span>
+          <span><Square size={8} strokeWidth={2.2} /></span>
+          <span><X size={9} strokeWidth={2.5} /></span>
+        </span>
+      </div>
+      <div class="retro-menubar">
+        <span>Archivo</span>
+        <span>Conciliar</span>
+        <span>Ayuda</span>
+      </div>
+      <div class="retro-body">
+        <div class="retro-field">
+          <span class="retro-label">CLABE destino</span>
+          <span class="retro-input t-mono">012180••••••9814</span>
+        </div>
+        <div class="retro-field">
+          <span class="retro-label">Comprobante</span>
+          <span class="retro-input">IMG_4821_whatsapp.jpg</span>
+        </div>
+        <div class="retro-footer">
+          <span class="retro-warn">Pendiente verificar</span>
+          <span class="retro-btn">Validar</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="retro-slip" data-float-left>
+      <span class="retro-slip-kicker t-mono">TPV TRADICIONAL</span>
+      <strong class="retro-slip-rate">3.5% + IVA</strong>
+      <span class="retro-slip-sub">Liquidación 24–48 hrs</span>
+    </div>
+  </div>
+
+  <div class="legacy-cluster legacy-cluster--right">
+    <div class="paper-invoice" data-float-right>
+      <div class="binder-clip">
+        <Paperclip size={24} strokeWidth={2.1} />
+      </div>
+      <div class="invoice-head">
+        <span class="invoice-code t-mono">NOTA #0184</span>
+        <span class="invoice-stamp">MANUAL</span>
+      </div>
+      <div class="invoice-rows">
+        <div class="invoice-row">
+          <span>Subtotal venta</span>
+          <span class="t-mono">$4,200.00</span>
+        </div>
+        <div class="invoice-row invoice-row--fee">
+          <span>Comisión terminal</span>
+          <span class="t-mono">-$147.00</span>
+        </div>
+        <div class="invoice-row">
+          <span>Conciliación</span>
+          <span>Hoja de cálculo</span>
+        </div>
+      </div>
+      <div class="invoice-total">
+        <span>Retenido</span>
+        <strong class="t-mono">48 hrs</strong>
+      </div>
+    </div>
+
+    <div class="sticky-note" data-float-right>
+      <div class="sticky-pin"></div>
+      <p class="sticky-title">Verificar transferencia en WhatsApp</p>
+      <ul class="sticky-list">
+        <li><Square size={11} strokeWidth={2} /> <span>Pedir captura al cliente</span></li>
+        <li><Square size={11} strokeWidth={2} /> <span>Revisar 18 dígitos CLABE</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .legacy-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .legacy-cluster {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .legacy-cluster--left {
+    left: max(-1.5rem, calc(50% - 660px));
+    width: 248px;
+  }
+
+  .legacy-cluster--right {
+    right: max(-1.5rem, calc(50% - 660px));
+    width: 244px;
+    align-items: flex-end;
+  }
+
+  .retro-window {
+    width: 246px;
+    background: #d8d6cf;
+    color: #161616;
+    border: 2px solid #f4f3ef;
+    border-right-color: #6b6a66;
+    border-bottom-color: #6b6a66;
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65);
+    transform: rotate(-5.5deg);
+    font-size: 0.72rem;
+  }
+
+  .retro-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.32rem 0.45rem;
+    background: linear-gradient(90deg, #273b63 0%, #4e6997 100%);
+    color: #ffffff;
+    font-size: 0.67rem;
+    font-weight: 600;
+  }
+
+  .retro-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .retro-controls {
+    display: inline-flex;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .retro-controls span {
+    width: 14px;
+    height: 14px;
+    background: #d8d6cf;
+    color: #111111;
+    border: 1px solid #ffffff;
+    border-right-color: #5a5a58;
+    border-bottom-color: #5a5a58;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    line-height: 1;
+  }
+
+  .retro-menubar {
+    display: flex;
+    gap: 0.65rem;
+    padding: 0.22rem 0.5rem;
+    border-bottom: 1px solid #b5b3ac;
+    font-size: 0.66rem;
+    color: #333333;
+  }
+
+  .retro-body {
+    padding: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .retro-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .retro-label {
+    font-size: 0.64rem;
+    color: #464644;
+  }
+
+  .retro-input {
+    background: #ffffff;
+    border: 1px solid #7f7f7b;
+    border-right-color: #efeee9;
+    border-bottom-color: #efeee9;
+    padding: 0.25rem 0.4rem;
+    font-size: 0.68rem;
+    color: #111111;
+  }
+
+  .retro-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.2rem;
+  }
+
+  .retro-warn {
+    font-size: 0.64rem;
+    color: #9a3412;
+    font-weight: 600;
+  }
+
+  .retro-btn {
+    background: #d8d6cf;
+    border: 1.5px solid #ffffff;
+    border-right-color: #5e5e5a;
+    border-bottom-color: #5e5e5a;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: #111111;
+  }
+
+  .retro-slip {
+    width: 186px;
+    margin-left: 1.4rem;
+    background: #171718;
+    border: 1px dashed #3a3a3d;
+    border-radius: var(--radius-control);
+    padding: 0.75rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    transform: rotate(3.5deg);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+  }
+
+  .retro-slip-kicker {
+    font-size: 0.625rem;
+    color: var(--ink-gray-50);
+    letter-spacing: 0.05em;
+  }
+
+  .retro-slip-rate {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    color: #ededed;
+  }
+
+  .retro-slip-sub {
+    font-size: 0.7rem;
+    color: var(--ink-gray-40);
+  }
+
+  .paper-invoice {
+    position: relative;
+    width: 230px;
+    background: #f6f4ee;
+    color: #1c1917;
+    border-radius: var(--radius-sm);
+    padding: 1.45rem 1rem 0.95rem;
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.68);
+    transform: rotate(4.5deg);
+    font-size: 0.72rem;
+  }
+
+  .binder-clip {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    background: var(--orange);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .invoice-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px dashed #d6d3cb;
+    margin-bottom: 0.6rem;
+  }
+
+  .invoice-code {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #44403c;
+  }
+
+  .invoice-stamp {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #b45309;
+    border: 1px solid #d97706;
+    border-radius: var(--radius-xs);
+    padding: 0.08rem 0.3rem;
+  }
+
+  .invoice-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.36rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid #e7e5df;
+  }
+
+  .invoice-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: #44403c;
+    font-size: 0.69rem;
+  }
+
+  .invoice-row--fee {
+    color: #b91c1c;
+    font-weight: 600;
+  }
+
+  .invoice-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+    font-size: 0.72rem;
+    color: #1c1917;
+  }
+
+  .sticky-note {
+    position: relative;
+    width: 212px;
+    background: linear-gradient(165deg, #fef08a 0%, #facc15 100%);
+    color: #292524;
+    padding: 0.95rem 0.95rem 1.05rem;
+    border-radius: var(--radius-surface);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+    transform: rotate(-4.5deg);
+    margin-right: 0.85rem;
+  }
+
+  .sticky-pin {
+    width: 44px;
+    height: 11px;
+    background: rgba(255, 255, 255, 0.38);
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+  }
+
+  .sticky-title {
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.28;
+    color: #1c1917;
+    margin-bottom: 0.5rem;
+  }
+
+  .sticky-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.24rem;
+    font-size: 0.69rem;
+    color: #44403c;
+  }
+
+  .sticky-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  @media (max-width: 1140px) {
+    .legacy-layer {
+      display: none;
+    }
+  }
+</style>
