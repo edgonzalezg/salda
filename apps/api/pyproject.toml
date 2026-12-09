@@ -1,0 +1,103 @@
+[project]
+name = "salda"
+version = "0.2.0"
+description = "Universal CoDi payment and multi-party settlement API powered by pey"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "boto3>=1.44.21",
+    "fastapi>=0.165.2",
+    "httpx>=0.28.1",
+    "nats-py>=2.17.0",
+    "pydantic-settings>=2.16.4",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.17",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "ty>=0.0.1a7",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "ASYNC", "B", "C4", "DTZ", "E", "F", "FAST", "FURB", "I", "LOG", "N", "PERF", "PIE", "PT",
+    "PTH", "RET", "RUF", "S", "SIM", "TID", "UP", "W",
+]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]
+
+[tool.ty.rules]
+all = "error"
+
+[tool.ty.terminal]
+error-on-warning = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["--import-mode=importlib"]
+
+[tool.importlinter]
+root_package = "salda"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Dependencies point inward"
+type = "layers"
+containers = [
+    "salda.modules.payments",
+    "salda.modules.rooms",
+    "salda.modules.settlements",
+    "salda.shared",
+]
+layers = ["bootstrap", "entrypoints | adapters", "application", "domain"]
+
+[[tool.importlinter.contracts]]
+name = "Shared code does not know business modules"
+type = "layers"
+layers = ["salda.main", "salda.modules", "salda.shared"]
+
+[[tool.importlinter.contracts]]
+name = "Bounded contexts do not import each other"
+type = "independence"
+modules = [
+    "salda.modules.payments",
+    "salda.modules.rooms",
+    "salda.modules.settlements",
+]
+
+[[tool.importlinter.contracts]]
+name = "Entrypoints do not know adapters"
+type = "forbidden"
+source_modules = ["salda.modules.*.entrypoints", "salda.shared.entrypoints"]
+forbidden_modules = ["salda.modules.*.adapters", "salda.shared.adapters"]
+
+[[tool.importlinter.contracts]]
+name = "Main only wires bootstrap and entrypoints"
+type = "forbidden"
+allow_indirect_imports = true
+source_modules = ["salda.main"]
+forbidden_modules = ["salda.modules.*.adapters", "salda.shared.adapters"]
+
+[[tool.importlinter.contracts]]
+name = "Domain and application stay framework free"
+type = "forbidden"
+source_modules = [
+    "salda.modules.*.domain",
+    "salda.modules.*.application",
+    "salda.shared.domain",
+    "salda.shared.application",
+]
+forbidden_modules = ["fastapi", "pydantic", "pydantic_settings", "httpx", "boto3", "nats"]
