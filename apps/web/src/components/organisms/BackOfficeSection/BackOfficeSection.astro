@@ -1,0 +1,128 @@
+---
+import EyebrowBadge from '@/components/atoms/EyebrowBadge/EyebrowBadge.astro';
+import { BackOfficeWorkbench } from '@/components/organisms/BackOfficeWorkbench/BackOfficeWorkbench';
+import type { GatewayStatus } from '@/features/payments/types/types';
+import type { SettlementPreset } from '@/features/settlements/types/types';
+
+interface Props {
+  initialStatus: GatewayStatus | null;
+  initialPresets: SettlementPreset[];
+}
+
+const { initialStatus, initialPresets } = Astro.props;
+---
+
+<section id="workbench" class="bo-section" data-reveal>
+  <div class="shell">
+    <div class="bo-header">
+      <div class="bo-header-main">
+        <EyebrowBadge label="Demo interactiva" />
+        <h2 class="t-h5 bo-title">Abre una sala, cobra por CoDi y mira cerrarse la cuenta en vivo</h2>
+      </div>
+
+      <div class="bo-callouts">
+        <div class="bo-callout">
+          <p class="bo-callout-text">
+            <strong>Reduce</strong> transferencias con compensación automática
+          </p>
+        </div>
+        <div class="bo-callout">
+          <p class="bo-callout-text">
+            <strong>Cobra</strong> cada parte con QR, Push o Link CoDi
+          </p>
+        </div>
+        <div class="bo-callout">
+          <p class="bo-callout-text">
+            <strong>Confirma</strong> cada pago en tiempo real por Banxico
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <BackOfficeWorkbench
+      client:visible
+      initialStatus={initialStatus}
+      initialPresets={initialPresets}
+    />
+  </div>
+</section>
+
+<style>
+  .bo-section {
+    background: transparent;
+    padding-block: var(--space-section);
+  }
+
+  .bo-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+    gap: var(--space-8) var(--space-10);
+    align-items: end;
+    margin-bottom: var(--space-section-sm);
+  }
+
+  .bo-header-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .bo-title {
+    max-width: 20ch;
+    letter-spacing: -0.028em;
+  }
+
+  .bo-callouts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .bo-callout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-4) 0 0;
+  }
+
+  .bo-callout + .bo-callout {
+    padding-left: var(--space-4);
+    border-left: 1px solid var(--border-subtle);
+  }
+
+  .bo-callout-text {
+    font-size: var(--text-14);
+    color: var(--ink-gray-50);
+    line-height: 1.45;
+  }
+
+  .bo-callout-text strong {
+    color: var(--ink-white);
+    font-weight: 560;
+  }
+
+  @media (max-width: 960px) {
+    .bo-header {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .bo-callouts {
+      grid-template-columns: 1fr;
+    }
+
+    .bo-callout {
+      padding: var(--space-3) 0;
+    }
+
+    .bo-callout + .bo-callout {
+      padding-left: 0;
+      border-left: none;
+      border-top: 1px solid var(--border-subtle);
+    }
+  }
+</style>
