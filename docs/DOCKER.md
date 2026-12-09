@@ -89,7 +89,7 @@ Plantilla: [`.env.example`](../.env.example). Secretos **solo** en servidor / Op
 | `PEY_API_KEY` | sí (demo live) | Clave productiva pey |
 | `PEY_API_BASE_URL` | | Default `https://api.pey.mx` |
 | `PEY_WEBHOOK_SECRET` | recomendada | Standard Webhooks; sin ella los webhooks live fallan cerrados |
-| `PEY_SUCCESS_URL` | | Default demo: `https://salda.edggdev.cloud/pago-exitoso` |
+| `PEY_SUCCESS_URL` | | Default demo: `https://salda.edggdev.cloud/payment-success` |
 | `PEY_BACK_URL` | | Default demo: `https://salda.edggdev.cloud/` |
 | `NATS_URL` | | En compose: `nats://nats:4222`; vacío → bus in-memory |
 | `GATEWAY_BIND` / `GATEWAY_PORT` | local | Solo compose local (`127.0.0.1` / `8180`) |

@@ -1,0 +1,56 @@
+---
+import EyebrowBadge from '@/components/atoms/EyebrowBadge/EyebrowBadge.astro';
+import PillButton from '@/components/atoms/PillButton/PillButton.astro';
+import BaseLayout from '@/layouts/BaseLayout/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Payment confirmed · Salda"
+  description="CoDi payment return URL for pey redirects. Status is confirmed via signed webhooks."
+>
+  <section class="payment-success">
+    <div class="shell payment-success__shell">
+      <EyebrowBadge variant="dot" label="pey · CoDi return" />
+      <h1 class="t-h1 payment-success__title">Payment return</h1>
+      <p class="t-18 payment-success__lead">
+        If the bank completed the CoDi charge, Salda updates the console and public room from the
+        signed pey webhook — not from this redirect alone.
+      </p>
+      <div class="payment-success__actions">
+        <PillButton href="/app" label="Open console" variant="orange" />
+        <PillButton href="/" label="Home" variant="ghost" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .payment-success {
+    min-height: 70vh;
+    display: grid;
+    place-items: center;
+    padding: clamp(2rem, 6vw, 4rem) 0;
+  }
+
+  .payment-success__shell {
+    max-width: 36rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .payment-success__title {
+    margin: 0;
+  }
+
+  .payment-success__lead {
+    margin: 0;
+    opacity: 0.85;
+  }
+
+  .payment-success__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+</style>

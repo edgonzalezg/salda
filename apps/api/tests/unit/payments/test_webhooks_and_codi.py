@@ -47,7 +47,7 @@ async def test_codi_pii_masking_and_webhook_replay_protection() -> None:
         api_configured=True,
         webhook_secret_configured=True,
         api_base_url="https://api.pey.mx",
-        success_url="https://salda.edggdev.cloud/pago-exitoso",
+        success_url="https://salda.edggdev.cloud/payment-success",
         back_url="https://salda.edggdev.cloud/",
     )
     gateway = PeySimulatorAdapter()
@@ -134,7 +134,7 @@ def test_webhook_fails_closed_without_secret() -> None:
         api_configured=False,
         webhook_secret_configured=False,
         api_base_url="https://api.pey.mx",
-        success_url="https://salda.edggdev.cloud/pago-exitoso",
+        success_url="https://salda.edggdev.cloud/payment-success",
         back_url="https://salda.edggdev.cloud/",
     )
     webhooks = WebhookUseCases(
