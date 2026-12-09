@@ -1,0 +1,129 @@
+---
+interface Props {
+  /**
+   * animated = landing ink + ascii
+   * smoke = console contrast (ink only, quieter scrim)
+   * none = solid fill
+   */
+  mode?: 'animated' | 'smoke' | 'none';
+}
+
+const { mode = 'animated' } = Astro.props;
+const isOff = mode === 'none';
+const isSmoke = mode === 'smoke';
+const isOn = !isOff;
+---
+
+{
+  isOff ? (
+    <div class="continuous-backdrop is-plain" aria-hidden="true" data-continuous-backdrop="off"></div>
+  ) : (
+    <div
+      class:list={['continuous-backdrop', isSmoke && 'is-console-smoke']}
+      aria-hidden="true"
+      data-continuous-backdrop={isSmoke ? 'smoke' : 'on'}
+      data-ink-mode={isSmoke ? 'smoke' : 'animated'}
+    >
+      <canvas class="backdrop-smoke" data-ink-field></canvas>
+      {!isSmoke && <canvas class="backdrop-ascii" data-ascii-field></canvas>}
+      <div class="backdrop-scrim"></div>
+    </div>
+  )
+}
+
+{
+  isOn && (
+    <script>
+      import { mountAsciiField } from '@/features/webgl/asciiFieldCanvas/asciiFieldCanvas';
+      import { mountInkField } from '@/features/webgl/inkFieldCanvas/inkFieldCanvas';
+
+      const root = document.querySelector<HTMLElement>(
+        '[data-continuous-backdrop="on"], [data-continuous-backdrop="smoke"]'
+      );
+      if (!root) {
+        // no-op
+      } else {
+        const inkMode = root.dataset.inkMode === 'smoke' ? 'smoke' : 'animated';
+        const getScrollProgress = () => {
+          if (inkMode === 'smoke') return 0.18;
+          const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+          return window.scrollY / maxScroll;
+        };
+
+        const cleanups: Array<() => void> = [];
+
+        const smokeCanvas = root.querySelector<HTMLCanvasElement>('canvas[data-ink-field]');
+        if (smokeCanvas) {
+          // Console keeps soft motion so the ink field reads as atmosphere, not a flat fill.
+          cleanups.push(mountInkField(smokeCanvas, getScrollProgress));
+        }
+
+        if (inkMode === 'animated') {
+          const asciiCanvas = root.querySelector<HTMLCanvasElement>('canvas[data-ascii-field]');
+          if (asciiCanvas) {
+            cleanups.push(mountAsciiField(asciiCanvas, getScrollProgress));
+          }
+        }
+
+        window.addEventListener(
+          'pagehide',
+          () => {
+            cleanups.forEach((fn) => fn());
+          },
+          { once: true }
+        );
+      }
+    </script>
+  )
+}
+
+<style is:global>
+  .continuous-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: #090706;
+  }
+
+  .continuous-backdrop.is-plain {
+    background: var(--bg-black);
+  }
+
+  .continuous-backdrop .backdrop-smoke,
+  .continuous-backdrop .backdrop-ascii,
+  .continuous-backdrop .backdrop-scrim {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .continuous-backdrop .backdrop-smoke {
+    z-index: 1;
+  }
+
+  .continuous-backdrop .backdrop-ascii {
+    z-index: 2;
+    opacity: 0.06;
+    mix-blend-mode: screen;
+  }
+
+  .continuous-backdrop .backdrop-scrim {
+    z-index: 3;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.18) 100%);
+  }
+
+  .continuous-backdrop.is-console-smoke .backdrop-smoke {
+    opacity: 0.55;
+    filter: saturate(0.85) brightness(0.95);
+  }
+
+  .continuous-backdrop.is-console-smoke .backdrop-scrim {
+    background:
+      radial-gradient(110% 70% at 8% 0%, rgba(245, 73, 0, 0.05), transparent 50%),
+      linear-gradient(180deg, rgba(9, 7, 6, 0.28) 0%, rgba(9, 7, 6, 0.46) 100%);
+  }
+</style>
