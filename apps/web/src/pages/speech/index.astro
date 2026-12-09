@@ -1,0 +1,200 @@
+---
+import PillButton from '@/components/atoms/PillButton/PillButton.astro';
+import BaseLayout from '@/layouts/BaseLayout/BaseLayout.astro';
+
+const beats = [
+  {
+    t: '0:00',
+    title: 'Apertura',
+    body: 'En México dividir una cuenta todavía se resuelve con capturas de WhatsApp o con una terminal que cobra 3.5%. Salda cambia eso: divide, compensa y cobra con CoDi, sin comisión y sin custodia de fondos.'
+  },
+  {
+    t: '0:20',
+    title: 'Problema',
+    body: 'Amigos, roomies y proveedores se deben entre sí. El dinero da vueltas. Nadie sabe quién ya pagó. Y si cobras con TPV, pierdes margen.'
+  },
+  {
+    t: '0:45',
+    title: 'Solución',
+    body: 'Una consola con cuatro módulos: Cobros, Dividir cuentas, Canales CoDi y Resultados. El dinero viaja por pey hacia Banxico, directo a la cuenta destino.'
+  },
+  {
+    t: '1:25',
+    title: 'Demo en vivo',
+    body: 'Abrir /app · emitir QR en una sala · optimizar un split · confirmar el cobro · ver la sala llegar a 100% cuando CoDi responde.'
+  },
+  {
+    t: '2:35',
+    title: 'Cierre',
+    body: 'Salda no es un wallet ni un concentrador: organiza quién paga a quién y dispara CoDi solo por el saldo que importa. Open source. Gracias.'
+  }
+] as const;
+---
+
+<BaseLayout
+  title="Salda · Speech Hackatón México"
+  description="Guion de presentación de Salda para el jurado del Hackatón México."
+>
+  <section class="speech-page">
+    <div class="shell speech-inner">
+      <header class="speech-head" data-tour="speech-head">
+        <p class="speech-kicker">Hackatón México · ≤ 3 min</p>
+        <h1 class="t-h3 speech-title">Speech de Salda</h1>
+        <p class="speech-lede">
+          Presenta con esta página abierta junto a la consola. Cada bloque es un tramo del pitch oral.
+        </p>
+        <div class="speech-actions" data-tour="speech-actions">
+          <PillButton variant="orange" label="Abrir consola" href="/app" />
+          <PillButton variant="ghost" label="Volver al inicio" href="/" />
+          <button type="button" class="speech-tour-btn" data-start-site-tour>Tour</button>
+        </div>
+      </header>
+
+      <ol class="speech-beats" data-tour="speech-beats">
+        {beats.map((beat, index) => (
+          <li class="speech-beat" data-reveal>
+            <div class="speech-beat-meta">
+              <span class="speech-time">{beat.t}</span>
+              <span class="speech-index">{String(index + 1).padStart(2, '0')}</span>
+            </div>
+            <div class="speech-beat-copy">
+              <h2 class="speech-beat-title">{beat.title}</h2>
+              <p class="speech-beat-body">{beat.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { startSiteTour } from '@/features/showcase/siteTour/siteTour';
+
+  document.querySelectorAll<HTMLElement>('[data-start-site-tour]').forEach((button) => {
+    button.addEventListener('click', () => startSiteTour({ force: true, surface: 'speech' }));
+  });
+</script>
+
+<style>
+  .speech-page {
+    padding-block: clamp(6.5rem, 10vw, 8.5rem) clamp(4rem, 8vw, 6rem);
+  }
+
+  .speech-inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 4vw, 3rem);
+    max-width: 52rem;
+  }
+
+  .speech-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .speech-kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-12);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-orange, #f54900);
+  }
+
+  .speech-title {
+    margin: 0;
+    letter-spacing: -0.03em;
+  }
+
+  .speech-lede {
+    margin: 0;
+    color: var(--ink-gray-60);
+    font-size: var(--text-16);
+    line-height: 1.55;
+    max-width: 40rem;
+  }
+
+  .speech-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .speech-tour-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--app-border-soft);
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--ink-gray-100);
+    font-size: var(--text-14);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .speech-tour-btn:hover {
+    border-color: var(--app-border);
+    color: var(--ink-white);
+  }
+
+  .speech-beats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .speech-beat {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .speech-beat-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .speech-time {
+    font-family: var(--font-mono);
+    font-size: var(--text-13);
+    color: var(--accent-orange, #f54900);
+  }
+
+  .speech-index {
+    font-size: var(--text-12);
+    color: var(--ink-gray-50);
+    letter-spacing: 0.06em;
+  }
+
+  .speech-beat-title {
+    margin: 0 0 0.4rem;
+    font-size: var(--text-18);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .speech-beat-body {
+    margin: 0;
+    color: var(--ink-gray-70);
+    line-height: 1.55;
+    font-size: var(--text-15);
+  }
+
+  @media (max-width: 640px) {
+    .speech-beat {
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+  }
+</style>
