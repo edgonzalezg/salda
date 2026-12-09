@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img" aria-labelledby="title desc">
+  <title id="title">System context</title>
+  <desc id="desc">Salda architecture diagram — System context</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#f54900"/>
+    </marker>
+    <linearGradient id="ember" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f54900" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#090706" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .t { font-family: 'Plus Jakarta Sans', 'IBM Plex Sans', system-ui, sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+    </style>
+  </defs>
+  <rect width="800" height="440" fill="#090706"/>
+  <rect width="800" height="440" fill="url(#ember)"/>
+  
+  <text x="40" y="42" class="t" font-size="20" font-weight="700" fill="#f4eee8">Salda · Diagrama de contexto (C4 L1)</text>
+  <text x="40" y="64" class="t" font-size="13" font-weight="500" fill="#a89888">Quién habla con quién en el sistema de cobro grupal CoDi</text>
+  
+  <rect x="300" y="110" width="200" height="90" rx="12" fill="#1a1410" stroke="#f54900" stroke-width="1.2"/>
+  <text x="314" y="134" class="t" font-size="13" font-weight="700" fill="#f4eee8">Salda Platform</text>
+  <text x="314" y="158" class="t" font-size="11" fill="#a89888">Web Astro/React</text>
+<text x="314" y="174" class="t" font-size="11" fill="#a89888">API FastAPI</text>
+<text x="314" y="190" class="t" font-size="11" fill="#a89888">Consola /app</text>
+
+  
+  <rect x="40" y="120" width="180" height="80" rx="12" fill="#140f0c" stroke="#3a2c22" stroke-width="1.2"/>
+  <text x="54" y="144" class="t" font-size="13" font-weight="700" fill="#f4eee8">Operador / PyME</text>
+  <text x="54" y="168" class="t" font-size="11" fill="#a89888">Abre consola</text>
+<text x="54" y="184" class="t" font-size="11" fill="#a89888">Divide y cobra</text>
+
+  
+  <rect x="580" y="120" width="180" height="80" rx="12" fill="#140f0c" stroke="#3a2c22" stroke-width="1.2"/>
+  <text x="594" y="144" class="t" font-size="13" font-weight="700" fill="#f4eee8">Participante</text>
+  <text x="594" y="168" class="t" font-size="11" fill="#a89888">Paga leg CoDi</text>
+<text x="594" y="184" class="t" font-size="11" fill="#a89888">Ve sala pública</text>
+
+  
+  <rect x="80" y="280" width="200" height="90" rx="12" fill="#1a1410" stroke="#f54900" stroke-width="1.2"/>
+  <text x="94" y="304" class="t" font-size="13" font-weight="700" fill="#f4eee8">pey</text>
+  <text x="94" y="328" class="t" font-size="11" fill="#a89888">API CoDi</text>
+<text x="94" y="344" class="t" font-size="11" fill="#a89888">Webhooks HMAC</text>
+
+  
+  <rect x="320" y="280" width="200" height="90" rx="12" fill="#140f0c" stroke="#3a2c22" stroke-width="1.2"/>
+  <text x="334" y="304" class="t" font-size="13" font-weight="700" fill="#f4eee8">Banxico / SPEI</text>
+  <text x="334" y="328" class="t" font-size="11" fill="#a89888">Liquidación 24/7</text>
+<text x="334" y="344" class="t" font-size="11" fill="#a89888">Banco ↔ banco</text>
+
+  
+  <rect x="560" y="280" width="200" height="90" rx="12" fill="#140f0c" stroke="#3a2c22" stroke-width="1.2"/>
+  <text x="574" y="304" class="t" font-size="13" font-weight="700" fill="#f4eee8">Banca móvil</text>
+  <text x="574" y="328" class="t" font-size="11" fill="#a89888">App CoDi del user</text>
+<text x="574" y="344" class="t" font-size="11" fill="#a89888">Confirma pago</text>
+
+  <line x1="220" y1="160" x2="300" y2="160" stroke="#f54900" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="500" y1="160" x2="580" y2="160" stroke="#f54900" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="360" y1="200" x2="180" y2="280" stroke="#f54900" stroke-width="1.6" marker-end="url(#arrow)"/><text x="270.0" y="232.0" class="mono" font-size="10" fill="#ff7a3d" text-anchor="middle">issue</text>
+  <line x1="400" y1="200" x2="420" y2="280" stroke="#f54900" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="450" y1="200" x2="620" y2="280" stroke="#f54900" stroke-width="1.6" marker-end="url(#arrow)"/><text x="535.0" y="232.0" class="mono" font-size="10" fill="#ff7a3d" text-anchor="middle">pay UX</text>
+  <line x1="280" y1="310" x2="320" y2="310" stroke="#f54900" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="520" y1="310" x2="560" y2="310" stroke="#f54900" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="40" y="410" class="t" font-size="12" font-weight="500" fill="#a89888">Límite de confianza: Salda no custodia fondos ni guarda CLABE/teléfonos completos</text>
+
+</svg>

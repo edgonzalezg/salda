@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430" role="img" aria-labelledby="title desc">
+  <title id="title">Room flow</title>
+  <desc id="desc">Salda architecture diagram — Room flow</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#f54900"/>
+    </marker>
+    <linearGradient id="ember" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f54900" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#090706" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .t { font-family: 'Plus Jakarta Sans', 'IBM Plex Sans', system-ui, sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+    </style>
+  </defs>
+  <rect width="820" height="430" fill="#090706"/>
+  <rect width="820" height="430" fill="url(#ember)"/>
+  
+  <text x="40" y="42" class="t" font-size="20" font-weight="700" fill="#f4eee8">Salda · Sala de cobro grupal</text>
+  <text x="40" y="64" class="t" font-size="13" font-weight="500" fill="#a89888">ClearingRoom: un enlace compartible, N legs, confirmación CoDi en vivo</text>
+  
+  <rect x="40" y="100" width="170" height="110" rx="12" fill="#1a1410" stroke="#f54900" stroke-width="1.2"/>
+  <text x="54" y="124" class="t" font-size="13" font-weight="700" fill="#f4eee8">A. Escenario</text>
+  <text x="54" y="148" class="t" font-size="11" fill="#a89888">Cena / viaje / roomies</text>
+<text x="54" y="164" class="t" font-size="11" fill="#a89888">Preset o split custom</text>
+<text x="54" y="180" class="t" font-size="11" fill="#a89888">Consola · Cobros</text>
+
+  
+  <rect x="240" y="100" width="170" height="110" rx="12" fill="#140f0c" stroke="#3a2c22" stroke-width="1.2"/>
+  <text x="254" y="124" class="t" font-size="13" font-weight="700" fill="#f4eee8">B. Create room</text>
+  <text x="254" y="148" class="t" font-size="11" fill="#a89888">POST rooms API</text>
+<text x="254" y="164" class="t" font-size="11" fill="#a89888">legs deudor→acreedor</text>
+<text x="254" y="180" class="t" font-size="11" fill="#a89888">mode=live siempre</text>
+
+  
+  <rect x="440" y="100" width="170" height="110" rx="12" fill="#140f0c" stroke="#3a2c22" stroke-width="1.2"/>
+  <text x="454" y="124" class="t" font-size="13" font-weight="700" fill="#f4eee8">C. Emitir CoDi</text>
+  <text x="454" y="148" class="t" font-size="11" fill="#a89888">QR · Push · Link</text>
+<text x="454" y="164" class="t" font-size="11" fill="#a89888">issueLegCharge</text>
+<text x="454" y="180" class="t" font-size="11" fill="#a89888">pey Banxico</text>
+
+  
+  <rect x="640" y="100" width="140" height="110" rx="12" fill="#1a1410" stroke="#f54900" stroke-width="1.2"/>
+  <text x="654" y="124" class="t" font-size="13" font-weight="700" fill="#f4eee8">D. Webhook</text>
+  <text x="654" y="148" class="t" font-size="11" fill="#a89888">Firma HMAC</text>
+<text x="654" y="164" class="t" font-size="11" fill="#a89888">leg → PAID</text>
+<text x="654" y="180" class="t" font-size="11" fill="#a89888">sala → SETTLED</text>
+
+  <line x1="210" y1="155" x2="240" y2="155" stroke="#f54900" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="410" y1="155" x2="440" y2="155" stroke="#f54900" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="610" y1="155" x2="640" y2="155" stroke="#f54900" stroke-width="1.6" marker-end="url(#arrow)"/>
+  
+  <rect x="40" y="250" width="360" height="140" rx="12" fill="#140f0c" stroke="#3a2c22" stroke-width="1.2"/>
+  <text x="54" y="274" class="t" font-size="13" font-weight="700" fill="#f4eee8">Participante (vista pública /pay/:id)</text>
+  <text x="54" y="298" class="t" font-size="11" fill="#a89888">Abre el deep link de la sala</text>
+<text x="54" y="314" class="t" font-size="11" fill="#a89888">Ve su leg y canal de cobro</text>
+<text x="54" y="330" class="t" font-size="11" fill="#a89888">Paga en su banca CoDi</text>
+<text x="54" y="346" class="t" font-size="11" fill="#a89888">Progreso de sala en tiempo real</text>
+
+  
+  <rect x="430" y="250" width="350" height="140" rx="12" fill="#1a1410" stroke="#f54900" stroke-width="1.2"/>
+  <text x="444" y="274" class="t" font-size="13" font-weight="700" fill="#f4eee8">Operador (consola dual panel)</text>
+  <text x="444" y="298" class="t" font-size="11" fill="#a89888">Panel izquierdo: legs y emisión</text>
+<text x="444" y="314" class="t" font-size="11" fill="#a89888">Panel derecho: QR / resultado</text>
+<text x="444" y="330" class="t" font-size="11" fill="#a89888">Tour y métrica de avance %</text>
+<text x="444" y="346" class="t" font-size="11" fill="#a89888">Sin simulación local: solo live pey</text>
+
+
+</svg>
