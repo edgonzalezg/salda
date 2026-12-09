@@ -1,0 +1,16 @@
+---
+import { StickyProductBreakdown } from '@/components/organisms/StickyProductBreakdown/StickyProductBreakdown';
+---
+
+<section id="breakdown" class="breakdown-section" data-reveal data-tour="site-breakdown">
+  <div class="shell">
+    <StickyProductBreakdown client:visible />
+  </div>
+</section>
+
+<style>
+  .breakdown-section {
+    background: transparent;
+    padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  }
+</style>
