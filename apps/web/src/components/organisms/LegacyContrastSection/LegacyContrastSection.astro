@@ -1,0 +1,74 @@
+---
+import EyebrowBadge from '@/components/atoms/EyebrowBadge/EyebrowBadge.astro';
+import LegacyFloatingCards from '@/components/molecules/LegacyFloatingCards/LegacyFloatingCards.astro';
+
+const leadWords =
+  'Durante años, negocios y equipos en México han tenido que elegir entre comisiones del 3.5% en terminales o conciliar CLABEs y capturas de pantalla a mano.'.split(
+    ' '
+  );
+
+const closingWords = 'Construimos la capa de cobro directa que faltaba.'.split(' ');
+---
+
+<section class="contrast-section" data-contrast-section data-tour="site-legacy">
+  <LegacyFloatingCards />
+
+  <div class="shell contrast-inner">
+    <EyebrowBadge variant="dot" label="Cómo se cobraba antes" />
+
+    <p class="contrast-editorial">
+      {leadWords.map((word, index) => (
+        <>
+          <span class="scrub-word" data-scrub-word>{word}</span>{index < leadWords.length - 1 ? ' ' : ''}
+        </>
+      ))}
+    </p>
+
+    <p class="contrast-editorial contrast-editorial--closing">
+      {closingWords.map((word, index) => (
+        <>
+          <span class="scrub-word" data-scrub-word>{word}</span>{index < closingWords.length - 1 ? ' ' : ''}
+        </>
+      ))}
+    </p>
+  </div>
+</section>
+
+<style>
+  .contrast-section {
+    position: relative;
+    background: transparent;
+    padding-block: clamp(6rem, 12vw, 10.5rem);
+    overflow: clip;
+  }
+
+  .contrast-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .contrast-editorial {
+    font-family: var(--font-heading);
+    font-size: clamp(1.65rem, 1rem + 2.1vw, 2.65rem);
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: -0.028em;
+    color: #525252;
+    text-wrap: balance;
+  }
+
+  .contrast-editorial--closing {
+    max-width: 24ch;
+  }
+
+  .scrub-word {
+    color: #525252;
+    transition: color 120ms linear;
+  }
+</style>
