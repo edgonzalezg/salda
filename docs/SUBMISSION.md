@@ -1,6 +1,15 @@
 # Entrega Hackatón México · Salda
 
-Paquete listo para el Portal ([sección 10](https://hackatonmexico.com/reglas)). Cierre: **15 dic 2026, 23:59** Hora Oficial (CDMX).
+> Paquete listo para el Portal · [Reglas §10](https://hackatonmexico.com/reglas) · Cumplimiento detallado: [`RULES.md`](./RULES.md)  
+> Cierre: **15 dic 2026, 23:59** Hora Oficial (CDMX)
+
+```mermaid
+flowchart LR
+  Portal[Portal pey.build] --> S[SUBMISSION]
+  S --> Demo[salda.edggdev.cloud]
+  S --> Video[Video ≤3 min]
+  S --> Repo[GitHub salda]
+```
 
 ## Checklist Portal
 

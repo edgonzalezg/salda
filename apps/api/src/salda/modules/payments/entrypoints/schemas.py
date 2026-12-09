@@ -50,10 +50,6 @@ class UpdatePaymentLinkRequest(BaseModel):
     mode: PaymentMode = PaymentMode.LIVE
 
 
-class SimulateWebhookRequest(BaseModel):
-    charge_id: str = Field(min_length=4, max_length=64)
-
-
 class PaymentChargeResponse(BaseModel):
     id: str
     channel: PaymentChannel

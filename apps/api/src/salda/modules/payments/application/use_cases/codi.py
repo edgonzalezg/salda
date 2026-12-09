@@ -12,7 +12,7 @@ from salda.modules.payments.domain.charge import (
     PaymentStatus,
 )
 from salda.modules.payments.domain.runtime import PeyRuntimeConfig
-from salda.shared.domain.errors import InvalidInputError, UnavailableError
+from salda.shared.domain.errors import ForbiddenError, InvalidInputError, UnavailableError
 
 
 def _quantize(amount: Decimal) -> Decimal:
@@ -31,17 +31,18 @@ class CodiUseCases:
         *,
         config: PeyRuntimeConfig,
         live_gateway: PeyGatewayPort,
-        sim_gateway: PeyGatewayPort,
         ledger: PaymentLedgerPort,
     ) -> None:
         self._config = config
         self._live_gateway = live_gateway
-        self._sim_gateway = sim_gateway
         self._ledger = ledger
 
-    def _select(self, mode: PaymentMode) -> PeyGatewayPort:
-        if mode is PaymentMode.SIMULATION:
-            return self._sim_gateway
+    def _gateway(self, mode: PaymentMode) -> PeyGatewayPort:
+        if mode is not PaymentMode.LIVE:
+            raise ForbiddenError(
+                "simulation_forbidden",
+                "Simulated CoDi charges are disabled; use productive pey (live) only",
+            )
         if not self._config.api_configured:
             raise UnavailableError(
                 "pey_not_configured", "PEY_API_KEY is not configured on the server"
@@ -66,7 +67,7 @@ class CodiUseCases:
             raise InvalidInputError("invalid_expiration", "Expiration must be 0 or at least 360s")
         clean_amount = _quantize(amount_mxn)
         clean_concept = concept.strip()[:40] or "Cobro Salda"
-        data = await self._select(mode).create_codi_qr(
+        data = await self._gateway(mode).create_codi_qr(
             amount_mxn=clean_amount,
             concept=clean_concept,
             expiration=expiration,
@@ -78,7 +79,7 @@ class CodiUseCases:
         charge = PaymentCharge(
             id=f"chg_{uuid4().hex[:12]}",
             channel=PaymentChannel.CODI_QR,
-            mode=mode,
+            mode=PaymentMode.LIVE,
             status=PaymentStatus.PENDING,
             amount_mxn=clean_amount,
             concept=clean_concept,
@@ -112,7 +113,7 @@ class CodiUseCases:
             raise InvalidInputError("invalid_expiration", "Push expiration must be at least 360s")
         clean_amount = _quantize(amount_mxn)
         clean_concept = concept.strip()[:40] or "Cobro Salda"
-        data = await self._select(mode).create_codi_push(
+        data = await self._gateway(mode).create_codi_push(
             amount_mxn=clean_amount,
             phone_number=phone_number,
             concept=clean_concept,
@@ -124,7 +125,7 @@ class CodiUseCases:
         charge = PaymentCharge(
             id=f"chg_{uuid4().hex[:12]}",
             channel=PaymentChannel.CODI_PUSH,
-            mode=mode,
+            mode=PaymentMode.LIVE,
             status=PaymentStatus.PENDING,
             amount_mxn=clean_amount,
             concept=clean_concept,

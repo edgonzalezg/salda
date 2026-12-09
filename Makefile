@@ -2,22 +2,32 @@
 
 API_DIR := apps/api
 WEB_DIR := apps/web
-COMPOSE := docker compose --env-file .env -f infra/compose/compose.yaml -f infra/compose/compose.rustfs.yaml
+COMPOSE_LOCAL := docker compose --env-file .env -f infra/compose/compose.yaml -f infra/compose/compose.rustfs.yaml
+COMPOSE_PROD := docker compose --env-file .env -f compose.yaml
 
-.PHONY: help up down logs dev-web check lint lint-api lint-web format format-api test audit
+.PHONY: help up down logs up-prod down-prod build-prod dev-web check lint lint-api lint-web format format-api test audit
 
 help: ## Show available targets
 	@awk 'BEGIN { FS = ":.*## " } \
 		/^[a-z-]+:.*## / { printf "  %-14s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
-up: ## Start Salda gateway, API, web and RustFS
-	$(COMPOSE) up -d --build --wait
+up: ## Start local stack (gateway :8180 + RustFS)
+	$(COMPOSE_LOCAL) up -d --build --wait
 
-down: ## Stop all containers
-	$(COMPOSE) down
+down: ## Stop local stack
+	$(COMPOSE_LOCAL) down
 
-logs: ## Tail gateway and API logs
-	$(COMPOSE) logs -f gateway api
+logs: ## Tail gateway and API logs (local)
+	$(COMPOSE_LOCAL) logs -f gateway api
+
+up-prod: ## Build/run production-shaped compose (gateway :8080)
+	$(COMPOSE_PROD) up -d --build --wait
+
+down-prod: ## Stop production-shaped compose
+	$(COMPOSE_PROD) down
+
+build-prod: ## Build production images only
+	$(COMPOSE_PROD) build
 
 dev-web: ## Run Astro dev server with hot reload against local gateway
 	API_ORIGIN=http://127.0.0.1:8180 pnpm --dir $(WEB_DIR) run dev -- --host 127.0.0.1 --port 5173

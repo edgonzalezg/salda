@@ -12,7 +12,12 @@ from salda.modules.payments.domain.charge import (
     PaymentStatus,
 )
 from salda.modules.payments.domain.runtime import PeyRuntimeConfig
-from salda.shared.domain.errors import InvalidInputError, NotFoundError, UnavailableError
+from salda.shared.domain.errors import (
+    ForbiddenError,
+    InvalidInputError,
+    NotFoundError,
+    UnavailableError,
+)
 
 
 class PaymentLinkUseCases:
@@ -23,17 +28,18 @@ class PaymentLinkUseCases:
         *,
         config: PeyRuntimeConfig,
         live_gateway: PeyGatewayPort,
-        sim_gateway: PeyGatewayPort,
         ledger: PaymentLedgerPort,
     ) -> None:
         self._config = config
         self._live_gateway = live_gateway
-        self._sim_gateway = sim_gateway
         self._ledger = ledger
 
-    def _select(self, mode: PaymentMode) -> PeyGatewayPort:
-        if mode is PaymentMode.SIMULATION:
-            return self._sim_gateway
+    def _gateway(self, mode: PaymentMode) -> PeyGatewayPort:
+        if mode is not PaymentMode.LIVE:
+            raise ForbiddenError(
+                "simulation_forbidden",
+                "Simulated payment links are disabled; use productive pey (live) only",
+            )
         if not self._config.api_configured:
             raise UnavailableError(
                 "pey_not_configured", "PEY_API_KEY is not configured on the server"
@@ -55,7 +61,7 @@ class PaymentLinkUseCases:
             raise InvalidInputError("invalid_amount", "Amount must be greater than 0 MXN")
         clean_amount = amount_mxn.quantize(Decimal("0.01"))
         clean_concept = concept.strip()[:60] or "Cobro Salda"
-        data = await self._select(mode).create_payment_link(
+        data = await self._gateway(mode).create_payment_link(
             amount_mxn=clean_amount,
             success_url=self._config.success_url,
             back_url=self._config.back_url,
@@ -67,7 +73,7 @@ class PaymentLinkUseCases:
         charge = PaymentCharge(
             id=f"chg_{uuid4().hex[:12]}",
             channel=PaymentChannel.PAYMENT_LINK,
-            mode=mode,
+            mode=PaymentMode.LIVE,
             status=PaymentStatus.PENDING,
             amount_mxn=clean_amount,
             concept=clean_concept,
@@ -87,7 +93,7 @@ class PaymentLinkUseCases:
         clean_amount = amount_mxn.quantize(Decimal("0.01"))
         existing = self._ledger.get_charge_by_external_id(link_id)
         effective_mode = existing.mode if existing else mode
-        await self._select(effective_mode).update_payment_link(
+        await self._gateway(effective_mode).update_payment_link(
             link_id=link_id, amount_mxn=clean_amount
         )
         if existing is None:
@@ -99,7 +105,7 @@ class PaymentLinkUseCases:
     async def get(self, *, link_id: str, mode: PaymentMode) -> dict[str, object]:
         existing = self._ledger.get_charge_by_external_id(link_id)
         effective_mode = existing.mode if existing else mode
-        data = await self._select(effective_mode).get_payment_link(link_id=link_id)
+        data = await self._gateway(effective_mode).get_payment_link(link_id=link_id)
         if existing and str(data.get("status", "")).upper() in {"PAID", "COMPLETED"}:
             self._ledger.save_charge(existing.mark_paid(datetime.now(UTC)))
         return data

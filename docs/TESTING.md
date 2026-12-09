@@ -1,6 +1,8 @@
 # Pruebas · Salda
 
-Alineado a la entrega: la Demo Pública y el video deben mostrar cobros CoDi **live** vía pey (ambiente productivo). La suite automática no sustituye esa demo.
+> Demo Pública y video = cobros CoDi **live** (pey productivo).  
+> Suite automática ≠ sustituto de la demo del jurado.  
+> Docker: [`DOCKER.md`](./DOCKER.md) · Reglas: [`RULES.md`](./RULES.md)
 
 ## Para el jurado (manual)
 

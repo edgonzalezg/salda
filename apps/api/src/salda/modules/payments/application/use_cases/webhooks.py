@@ -5,15 +5,13 @@ from uuid import uuid4
 
 from salda.modules.payments.application.ports.ledger import PaymentLedgerPort
 from salda.modules.payments.application.ports.webhook_verifier import WebhookVerifierPort
-from salda.modules.payments.domain.charge import PaymentChannel, PaymentMode
+from salda.modules.payments.domain.charge import PaymentMode
 from salda.modules.payments.domain.runtime import PeyRuntimeConfig
 from salda.modules.payments.domain.webhook import WebhookRecord
 from salda.shared.application.events import EventPublisherPort
 from salda.shared.domain.errors import (
     ConflictError,
-    ForbiddenError,
     InvalidInputError,
-    NotFoundError,
     UnauthorizedError,
     UnavailableError,
 )
@@ -66,39 +64,6 @@ class WebhookUseCases:
         if msg_id:
             self._ledger.mark_webhook_id(msg_id)
         return self._record(payload=payload, verified=True, mode=PaymentMode.LIVE)
-
-    def simulate_for_local_charge(self, *, charge_id: str) -> WebhookRecord:
-        charge = self._ledger.get_charge_by_id(charge_id)
-        if charge is None:
-            raise NotFoundError("charge_not_found", "Charge not found")
-        if charge.mode is not PaymentMode.SIMULATION:
-            raise ForbiddenError(
-                "cannot_simulate_live_charge",
-                "Local webhook simulation is forbidden for live pey charges",
-            )
-        now = datetime.now(UTC)
-        event_by_channel = {
-            PaymentChannel.CODI_QR: "codi.qr.payment_received",
-            PaymentChannel.CODI_PUSH: "codi.pn.payment_received",
-            PaymentChannel.PAYMENT_LINK: "payment-link.status_update",
-        }
-        payload: dict[str, object] = {
-            "type": event_by_channel[charge.channel],
-            "amount": float(charge.amount_mxn),
-            "concept": charge.concept,
-            "datePaid": int(now.timestamp()),
-            "numRef": charge.num_ref or "0",
-            "transactionId": charge.external_id,
-            "simulated": True,
-        }
-        if charge.channel is PaymentChannel.CODI_QR:
-            payload["codiQrId"] = charge.external_id
-        elif charge.channel is PaymentChannel.CODI_PUSH:
-            payload["codiId"] = charge.codi_id or charge.external_id
-        else:
-            payload["paymentLinkId"] = charge.external_id
-            payload["status"] = "PAID"
-        return self._record(payload=payload, verified=True, mode=PaymentMode.SIMULATION)
 
     def _record(
         self, *, payload: dict[str, object], verified: bool, mode: PaymentMode

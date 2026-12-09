@@ -20,12 +20,12 @@ services:
   gateway:
     <<: *hardening
     user: envoy
-    image: envoyproxy/envoy:v1.39.6
+    build:
+      context: ./infra/envoy
+      dockerfile: Dockerfile
     mem_limit: 256m
     ports:
       - "8080:8080"
-    volumes:
-      - ./infra/envoy/envoy.yaml:/etc/envoy/envoy.yaml:ro
     networks: [edge]
     depends_on:
       api:

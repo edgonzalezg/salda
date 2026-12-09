@@ -1,5 +1,5 @@
 import re
-from datetime import datetime
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -9,6 +9,7 @@ from salda.modules.rooms.adapters.memory import MemoryRoomRepository
 from salda.modules.rooms.application.use_cases import RoomUseCases
 from salda.modules.rooms.domain.room import NewRoomLeg, RoomLegStatus, RoomStatus
 from salda.shared.domain.errors import ConflictError, InvalidInputError, NotFoundError
+from salda.shared.domain.events import ChargePaidEvent
 
 ROOM_ID_RE = re.compile(r"^SAL-[A-Z0-9]{6}$")
 
@@ -20,7 +21,7 @@ def test_clearing_room_lifecycle_through_event_bus() -> None:
             json={
                 "title": "Ciclo Proveedores Mayo",
                 "category": "suppliers",
-                "mode": "simulation",
+                "mode": "live",
                 "original_cents": 60_000,
                 "residual_cents": 25_000,
                 "saved_cents": 35_000,
@@ -53,35 +54,29 @@ def test_clearing_room_lifecycle_through_event_bus() -> None:
         leg_one_id = room["legs"][0]["leg_id"]
         leg_two_id = room["legs"][1]["leg_id"]
 
-        qr_res = client.post(
-            "/api/payments/codi/qr",
-            json={
-                "amount_mxn": "150.00",
-                "concept": "Leg 1 clearing",
-                "mode": "simulation",
-            },
-        )
-        assert qr_res.status_code == 201
-        qr_charge = qr_res.json()
-
         attach_one = client.post(
             f"/api/rooms/{room_id}/legs/{leg_one_id}/charge",
             json={
-                "charge_id": qr_charge["id"],
-                "channel": qr_charge["channel"],
-                "external_id": qr_charge["external_id"],
-                "qr_string": qr_charge["qr_string"],
+                "charge_id": "chg_leg_one_qr",
+                "channel": "codi_qr",
+                "external_id": "ext_leg_one",
+                "qr_string": "codi://fixture-one",
             },
         )
         assert attach_one.status_code == 200
         attached_one = attach_one.json()
         assert attached_one["status"] == RoomStatus.OPEN
         assert attached_one["legs"][0]["status"] == RoomLegStatus.ISSUED
-        assert attached_one["legs"][0]["charge_id"] == qr_charge["id"]
+        assert attached_one["legs"][0]["charge_id"] == "chg_leg_one_qr"
         assert attached_one["legs"][1]["status"] == RoomLegStatus.PENDING
 
-        sim_one = client.post("/api/webhooks/pey/simulate", json={"charge_id": qr_charge["id"]})
-        assert sim_one.status_code == 200
+        client.app.state.event_bus.publish(
+            ChargePaidEvent(
+                charge_id="chg_leg_one_qr",
+                external_id="ext_leg_one",
+                paid_at=datetime.now(UTC),
+            )
+        )
 
         after_one = client.get(f"/api/rooms/{room_id}")
         assert after_one.status_code == 200
@@ -105,35 +100,27 @@ def test_clearing_room_lifecycle_through_event_bus() -> None:
         )
         assert reattach_paid.status_code == 409
 
-        push_res = client.post(
-            "/api/payments/codi/push",
-            json={
-                "amount_mxn": "100.00",
-                "phone_number": "5512345678",
-                "concept": "Leg 2 clearing",
-                "mode": "simulation",
-            },
-        )
-        assert push_res.status_code == 200
-        push_charge = push_res.json()
-
         attach_two = client.post(
             f"/api/rooms/{room_id}/legs/{leg_two_id}/charge",
             json={
-                "charge_id": push_charge["id"],
-                "channel": push_charge["channel"],
-                "external_id": push_charge["external_id"],
-                "phone_masked": push_charge["phone_number_masked"],
+                "charge_id": "chg_leg_two_push",
+                "channel": "codi_push",
+                "external_id": "ext_leg_two",
+                "phone_masked": "••••••5678",
             },
         )
         assert attach_two.status_code == 200
         attached_two = attach_two.json()
         assert attached_two["legs"][1]["status"] == RoomLegStatus.ISSUED
         assert attached_two["legs"][1]["phone_masked"] == "••••••5678"
-        assert "5512345678" not in attach_two.text
 
-        sim_two = client.post("/api/webhooks/pey/simulate", json={"charge_id": push_charge["id"]})
-        assert sim_two.status_code == 200
+        client.app.state.event_bus.publish(
+            ChargePaidEvent(
+                charge_id="chg_leg_two_push",
+                external_id="ext_leg_two",
+                paid_at=datetime.now(UTC),
+            )
+        )
 
         after_two = client.get(f"/api/rooms/{room_id}")
         assert after_two.status_code == 200
@@ -160,7 +147,7 @@ def test_room_validation_pii_sanitization_and_bounded_memory() -> None:
         use_cases.create_room(
             title="Empty",
             category="group",
-            mode="simulation",
+            mode="live",
             original_cents=1000,
             residual_cents=1000,
             saved_cents=0,
@@ -172,7 +159,7 @@ def test_room_validation_pii_sanitization_and_bounded_memory() -> None:
         use_cases.create_room(
             title="Zero amount",
             category="group",
-            mode="simulation",
+            mode="live",
             original_cents=1000,
             residual_cents=1000,
             saved_cents=0,
@@ -189,7 +176,7 @@ def test_room_validation_pii_sanitization_and_bounded_memory() -> None:
     first = use_cases.create_room(
         title="Room 1",
         category="group",
-        mode="simulation",
+        mode="live",
         original_cents=5000,
         residual_cents=5000,
         saved_cents=0,
@@ -210,7 +197,7 @@ def test_room_validation_pii_sanitization_and_bounded_memory() -> None:
     second = use_cases.create_room(
         title="Room 2",
         category="group",
-        mode="simulation",
+        mode="live",
         original_cents=3000,
         residual_cents=3000,
         saved_cents=0,
@@ -229,7 +216,7 @@ def test_room_validation_pii_sanitization_and_bounded_memory() -> None:
     third = use_cases.create_room(
         title="Room 3",
         category="group",
-        mode="simulation",
+        mode="live",
         original_cents=2000,
         residual_cents=2000,
         saved_cents=0,
@@ -249,7 +236,7 @@ def test_clearing_room_websocket_pushes_snapshot_and_live_updates() -> None:
             json={
                 "title": "Cena Roma Norte",
                 "category": "friends",
-                "mode": "simulation",
+                "mode": "live",
                 "original_cents": 40_000,
                 "residual_cents": 20_000,
                 "saved_cents": 20_000,
@@ -273,24 +260,13 @@ def test_clearing_room_websocket_pushes_snapshot_and_live_updates() -> None:
             ws.send_text("ping")
             assert ws.receive_json() == {"type": "pong"}
 
-            qr_res = client.post(
-                "/api/payments/codi/qr",
-                json={
-                    "amount_mxn": "200.00",
-                    "concept": "Cena Roma Norte",
-                    "mode": "simulation",
-                },
-            )
-            assert qr_res.status_code == 201
-            charge = qr_res.json()
-
             attach_res = client.post(
                 f"/api/rooms/{room_id}/legs/{leg_id}/charge",
                 json={
-                    "charge_id": charge["id"],
-                    "channel": charge["channel"],
-                    "external_id": charge["external_id"],
-                    "qr_string": charge["qr_string"],
+                    "charge_id": "chg_ws_qr",
+                    "channel": "codi_qr",
+                    "external_id": "ext_ws_qr",
+                    "qr_string": "codi://fixture-ws",
                 },
             )
             assert attach_res.status_code == 200
@@ -300,8 +276,13 @@ def test_clearing_room_websocket_pushes_snapshot_and_live_updates() -> None:
             assert attached_msg["reason"] == "charge_attached"
             assert attached_msg["room"]["legs"][0]["status"] == RoomLegStatus.ISSUED
 
-            sim_res = client.post("/api/webhooks/pey/simulate", json={"charge_id": charge["id"]})
-            assert sim_res.status_code == 200
+            client.app.state.event_bus.publish(
+                ChargePaidEvent(
+                    charge_id="chg_ws_qr",
+                    external_id="ext_ws_qr",
+                    paid_at=datetime.now(UTC),
+                )
+            )
 
             paid_msg = ws.receive_json()
             assert paid_msg["type"] == "room_updated"

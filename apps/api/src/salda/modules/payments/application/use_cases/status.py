@@ -11,12 +11,11 @@ class PaymentStatusUseCases:
         self._ledger = ledger
 
     def gateway_status(self) -> GatewayStatus:
-        mode = PaymentMode.LIVE if self._config.api_configured else PaymentMode.SIMULATION
         return GatewayStatus(
             api_configured=self._config.api_configured,
             webhook_secret_configured=self._config.webhook_secret_configured,
             api_base_url=self._config.api_base_url,
-            default_mode=mode,
+            default_mode=PaymentMode.LIVE,
         )
 
     def list_charges(self) -> list[PaymentCharge]:

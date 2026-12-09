@@ -24,8 +24,8 @@ class PeySettings(BaseSettings):
     api_key: SecretStr | None = None
     api_base_url: AnyHttpUrl = Field(default=AnyHttpUrl("https://api.pey.mx"))
     webhook_secret: SecretStr | None = None
-    success_url: AnyHttpUrl = Field(default=AnyHttpUrl("https://salda.mx/pago-exitoso"))
-    back_url: AnyHttpUrl = Field(default=AnyHttpUrl("https://salda.mx/"))
+    success_url: AnyHttpUrl = Field(default=AnyHttpUrl("https://salda.edggdev.cloud/pago-exitoso"))
+    back_url: AnyHttpUrl = Field(default=AnyHttpUrl("https://salda.edggdev.cloud/"))
     timeout_seconds: float = 12.0
 
     @property

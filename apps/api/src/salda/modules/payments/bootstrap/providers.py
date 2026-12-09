@@ -8,7 +8,6 @@ from salda.config.settings import PeySettings, StorageSettings
 from salda.modules.payments.adapters.ledger.memory import MemoryPaymentLedger
 from salda.modules.payments.adapters.ledger.s3_snapshot import S3LedgerSnapshotStore
 from salda.modules.payments.adapters.pey.gateway import PeyGatewayAdapter
-from salda.modules.payments.adapters.pey.simulator import PeySimulatorAdapter
 from salda.modules.payments.adapters.pey.transport import PeyHttpTransport
 from salda.modules.payments.adapters.pey.webhooks import StandardWebhookVerifier
 from salda.modules.payments.application.use_cases.codi import CodiUseCases
@@ -36,7 +35,6 @@ async def payments_lifespan(app: FastAPI) -> AsyncGenerator[None]:
     )
     http_client = httpx.AsyncClient()
     live_gateway = PeyGatewayAdapter(PeyHttpTransport(pey_settings, http_client))
-    sim_gateway = PeySimulatorAdapter()
     snapshot_store = (
         S3LedgerSnapshotStore(storage_settings)
         if storage_settings.endpoint_url is not None
@@ -48,10 +46,10 @@ async def payments_lifespan(app: FastAPI) -> AsyncGenerator[None]:
     event_bus = get_event_bus(app) if hasattr(app.state, "event_bus") else None
 
     app.state.codi_use_cases = CodiUseCases(
-        config=config, live_gateway=live_gateway, sim_gateway=sim_gateway, ledger=ledger
+        config=config, live_gateway=live_gateway, ledger=ledger
     )
     app.state.link_use_cases = PaymentLinkUseCases(
-        config=config, live_gateway=live_gateway, sim_gateway=sim_gateway, ledger=ledger
+        config=config, live_gateway=live_gateway, ledger=ledger
     )
     app.state.status_use_cases = PaymentStatusUseCases(config=config, ledger=ledger)
     app.state.webhook_use_cases = WebhookUseCases(

@@ -6,7 +6,7 @@ from salda.modules.payments.domain.charge import MetadataMap
 
 
 class PeySimulatorAdapter:
-    """Local sandbox PeyGatewayPort adapter used only when mode='simulation' is selected."""
+    """Test double for PeyGatewayPort."""
 
     def __init__(self) -> None:
         self._links: dict[str, dict[str, object]] = {}

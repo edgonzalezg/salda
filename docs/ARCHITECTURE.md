@@ -1,8 +1,9 @@
 # Arquitectura técnica · Salda
 
-Monorepo: `apps/web` (Astro + React) y `apps/api` (FastAPI hexagonal) integrado con pey para Mensajes de Cobro CoDi (QR, Push, Link).
+> Monorepo `apps/web` (Astro + React) + `apps/api` (FastAPI hexagonal) → pey CoDi (QR · Push · Link).  
+> Ops: [`DOCKER.md`](./DOCKER.md) · Cumplimiento: [`RULES.md`](./RULES.md)
 
-Diagramas: `docs/diagrams/` (árboles jerárquicos, nodos redondeados, chips en etiquetas; conectores rectos por defecto, Bezier solo si hace falta). Regenerar: `python3 scripts/generate_architecture_diagrams.py`.
+Diagramas en `docs/diagrams/` (también `/speech`).
 
 ## System context (C4 L1)
 

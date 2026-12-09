@@ -47,12 +47,12 @@ async def test_codi_pii_masking_and_webhook_replay_protection() -> None:
         api_configured=True,
         webhook_secret_configured=True,
         api_base_url="https://api.pey.mx",
-        success_url="https://salda.mx/pago-exitoso",
-        back_url="https://salda.mx/",
+        success_url="https://salda.edggdev.cloud/pago-exitoso",
+        back_url="https://salda.edggdev.cloud/",
     )
-    sim = PeySimulatorAdapter()
+    gateway = PeySimulatorAdapter()
     ledger = MemoryPaymentLedger()
-    codi = CodiUseCases(config=config, live_gateway=sim, sim_gateway=sim, ledger=ledger)
+    codi = CodiUseCases(config=config, live_gateway=gateway, ledger=ledger)
     webhooks = WebhookUseCases(
         config=config, ledger=ledger, verifier=StandardWebhookVerifier(settings)
     )
@@ -63,10 +63,11 @@ async def test_codi_pii_masking_and_webhook_replay_protection() -> None:
         concept="Mesa 4",
         expiration=360,
         num_ref="1001",
-        mode=PaymentMode.SIMULATION,
+        mode=PaymentMode.LIVE,
     )
     assert push.phone_number_masked == "••••••5678"
     assert "5512345678" not in repr(push)
+    assert push.mode is PaymentMode.LIVE
 
     qr = await codi.create_qr(
         amount_mxn=Decimal("150.00"),
@@ -74,7 +75,7 @@ async def test_codi_pii_masking_and_webhook_replay_protection() -> None:
         expiration=600,
         num_ref="1001",
         generate_image=False,
-        mode=PaymentMode.SIMULATION,
+        mode=PaymentMode.LIVE,
     )
     body = json.dumps(
         {"type": "codi.qr.payment_received", "codiQrId": qr.external_id, "amount": 150}
@@ -106,16 +107,15 @@ async def test_codi_pii_masking_and_webhook_replay_protection() -> None:
             },
         )
 
-    live_qr = await codi.create_qr(
-        amount_mxn=Decimal("1.00"),
-        concept="Live",
-        expiration=360,
-        num_ref="1",
-        generate_image=False,
-        mode=PaymentMode.LIVE,
-    )
     with pytest.raises(ForbiddenError):
-        webhooks.simulate_for_local_charge(charge_id=live_qr.id)
+        await codi.create_qr(
+            amount_mxn=Decimal("1.00"),
+            concept="Sim banned",
+            expiration=360,
+            num_ref="1",
+            generate_image=False,
+            mode=PaymentMode.SIMULATION,
+        )
 
     with pytest.raises(InvalidInputError):
         await codi.send_push(
@@ -124,7 +124,7 @@ async def test_codi_pii_masking_and_webhook_replay_protection() -> None:
             concept="Bad",
             expiration=360,
             num_ref="1",
-            mode=PaymentMode.SIMULATION,
+            mode=PaymentMode.LIVE,
         )
 
 
@@ -134,8 +134,8 @@ def test_webhook_fails_closed_without_secret() -> None:
         api_configured=False,
         webhook_secret_configured=False,
         api_base_url="https://api.pey.mx",
-        success_url="https://salda.mx/pago-exitoso",
-        back_url="https://salda.mx/",
+        success_url="https://salda.edggdev.cloud/pago-exitoso",
+        back_url="https://salda.edggdev.cloud/",
     )
     webhooks = WebhookUseCases(
         config=config,

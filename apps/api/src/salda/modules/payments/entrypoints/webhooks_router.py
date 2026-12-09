@@ -4,10 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Request
 
 from salda.modules.payments.application.use_cases.webhooks import WebhookUseCases
-from salda.modules.payments.entrypoints.schemas import (
-    SimulateWebhookRequest,
-    WebhookRecordResponse,
-)
+from salda.modules.payments.entrypoints.schemas import WebhookRecordResponse
 
 
 def create_webhooks_router(provide_webhooks: Callable[..., WebhookUseCases]) -> APIRouter:
@@ -23,13 +20,6 @@ def create_webhooks_router(provide_webhooks: Callable[..., WebhookUseCases]) -> 
     async def receive_webhook(request: Request, webhooks: Webhooks) -> WebhookRecordResponse:
         raw_body = await request.body()
         record = webhooks.ingest(raw_body=raw_body, headers=dict(request.headers))
-        return WebhookRecordResponse.from_domain(record)
-
-    @router.post("/simulate", summary="Simulate a local webhook confirmation for sandbox charges")
-    def simulate_webhook(
-        payload: SimulateWebhookRequest, webhooks: Webhooks
-    ) -> WebhookRecordResponse:
-        record = webhooks.simulate_for_local_charge(charge_id=payload.charge_id)
         return WebhookRecordResponse.from_domain(record)
 
     return router
