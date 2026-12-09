@@ -43,15 +43,24 @@
 
 
   <path d="M494 187 C494 226.6 178 235.4 178 275" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
-  <text x="336.0" y="223.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">HTTPS</text>
+  
+  <rect x="313.0" y="222.0" width="46" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="336.0" y="234.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">HTTPS</text>
+
 
 
   <path d="M494 187 C530 226.6 458 235.4 494 275" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
-  <text x="499.4" y="223.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">compose</text>
+  
+  <rect x="470.4" y="222.0" width="58" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="499.4" y="234.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">compose</text>
+
 
 
   <path d="M494 187 C494 226.6 810 235.4 810 275" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
-  <text x="652.0" y="223.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">/pay</text>
+  
+  <rect x="632.0" y="222.0" width="40" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="652.0" y="234.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">/pay</text>
+
 
 
   <rect x="48" y="458" width="260" height="110" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
@@ -79,15 +88,24 @@
 
 
   <path d="M494 370 C494 409.6 178 418.4 178 458" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
-  <text x="336.0" y="406.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">stack</text>
+  
+  <rect x="313.0" y="405.0" width="46" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="336.0" y="417.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">stack</text>
+
 
 
   <path d="M494 370 C530 409.6 458 418.4 494 458" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
-  <text x="499.4" y="406.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">bus</text>
+  
+  <rect x="482.4" y="405.0" width="34" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="499.4" y="417.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">bus</text>
+
 
 
   <path d="M494 370 C494 409.6 810 418.4 810 458" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
-  <text x="652.0" y="406.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">rail</text>
+  
+  <rect x="632.0" y="405.0" width="40" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="652.0" y="417.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">rail</text>
+
 
 
   <rect x="48" y="656" width="260" height="110" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
@@ -115,19 +133,31 @@
 
 
   <path d="M178 568 C214 607.6 142 616.4 178 656" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
-  <text x="183.4" y="604.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">HTTP</text>
+  
+  <rect x="163.4" y="603.0" width="40" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="183.4" y="615.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">HTTP</text>
+
 
 
   <path d="M494 568 C530 607.6 458 616.4 494 656" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
-  <text x="499.4" y="604.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">sub/pub</text>
+  
+  <rect x="470.4" y="603.0" width="58" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="499.4" y="615.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">sub/pub</text>
+
 
 
   <path d="M494 568 C494 607.6 810 616.4 810 656" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
-  <text x="652.0" y="604.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">publish</text>
+  
+  <rect x="623.0" y="603.0" width="58" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="652.0" y="615.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">publish</text>
+
 
 
   <path d="M810 568 C846 607.6 774 616.4 810 656" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
-  <text x="815.4" y="604.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">gateway</text>
+  
+  <rect x="786.4" y="603.0" width="58" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="815.4" y="615.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">gateway</text>
+
 
 
   <rect x="660" y="854" width="300" height="95" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
@@ -138,7 +168,10 @@
 
 
   <path d="M810 766 C846 805.6 774 814.4 810 854" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
-  <text x="815.4" y="802.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">publish</text>
+  
+  <rect x="786.4" y="801.0" width="58" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="815.4" y="813.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">publish</text>
+
 
 
   <rect x="660" y="1037" width="300" height="95" rx="10" fill="#161210" stroke="#4a3f36" stroke-width="1.05"/>
@@ -149,7 +182,10 @@
 
 
   <path d="M810 949 C846 988.6 774 997.4 810 1037" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
-  <text x="815.4" y="985.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">JetStream</text>
+  
+  <rect x="780.4" y="984.0" width="70" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="815.4" y="996.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">JetStream</text>
+
 
 
   <rect x="660" y="1220" width="300" height="95" rx="10" fill="#161210" stroke="#e24a00" stroke-width="1.35"/>
@@ -160,7 +196,10 @@
 
 
   <path d="M810 1132 C846 1171.6 774 1180.4 810 1220" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
-  <text x="815.4" y="1168.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">Core</text>
+  
+  <rect x="795.4" y="1167.0" width="40" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="815.4" y="1179.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">Core</text>
+
 
 <text x="40" y="1349" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">E2E: pey webhook → ChargePaid (JetStream) → rooms → RoomUpdated (Core) → WS</text>
 </svg>

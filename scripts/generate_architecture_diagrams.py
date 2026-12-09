@@ -4,6 +4,7 @@
 Rules:
   - Root at top; children below; leaves at the bottom
   - Rounded rect nodes; every edge is a cubic Bezier (no straight/orthogonal)
+  - Edge labels sit in small sober chips (boxed) so they read apart from curves
   - Gutters large enough that nodes, labels and curves never overlap
   - Real package/port/subject names; no UI mockups; no AI filler
 
@@ -138,25 +139,34 @@ class Box:
         return self.y + self.h
 
 
+def edge_label(cx: float, cy: float, label: str) -> str:
+    """Small sober chip so edge text is distinct from the curve."""
+    if not label:
+        return ""
+    # IBM Plex Mono ~6.1px/char at 10px + horizontal padding
+    tw = max(28, int(len(label) * 6.1) + 16)
+    th = 18
+    x = cx - tw / 2
+    y = cy - th / 2
+    return f'''
+  <rect x="{x:.1f}" y="{y:.1f}" width="{tw}" height="{th}" rx="4" fill="{BG}" stroke="{STROKE}" stroke-width="1"/>
+  {txt(cx, cy + 3.5, label, size=10, fill=DIM, weight="500", anchor="middle")}
+'''
+
+
 def curve(parent: Box, child: Box, label: str = "") -> str:
     """Cubic Bezier from parent bottom-center to child top-center (always curved)."""
     x1, y1 = parent.cx, parent.bottom
     x2, y2 = child.cx, child.top
     dy = max(y2 - y1, 40)
-    # Control points pull vertically so the arc bows even when aligned
     c1y = y1 + dy * 0.45
     c2y = y2 - dy * 0.45
-    # Horizontal offset when parent/child share x — still a visible curve
     bend = 0 if abs(x2 - x1) > 12 else 36
     c1x = x1 + bend
     c2x = x2 - bend
     mid_x = (x1 + x2) / 2 + bend * 0.15
-    mid_y = (y1 + y2) / 2 - 8
-    tip = (
-        txt(mid_x, mid_y, label, size=10, fill=DIM, weight="400", anchor="middle")
-        if label
-        else ""
-    )
+    mid_y = (y1 + y2) / 2
+    tip = edge_label(mid_x, mid_y, label)
     return f'''
   <path d="M{x1} {y1} C{c1x} {c1y} {c2x} {c2y} {x2} {y2}" fill="none" stroke="{EDGE}" stroke-width="1.25" marker-end="url(#a)"/>
   {tip}
