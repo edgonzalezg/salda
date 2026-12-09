@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Salda architecture SVGs — hierarchical trees with curved connectors.
+"""Salda architecture SVGs — hierarchical trees with smart connectors.
 
 Rules:
   - Root at top; children below; leaves at the bottom
-  - Rounded rect nodes; every edge is a cubic Bezier (no straight/orthogonal)
-  - Edge labels sit in small sober chips (boxed) so they read apart from curves
-  - Gutters large enough that nodes, labels and curves never overlap
+  - Rounded rect nodes; edge labels in small sober chips
+  - Connectors default to straight; Bezier only if a straight segment would hit a node
+  - Gutters large enough that nodes, labels and edges never overlap
   - Real package/port/subject names; no UI mockups; no AI filler
 
 Outputs: context | hexagonal | codi-flow | settlement-flow | internals
@@ -139,11 +139,13 @@ class Box:
         return self.y + self.h
 
 
+LINK_STATS = {"straight": 0, "curved": 0}
+
+
 def edge_label(cx: float, cy: float, label: str) -> str:
-    """Small sober chip so edge text is distinct from the curve."""
+    """Small sober chip so edge text is distinct from the connector."""
     if not label:
         return ""
-    # IBM Plex Mono ~6.1px/char at 10px + horizontal padding
     tw = max(28, int(len(label) * 6.1) + 16)
     th = 18
     x = cx - tw / 2
@@ -154,21 +156,53 @@ def edge_label(cx: float, cy: float, label: str) -> str:
 '''
 
 
-def curve(parent: Box, child: Box, label: str = "") -> str:
-    """Cubic Bezier from parent bottom-center to child top-center (always curved)."""
-    x1, y1 = parent.cx, parent.bottom
-    x2, y2 = child.cx, child.top
-    dy = max(y2 - y1, 40)
-    c1y = y1 + dy * 0.45
-    c2y = y2 - dy * 0.45
-    bend = 0 if abs(x2 - x1) > 12 else 36
-    c1x = x1 + bend
-    c2x = x2 - bend
-    mid_x = (x1 + x2) / 2 + bend * 0.15
+def _segment_hits_box(x1: float, y1: float, x2: float, y2: float, box: Box, pad: int = 5) -> bool:
+    steps = 36
+    for i in range(1, steps):
+        t = i / steps
+        x = x1 + (x2 - x1) * t
+        y = y1 + (y2 - y1) * t
+        if box.x - pad <= x <= box.x + box.w + pad and box.y - pad <= y <= box.y + box.h + pad:
+            return True
+    return False
+
+
+def link(parent: Box, child: Box, label: str = "", *, obstacles: list[Box] | None = None) -> str:
+    """Straight by default; cubic Bezier only if a straight run would hit another node."""
+    x1, y1 = float(parent.cx), float(parent.bottom)
+    x2, y2 = float(child.cx), float(child.top)
+    need_curve = False
+    if obstacles:
+        for box in obstacles:
+            if box is parent or box is child:
+                continue
+            if _segment_hits_box(x1, y1, x2, y2, box):
+                need_curve = True
+                break
+    elif abs(x2 - x1) > 16:
+        need_curve = True
+
+    mid_x = (x1 + x2) / 2
     mid_y = (y1 + y2) / 2
     tip = edge_label(mid_x, mid_y, label)
-    return f'''
+
+    if need_curve:
+        LINK_STATS["curved"] += 1
+        dy = max(y2 - y1, 40)
+        c1y = y1 + dy * 0.45
+        c2y = y2 - dy * 0.45
+        sign = 1.0 if x2 >= x1 else -1.0
+        bend = 32.0
+        c1x = x1 + bend * sign * 0.35
+        c2x = x2 - bend * sign * 0.35
+        return f'''
   <path d="M{x1} {y1} C{c1x} {c1y} {c2x} {c2y} {x2} {y2}" fill="none" stroke="{EDGE}" stroke-width="1.25" marker-end="url(#a)"/>
+  {tip}
+'''
+
+    LINK_STATS["straight"] += 1
+    return f'''
+  <path d="M{x1} {y1} L{x2} {y2}" fill="none" stroke="{EDGE}" stroke-width="1.25" marker-end="url(#a)"/>
   {tip}
 '''
 
@@ -226,9 +260,9 @@ def write_context() -> None:
     boxes.extend(children)
     for c in children:
         parts.append(c.markup)
-    parts.append(curve(root, children[0], "HTTPS"))
-    parts.append(curve(root, children[1], "/pay"))
-    parts.append(curve(root, children[2], "PeyGateway"))
+    parts.append(link(root, children[0], "HTTPS", obstacles=boxes))
+    parts.append(link(root, children[1], "/pay", obstacles=boxes))
+    parts.append(link(root, children[2], "PeyGateway", obstacles=boxes))
 
     y2 = max(c.bottom for c in children) + LAYER_GAP
     # Subtree under pey only
@@ -243,8 +277,8 @@ def write_context() -> None:
     boxes.extend(leaves)
     for leaf in leaves:
         parts.append(leaf.markup)
-    parts.append(curve(children[2], leaves[0], "SPEI"))
-    parts.append(curve(children[2], leaves[1], "present"))
+    parts.append(link(children[2], leaves[0], "SPEI", obstacles=boxes))
+    parts.append(link(children[2], leaves[1], "present", obstacles=boxes))
 
     assert_no_overlap(boxes)
     canvas_w = max(b.x + b.w for b in boxes) + canvas_pad
@@ -286,7 +320,7 @@ def write_hexagonal() -> None:
     ])
     boxes.append(app)
     parts.append(app.markup)
-    parts.append(curve(entry, app, "DTO → UC"))
+    parts.append(link(entry, app, "DTO → UC", obstacles=boxes))
 
     y2 = app.bottom + LAYER_GAP
     domain = Box(trunk_x, y2, w, "domain/", [
@@ -297,7 +331,7 @@ def write_hexagonal() -> None:
     ], strong=True)
     boxes.append(domain)
     parts.append(domain.markup)
-    parts.append(curve(app, domain, "entities"))
+    parts.append(link(app, domain, "entities", obstacles=boxes))
 
     y3 = domain.bottom + LAYER_GAP
     xs = place_row(y3, [w, w, w], canvas_pad)
@@ -322,9 +356,9 @@ def write_hexagonal() -> None:
     boxes.extend(leaves)
     for leaf in leaves:
         parts.append(leaf.markup)
-    parts.append(curve(domain, leaves[0], "out"))
-    parts.append(curve(domain, leaves[1], "out"))
-    parts.append(curve(domain, leaves[2], "contracts"))
+    parts.append(link(domain, leaves[0], "out", obstacles=boxes))
+    parts.append(link(domain, leaves[1], "out", obstacles=boxes))
+    parts.append(link(domain, leaves[2], "contracts", obstacles=boxes))
 
     assert_no_overlap(boxes)
     canvas_w = max(b.x + b.w for b in boxes) + canvas_pad
@@ -362,7 +396,7 @@ def write_codi() -> None:
         boxes.append(box)
         parts.append(box.markup)
         if prev is not None:
-            parts.append(curve(prev, box, edge))
+            parts.append(link(prev, box, edge, obstacles=boxes))
         y = box.bottom + LAYER_GAP
         prev = box
 
@@ -405,7 +439,7 @@ def write_settlement() -> None:
         boxes.append(box)
         parts.append(box.markup)
         if prev is not None:
-            parts.append(curve(prev, box, edge))
+            parts.append(link(prev, box, edge, obstacles=boxes))
         y = box.bottom + LAYER_GAP
         prev = box
 
@@ -419,9 +453,9 @@ def write_settlement() -> None:
     boxes.extend(leaves)
     for leaf in leaves:
         parts.append(leaf.markup)
-    parts.append(curve(prev, leaves[0], "create"))
-    parts.append(curve(prev, leaves[1], "issue"))
-    parts.append(curve(prev, leaves[2], "confirm"))
+    parts.append(link(prev, leaves[0], "create", obstacles=boxes))
+    parts.append(link(prev, leaves[1], "issue", obstacles=boxes))
+    parts.append(link(prev, leaves[2], "confirm", obstacles=boxes))
 
     assert_no_overlap(boxes)
     canvas_w = max(b.x + b.w for b in boxes) + canvas_pad
@@ -467,9 +501,9 @@ def write_internals() -> None:
     boxes.extend(l1)
     for b in l1:
         parts.append(b.markup)
-    parts.append(curve(root, l1[0], "HTTPS"))
-    parts.append(curve(root, l1[1], "compose"))
-    parts.append(curve(root, l1[2], "/pay"))
+    parts.append(link(root, l1[0], "HTTPS", obstacles=boxes))
+    parts.append(link(root, l1[1], "compose", obstacles=boxes))
+    parts.append(link(root, l1[2], "/pay", obstacles=boxes))
 
     y2 = max(b.bottom for b in l1) + LAYER_GAP
     xs2 = place_row(y2, [w, w, w], canvas_pad)
@@ -481,9 +515,9 @@ def write_internals() -> None:
     boxes.extend(l2)
     for b in l2:
         parts.append(b.markup)
-    parts.append(curve(l1[1], l2[0], "stack"))
-    parts.append(curve(l1[1], l2[1], "bus"))
-    parts.append(curve(l1[1], l2[2], "rail"))
+    parts.append(link(l1[1], l2[0], "stack", obstacles=boxes))
+    parts.append(link(l1[1], l2[1], "bus", obstacles=boxes))
+    parts.append(link(l1[1], l2[2], "rail", obstacles=boxes))
 
     y3 = max(b.bottom for b in l2) + LAYER_GAP
     xs3 = place_row(y3, [w, w, w], canvas_pad)
@@ -495,10 +529,10 @@ def write_internals() -> None:
     boxes.extend(l3)
     for b in l3:
         parts.append(b.markup)
-    parts.append(curve(l2[0], l3[0], "HTTP"))
-    parts.append(curve(l2[1], l3[1], "sub/pub"))
-    parts.append(curve(l2[1], l3[2], "publish"))
-    parts.append(curve(l2[2], l3[2], "gateway"))
+    parts.append(link(l2[0], l3[0], "HTTP", obstacles=boxes))
+    parts.append(link(l2[1], l3[1], "sub/pub", obstacles=boxes))
+    parts.append(link(l2[1], l3[2], "publish", obstacles=boxes))
+    parts.append(link(l2[2], l3[2], "gateway", obstacles=boxes))
 
     # Vertical event trunk under payments (avoids same-row sibling curves)
     ew = 300
@@ -511,7 +545,7 @@ def write_internals() -> None:
     ], strong=True)
     boxes.append(e1)
     parts.append(e1.markup)
-    parts.append(curve(l3[2], e1, "publish"))
+    parts.append(link(l3[2], e1, "publish", obstacles=boxes))
 
     y5 = e1.bottom + LAYER_GAP
     e2 = Box(ex, y5, ew, "rooms.on_charge_paid", [
@@ -521,7 +555,7 @@ def write_internals() -> None:
     ])
     boxes.append(e2)
     parts.append(e2.markup)
-    parts.append(curve(e1, e2, "JetStream"))
+    parts.append(link(e1, e2, "JetStream", obstacles=boxes))
 
     y6 = e2.bottom + LAYER_GAP
     e3 = Box(ex, y6, ew, "RoomUpdated · Core → WS", [
@@ -531,7 +565,7 @@ def write_internals() -> None:
     ], strong=True)
     boxes.append(e3)
     parts.append(e3.markup)
-    parts.append(curve(e2, e3, "Core"))
+    parts.append(link(e2, e3, "Core", obstacles=boxes))
 
     assert_no_overlap(boxes)
     canvas_w = max(b.x + b.w for b in boxes) + canvas_pad
@@ -559,12 +593,15 @@ def main() -> None:
         if path.exists():
             path.unlink()
             print(f"removed {path}")
+    LINK_STATS["straight"] = 0
+    LINK_STATS["curved"] = 0
     write_context()
     write_hexagonal()
     write_codi()
     write_settlement()
     write_internals()
-    print(f"wrote 5 curved-tree diagrams → {OUT}")
+    print(f"wrote 5 tree diagrams → {OUT}")
+    print(f"connectors: {LINK_STATS['straight']} straight, {LINK_STATS['curved']} curved")
 
 
 if __name__ == "__main__":

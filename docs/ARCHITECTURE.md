@@ -2,7 +2,7 @@
 
 Monorepo: `apps/web` (Astro + React) y `apps/api` (FastAPI hexagonal) integrado con pey para Mensajes de Cobro CoDi (QR, Push, Link).
 
-Diagramas: `docs/diagrams/` (árboles jerárquicos, nodos redondeados, conectores Bezier curvos, sin solapes). Regenerar: `python3 scripts/generate_architecture_diagrams.py`.
+Diagramas: `docs/diagrams/` (árboles jerárquicos, nodos redondeados, chips en etiquetas; conectores rectos por defecto, Bezier solo si hace falta). Regenerar: `python3 scripts/generate_architecture_diagrams.py`.
 
 ## System context (C4 L1)
 

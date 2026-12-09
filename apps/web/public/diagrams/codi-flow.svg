@@ -28,10 +28,10 @@
 <text x="344" y="341" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">ledger.save_charge()</text>
 
 
-  <path d="M500 187 C536 226.6 464 235.4 500 275" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <path d="M500.0 187.0 L500.0 275.0" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
   
-  <rect x="491.4" y="222.0" width="28" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
-  <text x="505.4" y="234.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">UC</text>
+  <rect x="486.0" y="222.0" width="28" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="500.0" y="234.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">UC</text>
 
 
 
@@ -42,10 +42,10 @@
 <text x="344" y="524" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">external_id on charge</text>
 
 
-  <path d="M500 370 C536 409.6 464 418.4 500 458" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <path d="M500.0 370.0 L500.0 458.0" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
   
-  <rect x="476.4" y="405.0" width="58" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
-  <text x="505.4" y="417.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">gateway</text>
+  <rect x="471.0" y="405.0" width="58" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="500.0" y="417.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">gateway</text>
 
 
 
@@ -56,10 +56,10 @@
 <text x="344" y="707" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Salda off money path</text>
 
 
-  <path d="M500 553 C536 592.6 464 601.4 500 641" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <path d="M500.0 553.0 L500.0 641.0" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
   
-  <rect x="482.4" y="588.0" width="46" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
-  <text x="505.4" y="600.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">rails</text>
+  <rect x="477.0" y="588.0" width="46" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="500.0" y="600.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">rails</text>
 
 
 
@@ -70,10 +70,10 @@
 <text x="344" y="890" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">idempotent msg_id</text>
 
 
-  <path d="M500 736 C536 775.6 464 784.4 500 824" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <path d="M500.0 736.0 L500.0 824.0" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
   
-  <rect x="485.4" y="771.0" width="40" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
-  <text x="505.4" y="783.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">HMAC</text>
+  <rect x="480.0" y="771.0" width="40" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="500.0" y="783.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">HMAC</text>
 
 
 
@@ -84,10 +84,10 @@
 <text x="344" y="1073" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">maybe room SETTLED</text>
 
 
-  <path d="M500 919 C536 958.6 464 967.4 500 1007" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
+  <path d="M500.0 919.0 L500.0 1007.0" fill="none" stroke="#b4532a" stroke-width="1.25" marker-end="url(#a)"/>
   
-  <rect x="482.4" y="954.0" width="46" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
-  <text x="505.4" y="966.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">state</text>
+  <rect x="477.0" y="954.0" width="46" height="18" rx="4" fill="#0c0a09" stroke="#4a3f36" stroke-width="1"/>
+  <text x="500.0" y="966.5" class="m" font-size="10" font-weight="500" fill="#8a7d70" text-anchor="middle">state</text>
 
 
 <text x="40" y="1136" class="m" font-size="11" font-weight="500" fill="#2f9e6e" text-anchor="start">channels = codi_qr | codi_push | payment_link · fail-closed without webhook secret</text>

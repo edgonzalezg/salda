@@ -51,7 +51,7 @@ Detalle: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Diagramas de arquitectura
 
-`python3 scripts/generate_architecture_diagrams.py` · también en `/speech`. Estilo: árboles jerárquicos, nodos redondeados, **flechas curvas** (Bezier), sin solapes.
+`python3 scripts/generate_architecture_diagrams.py` · también en `/speech`. Estilo: árboles jerárquicos, nodos redondeados, etiquetas en chips; **flechas rectas por defecto**, Bezier solo si la recta cruzaría un nodo.
 
 | Diagrama | Archivo |
 | --- | --- |
