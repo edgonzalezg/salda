@@ -1,0 +1,94 @@
+---
+const rows = [
+  {
+    title: 'QR CoDi en mostrador',
+    body: 'Escaneo bancario inmediato sin comisión por terminal',
+    value: '0%'
+  },
+  {
+    title: 'Push al celular',
+    body: 'Envío a 10 dígitos sin guardar números telefónicos',
+    value: '10 dígitos'
+  },
+  {
+    title: 'Link de pago compartible',
+    body: 'Cobra por WhatsApp o web con monto editable',
+    value: 'Link'
+  },
+  {
+    title: 'Salas en vivo',
+    body: 'Cada participante ve avanzar la cuenta de 0% a 100%',
+    value: 'En vivo'
+  },
+  {
+    title: 'Compensación automática',
+    body: 'Reduce deudas cruzadas al mínimo de transferencias',
+    value: 'Flujo neto'
+  },
+  {
+    title: 'Sin custodia de fondos',
+    body: 'El dinero viaja directo a la cuenta beneficiaria 24/7',
+    value: 'SPEI'
+  }
+] as const;
+---
+
+<div class="x-spec-list" aria-hidden="true">
+  {rows.map((row) => (
+    <div class="x-spec-row">
+      <div class="x-spec-copy">
+        <strong>{row.title}</strong>
+        <span>{row.body}</span>
+      </div>
+      <span class="x-spec-val">{row.value}</span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .x-spec-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: transparent;
+  }
+
+  .x-spec-row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-6);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .x-spec-row:last-child {
+    border-bottom: none;
+  }
+
+  .x-spec-copy {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .x-spec-copy strong {
+    font-size: var(--text-14);
+    font-weight: 600;
+    color: var(--ink-white);
+  }
+
+  .x-spec-copy span {
+    font-size: var(--text-13);
+    color: var(--ink-gray-60);
+    line-height: 1.4;
+  }
+
+  .x-spec-val {
+    font-size: var(--text-12);
+    font-weight: 650;
+    color: var(--orange-soft);
+    white-space: nowrap;
+  }
+</style>
