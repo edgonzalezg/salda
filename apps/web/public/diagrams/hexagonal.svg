@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460" role="img" aria-labelledby="title desc">
+  <title id="title">Hexagonal architecture</title>
+  <desc id="desc">Salda architecture diagram — Hexagonal architecture</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#f54900"/>
+    </marker>
+    <linearGradient id="ember" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f54900" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#090706" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .t { font-family: 'Plus Jakarta Sans', 'IBM Plex Sans', system-ui, sans-serif; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+    </style>
+  </defs>
+  <rect width="800" height="460" fill="#090706"/>
+  <rect width="800" height="460" fill="url(#ember)"/>
+  
+  <text x="40" y="42" class="t" font-size="20" font-weight="700" fill="#f4eee8">Salda · Arquitectura hexagonal (Clean Architecture)</text>
+  <text x="40" y="64" class="t" font-size="13" font-weight="500" fill="#a89888">apps/api: dominio puro · puertos · adaptadores pey/HTTP · use cases</text>
+  
+  <rect x="280" y="120" width="240" height="100" rx="12" fill="#1a1410" stroke="#f54900" stroke-width="1.2"/>
+  <text x="294" y="144" class="t" font-size="13" font-weight="700" fill="#f4eee8">Domain</text>
+  <text x="294" y="168" class="t" font-size="11" fill="#a89888">SettlementPlan</text>
+<text x="294" y="184" class="t" font-size="11" fill="#a89888">ClearingRoom / RoomLeg</text>
+<text x="294" y="200" class="t" font-size="11" fill="#a89888">PaymentCharge</text>
+<text x="294" y="216" class="t" font-size="11" fill="#a89888">Invariantes de negocio</text>
+
+  
+  <rect x="280" y="250" width="240" height="90" rx="12" fill="#140f0c" stroke="#3a2c22" stroke-width="1.2"/>
+  <text x="294" y="274" class="t" font-size="13" font-weight="700" fill="#f4eee8">Application</text>
+  <text x="294" y="298" class="t" font-size="11" fill="#a89888">OptimizeSettlement</text>
+<text x="294" y="314" class="t" font-size="11" fill="#a89888">CreateRoom</text>
+<text x="294" y="330" class="t" font-size="11" fill="#a89888">IssueCharge</text>
+<text x="294" y="346" class="t" font-size="11" fill="#a89888">HandleWebhook</text>
+
+  
+  <rect x="40" y="180" width="200" height="120" rx="12" fill="#1a1410" stroke="#f54900" stroke-width="1.2"/>
+  <text x="54" y="204" class="t" font-size="13" font-weight="700" fill="#f4eee8">Adapters in</text>
+  <text x="54" y="228" class="t" font-size="11" fill="#a89888">FastAPI routes</text>
+<text x="54" y="244" class="t" font-size="11" fill="#a89888">DTO validation</text>
+<text x="54" y="260" class="t" font-size="11" fill="#a89888">Auth / config</text>
+
+  
+  <rect x="560" y="180" width="200" height="120" rx="12" fill="#1a1410" stroke="#f54900" stroke-width="1.2"/>
+  <text x="574" y="204" class="t" font-size="13" font-weight="700" fill="#f4eee8">Adapters out</text>
+  <text x="574" y="228" class="t" font-size="11" fill="#a89888">Pey CoDi client</text>
+<text x="574" y="244" class="t" font-size="11" fill="#a89888">Webhook verifier</text>
+<text x="574" y="260" class="t" font-size="11" fill="#a89888">Room store</text>
+
+  <line x1="240" y1="230" x2="280" y2="230" stroke="#f54900" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="520" y1="230" x2="560" y2="230" stroke="#f54900" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="400" y1="220" x2="400" y2="250" stroke="#f54900" stroke-width="1.6" marker-end="url(#arrow)"/>
+  
+  <rect x="40" y="340" width="720" height="90" rx="12" fill="#140f0c" stroke="#3a2c22" stroke-width="1.2"/>
+  <text x="54" y="364" class="t" font-size="13" font-weight="700" fill="#f4eee8">Frontends que consumen los puertos HTTP</text>
+  <text x="54" y="388" class="t" font-size="11" fill="#a89888">apps/web /app — BackOfficeWorkbench (doble panel, tour, humo sutil)</text>
+<text x="54" y="404" class="t" font-size="11" fill="#a89888">apps/web /pay/:roomId — PublicRoomPayView para participantes</text>
+<text x="54" y="420" class="t" font-size="11" fill="#a89888">Landing marketing — CTAs hacia la consola live, sin simulación</text>
+
+
+</svg>

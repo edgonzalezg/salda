@@ -29,11 +29,58 @@ const beats = [
     body: 'Salda no es un wallet ni un concentrador: organiza quién paga a quién y dispara CoDi solo por el saldo que importa. Open source. Gracias.'
   }
 ] as const;
+
+const productPillars = [
+  {
+    title: 'Qué es Salda',
+    body: 'Plataforma de cobro grupal CoDi para México. Organiza deudas, reduce transferencias con netting y dispara Mensajes de Cobro vía pey → Banxico. El dinero nunca entra a Salda: viaja banco a banco.'
+  },
+  {
+    title: 'Consola /app',
+    body: 'Workbench dual panel con cuatro módulos: Cobros (salas live), Dividir cuentas (split + compensación), Canales (QR · Push · Link) y Resultados (timeline bancario). Tour contextual Obsidian Ember.'
+  },
+  {
+    title: 'API hexagonal',
+    body: 'apps/api en FastAPI Clean Architecture: dominio (SettlementPlan, ClearingRoom, PaymentCharge), use cases y adaptadores pey con webhooks HMAC. Sin modo demo: solo live.'
+  },
+  {
+    title: 'Por qué gana el pitch',
+    body: 'Cero comisión de terminal, cero custodia, open source. Resuelve un dolor cotidiano (WhatsApp + TPV) con infraestructura real de Banxico CoDi/SPEI.'
+  }
+] as const;
+
+const diagrams = [
+  {
+    src: '/diagrams/context.svg',
+    title: 'Contexto del sistema (C4 L1)',
+    caption: 'Operador, participante, Salda, pey, Banxico y banca móvil: quién habla con quién.'
+  },
+  {
+    src: '/diagrams/hexagonal.svg',
+    title: 'Arquitectura hexagonal',
+    caption: 'Domain · Application · Adapters in/out. La consola y /pay consumen los puertos HTTP.'
+  },
+  {
+    src: '/diagrams/codi-flow.svg',
+    title: 'Flujo CoDi live',
+    caption: 'Consola → API → pey/Banxico → banca del pagador → webhook firmado → PAID.'
+  },
+  {
+    src: '/diagrams/room-flow.svg',
+    title: 'Sala de cobro grupal',
+    caption: 'Escenario → create room → emitir CoDi por leg → webhook → sala SETTLED al 100%.'
+  },
+  {
+    src: '/diagrams/netting-flow.svg',
+    title: 'Netting / compensación',
+    caption: 'Obligaciones crudas → motor de netting → residual mínimo listo para CoDi.'
+  }
+] as const;
 ---
 
 <BaseLayout
   title="Salda · Speech Hackatón México"
-  description="Guion de presentación de Salda para el jurado del Hackatón México."
+  description="Producto, guion y diagramas de arquitectura de Salda para el jurado del Hackatón México."
 >
   <section class="speech-page">
     <div class="shell speech-inner">
@@ -41,7 +88,8 @@ const beats = [
         <p class="speech-kicker">Hackatón México · ≤ 3 min</p>
         <h1 class="t-h3 speech-title">Speech de Salda</h1>
         <p class="speech-lede">
-          Presenta con esta página abierta junto a la consola. Cada bloque es un tramo del pitch oral.
+          Presenta con esta página abierta junto a la consola. Abajo: qué es el producto con detalle
+          técnico y los diagramas de flujo de la plataforma.
         </p>
         <div class="speech-actions" data-tour="speech-actions">
           <PillButton variant="orange" label="Abrir consola" href="/app" />
@@ -64,6 +112,54 @@ const beats = [
           </li>
         ))}
       </ol>
+
+      <section class="speech-product" data-tour="speech-product" aria-labelledby="speech-product-title">
+        <div class="speech-section-head">
+          <p class="speech-kicker">Producto</p>
+          <h2 id="speech-product-title" class="speech-section-title">Qué es Salda, con detalle</h2>
+          <p class="speech-lede">
+            Capa de organización de pagos grupales sobre CoDi. Divide, compensa y cobra sin custodiar
+            fondos ni cobrar comisión de terminal.
+          </p>
+        </div>
+        <div class="speech-pillars">
+          {productPillars.map((pillar) => (
+            <article class="speech-pillar" data-reveal>
+              <h3 class="speech-pillar-title">{pillar.title}</h3>
+              <p class="speech-pillar-body">{pillar.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="speech-diagrams" data-tour="speech-diagrams" aria-labelledby="speech-diagrams-title">
+        <div class="speech-section-head">
+          <p class="speech-kicker">Arquitectura</p>
+          <h2 id="speech-diagrams-title" class="speech-section-title">Diagramas de flujo</h2>
+          <p class="speech-lede">
+            Cómo está construida la plataforma: contexto, hexagonal, CoDi, salas y netting.
+            Generados en Python con branding Obsidian Ember.
+          </p>
+        </div>
+        <div class="speech-diagram-list">
+          {diagrams.map((diagram) => (
+            <figure class="speech-diagram" data-reveal>
+              <figcaption class="speech-diagram-cap">
+                <strong>{diagram.title}</strong>
+                <span>{diagram.caption}</span>
+              </figcaption>
+              <img
+                class="speech-diagram-img"
+                src={diagram.src}
+                alt={diagram.title}
+                width="800"
+                height="440"
+                loading="lazy"
+              />
+            </figure>
+          ))}
+        </div>
+      </section>
     </div>
   </section>
 </BaseLayout>
@@ -84,11 +180,12 @@ const beats = [
   .speech-inner {
     display: flex;
     flex-direction: column;
-    gap: clamp(2rem, 4vw, 3rem);
-    max-width: 52rem;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    max-width: 56rem;
   }
 
-  .speech-head {
+  .speech-head,
+  .speech-section-head {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
@@ -103,9 +200,15 @@ const beats = [
     color: var(--accent-orange, #f54900);
   }
 
-  .speech-title {
+  .speech-title,
+  .speech-section-title {
     margin: 0;
     letter-spacing: -0.03em;
+  }
+
+  .speech-section-title {
+    font-size: var(--text-24, 1.5rem);
+    font-weight: 650;
   }
 
   .speech-lede {
@@ -113,7 +216,7 @@ const beats = [
     color: var(--ink-gray-60);
     font-size: var(--text-16);
     line-height: 1.55;
-    max-width: 40rem;
+    max-width: 42rem;
   }
 
   .speech-actions {
@@ -184,17 +287,81 @@ const beats = [
     letter-spacing: -0.02em;
   }
 
-  .speech-beat-body {
+  .speech-beat-body,
+  .speech-pillar-body {
     margin: 0;
     color: var(--ink-gray-70);
     line-height: 1.55;
     font-size: var(--text-15);
   }
 
-  @media (max-width: 640px) {
+  .speech-pillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .speech-pillar {
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .speech-pillar-title {
+    margin: 0 0 0.45rem;
+    font-size: var(--text-16);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .speech-diagram-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .speech-diagram {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .speech-diagram-cap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .speech-diagram-cap strong {
+    font-size: var(--text-16);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .speech-diagram-cap span {
+    color: var(--ink-gray-60);
+    font-size: var(--text-14);
+    line-height: 1.45;
+  }
+
+  .speech-diagram-img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    background: #090706;
+  }
+
+  @media (max-width: 720px) {
     .speech-beat {
       grid-template-columns: 1fr;
       gap: 0.55rem;
+    }
+
+    .speech-pillars {
+      grid-template-columns: 1fr;
     }
   }
 </style>

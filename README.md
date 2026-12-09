@@ -37,13 +37,35 @@ Abre `http://127.0.0.1:5173/app`. Las credenciales pey nunca van al cliente.
 
 Docker / Envoy: `infra/compose`.
 
+## Diagramas de arquitectura
+
+Generados con `python3 scripts/generate_architecture_diagrams.py` (Obsidian Ember). Embebidos también en `/speech` y documentados en `docs/ARCHITECTURE.md`.
+
+| Diagrama | Archivo |
+| --- | --- |
+| Contexto (C4 L1) | [`docs/diagrams/context.svg`](docs/diagrams/context.svg) |
+| Hexagonal / Clean Architecture | [`docs/diagrams/hexagonal.svg`](docs/diagrams/hexagonal.svg) |
+| Flujo CoDi live | [`docs/diagrams/codi-flow.svg`](docs/diagrams/codi-flow.svg) |
+| Sala de cobro grupal | [`docs/diagrams/room-flow.svg`](docs/diagrams/room-flow.svg) |
+| Netting / compensación | [`docs/diagrams/netting-flow.svg`](docs/diagrams/netting-flow.svg) |
+
+![Contexto Salda](docs/diagrams/context.svg)
+
+![Arquitectura hexagonal](docs/diagrams/hexagonal.svg)
+
+![Flujo CoDi](docs/diagrams/codi-flow.svg)
+
+![Flujo de salas](docs/diagrams/room-flow.svg)
+
+![Netting y split](docs/diagrams/netting-flow.svg)
+
 ## Documentación
 
 - [Producto](PRODUCT.md)
 - [Arquitectura y diagramas](docs/ARCHITECTURE.md) · [SVGs](docs/diagrams/)
 - [Pruebas técnicas](docs/TESTING.md)
 - [Paquete de entrega](docs/SUBMISSION.md)
-- [Speech](docs/SPEECH.md)
+- [Speech](docs/SPEECH.md) · página web: `/speech`
 
 ## Calidad
 
