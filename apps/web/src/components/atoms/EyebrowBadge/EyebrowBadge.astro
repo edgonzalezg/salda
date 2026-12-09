@@ -1,0 +1,60 @@
+---
+interface Props {
+  label: string;
+  variant?: 'pill' | 'icon' | 'dot';
+}
+
+const { label, variant = 'pill' } = Astro.props;
+---
+
+{variant === 'pill' ? (
+  <span class="section-label">{label}</span>
+) : variant === 'dot' ? (
+  <span class="section-label section-label--accent">
+    <span class="section-label-dot" aria-hidden="true"></span>
+    <span>{label}</span>
+  </span>
+) : (
+  <span class="section-label section-label--icon">
+    <span class="section-label-icon" aria-hidden="true">
+      <slot />
+    </span>
+    <span>{label}</span>
+  </span>
+)}
+
+<style>
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--ink-gray-60);
+    font-size: var(--text-13);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+  }
+
+  .section-label--accent {
+    color: var(--orange);
+  }
+
+  .section-label-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .section-label--icon {
+    color: var(--ink-gray-80);
+  }
+
+  .section-label-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-gray-60);
+  }
+</style>
