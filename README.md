@@ -39,25 +39,22 @@ Docker / Envoy: `infra/compose`.
 
 ## Diagramas de arquitectura
 
-Generados con `python3 scripts/generate_architecture_diagrams.py` (Obsidian Ember). Embebidos también en `/speech` y documentados en `docs/ARCHITECTURE.md`.
+Generados con `python3 scripts/generate_architecture_diagrams.py`. Embebidos en `/speech` y en `docs/ARCHITECTURE.md`. Estética sobria (sin mock de UI); nombres de packages/ports reales.
 
 | Diagrama | Archivo |
 | --- | --- |
-| Contexto (C4 L1) | [`docs/diagrams/context.svg`](docs/diagrams/context.svg) |
-| Hexagonal / Clean Architecture | [`docs/diagrams/hexagonal.svg`](docs/diagrams/hexagonal.svg) |
-| Flujo CoDi live | [`docs/diagrams/codi-flow.svg`](docs/diagrams/codi-flow.svg) |
-| Sala de cobro grupal | [`docs/diagrams/room-flow.svg`](docs/diagrams/room-flow.svg) |
-| Netting / compensación | [`docs/diagrams/netting-flow.svg`](docs/diagrams/netting-flow.svg) |
+| System context (C4 L1) | [`docs/diagrams/context.svg`](docs/diagrams/context.svg) |
+| Hexagonal map | [`docs/diagrams/hexagonal.svg`](docs/diagrams/hexagonal.svg) |
+| CoDi issue + confirm | [`docs/diagrams/codi-flow.svg`](docs/diagrams/codi-flow.svg) |
+| Settlement → clearing | [`docs/diagrams/settlement-flow.svg`](docs/diagrams/settlement-flow.svg) |
 
-![Contexto Salda](docs/diagrams/context.svg)
+![System context](docs/diagrams/context.svg)
 
-![Arquitectura hexagonal](docs/diagrams/hexagonal.svg)
+![Hexagonal map](docs/diagrams/hexagonal.svg)
 
-![Flujo CoDi](docs/diagrams/codi-flow.svg)
+![CoDi pipeline](docs/diagrams/codi-flow.svg)
 
-![Flujo de salas](docs/diagrams/room-flow.svg)
-
-![Netting y split](docs/diagrams/netting-flow.svg)
+![Settlement clearing](docs/diagrams/settlement-flow.svg)
 
 ## Documentación
 

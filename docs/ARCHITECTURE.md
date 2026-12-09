@@ -1,56 +1,48 @@
 # Arquitectura técnica · Salda
 
-Salda es un monorepo con consola web (Astro + React) y API hexagonal (FastAPI) que integra el API productivo de pey para Mensajes de Cobro CoDi (QR, Push y Link).
+Monorepo: consola web (Astro + React) y API hexagonal (FastAPI) integrada con el API productivo de pey para Mensajes de Cobro CoDi (QR, Push, Link).
 
-Los diagramas están en SVG con branding Obsidian Ember (fondo `#090706`, acento `#f54900`, tipografía Plus Jakarta Sans).
+Diagramas en `docs/diagrams/` (SVG plano, tipografía IBM Plex, nomenclatura de código). Regenerar: `python3 scripts/generate_architecture_diagrams.py`.
 
-## Vista de contexto
+## System context (C4 L1)
 
-![Contexto Salda](diagrams/context.svg)
+![System context](diagrams/context.svg)
 
-De la consola web a pey y Banxico CoDi/SPEI; el webhook firmado regresa a la API y actualiza la UI.
+Operador y participante hablan con Salda por HTTPS; Salda emite cobros vía `PeyGatewayPort` hacia `api.pey.mx`; Banxico/SPEI liquida banco→banco; Standard Webhooks confirman el cargo.
 
-## Hexagonal (API)
+## Hexagonal map
 
-![Arquitectura hexagonal](diagrams/hexagonal.svg)
+![Hexagonal map](diagrams/hexagonal.svg)
 
-Capas: entrypoints HTTP → application/use cases → domain → adapters (pey, ledger, event bus).
+`entrypoints/` → `application/` (use cases) → `domain/` · adapters implementan `application/ports/` (`PeyGatewayPort`, `PaymentLedgerPort`, `WebhookVerifierPort`, `RoomRepositoryPort`). Wiring en `modules/*/bootstrap/providers.py`.
 
-## Flujo de cobro CoDi
+## CoDi issue + confirm
 
-![Flujo CoDi](diagrams/codi-flow.svg)
+![CoDi pipeline](diagrams/codi-flow.svg)
 
-1. Elegir canal · 2. API Salda · 3. pey · 4. Banco · 5. Webhook PAID · 6. UI actualizada.
+1. `POST /payments/codi/*` · 2. `CodiUseCases` · 3. `PeyGatewayAdapter` · 4. Banxico CoDi/SPEI · 5. `POST /webhooks/pey` (HMAC) · 6. ledger → `PAID` / room `SETTLED`.
 
-## Flujo de sala compartida
+## Settlement → clearing
 
-![Flujo de salas](diagrams/room-flow.svg)
+![Settlement clearing](diagrams/settlement-flow.svg)
 
-Crear sala → compartir `/pay/ROOM` → emitir CoDi por leg → confirmar → SETTLED al 100%.
-
-## Compensación y división
-
-![Netting y split](diagrams/netting-flow.svg)
-
-Obligaciones o gastos → optimizer/splitter → residuales → cobro CoDi vía pey.
+Grafo de `Obligation` → `optimizer`/`splitter` → `SettlementPlan` residual → `ClearingRoom` + legs → CoDi por residual → webhooks hasta `progress_ratio = 1.0`.
 
 ## Capas web
 
-- **Atomic Design**: atoms → molecules → organisms → pages/layouts.
-- **Feature folders**: `payments`, `rooms`, `settlements`, `showcase`, `webgl`, `motion`.
-- **Consola producto**: `/app` con módulos Cobros, Dividir cuentas, Canales y Resultados.
-- **Landing**: marketing Obsidian Ember; CTAs navegan a `/app`.
+- Atomic Design: atoms → molecules → organisms → pages/layouts.
+- Feature folders: `payments`, `rooms`, `settlements`, `showcase`, `webgl`, `motion`.
+- Consola producto: `/app`. Speech + diagramas: `/speech`. Sala pública: `/pay/:roomId`.
 
-## Seguridad y cumplimiento
+## Seguridad
 
-- Sin custodia de fondos: dispersión directa a cuenta destino vía pey/Banxico.
-- Webhooks con verificación de firma; fall-closed si falta secreto.
-- Minimización PII (teléfonos enmascarados, sin CLABE en claro en UI).
-- Headers OWASP en middleware de la API.
-- Credenciales pey solo en servidor (variables de entorno).
+- Sin custodia de fondos.
+- Webhooks fall-closed si falta secreto.
+- PII minimizada (teléfonos enmascarados).
+- Credenciales pey solo en proceso de `apps/api`.
 
 ## Infra
 
 - Compose + Envoy para gateway local.
-- Persistencia opcional de snapshots en object storage (RustFS/S3).
-- Health: `/health` (web) y endpoints de readiness en API.
+- Snapshot opcional de ledger en object storage (S3-compatible).
+- Health: web `/health`; readiness en API.
