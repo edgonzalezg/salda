@@ -83,6 +83,7 @@ const navLinks = [
     button.addEventListener('click', () => startSiteTour({ force: true }));
   });
 
+  // One contextual pass for the visible section; shell/nav tips only once.
   window.setTimeout(() => startSiteTour(), 900);
 
   if (header) {
