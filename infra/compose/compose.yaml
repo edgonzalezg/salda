@@ -60,8 +60,8 @@ services:
       PEY_API_KEY: ${PEY_API_KEY:-}
       PEY_API_BASE_URL: ${PEY_API_BASE_URL:-https://api.pey.mx}
       PEY_WEBHOOK_SECRET: ${PEY_WEBHOOK_SECRET:-}
-      PEY_SUCCESS_URL: ${PEY_SUCCESS_URL:-https://salda.mx/pago-exitoso}
-      PEY_BACK_URL: ${PEY_BACK_URL:-https://salda.mx/}
+      PEY_SUCCESS_URL: ${PEY_SUCCESS_URL:-https://salda.edggdev.cloud/pago-exitoso}
+      PEY_BACK_URL: ${PEY_BACK_URL:-https://salda.edggdev.cloud/}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
       interval: 5s

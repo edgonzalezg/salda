@@ -43,7 +43,7 @@ API_ORIGIN=http://127.0.0.1:8000 pnpm dev -- --host 127.0.0.1 --port 5173
 
 Abre `http://127.0.0.1:5173/app`. Credenciales pey nunca van al cliente.
 
-Stack Docker (gateway Envoy + NATS + api + web): `infra/compose/compose.yaml`.
+Stack Docker: `compose.yaml` (producción) · `infra/compose/compose.yaml` (local).
 
 ## Backend (`apps/api`)
 

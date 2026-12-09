@@ -80,9 +80,9 @@ E2E: pey webhook → ChargePaid (JetStream) → rooms → RoomUpdated (Core) →
 
 ## Infra
 
-- Compose: `infra/compose/compose.yaml` (gateway Envoy · NATS · api · web).
-- Dockerfiles de build: `apps/api/Dockerfile` y `apps/web/Dockerfile` (context = cada app; requisito Openship/Compose).
-- Copias de referencia: `infra/docker/{api,web}/`.
-- Demo Pública: `https://salda.edggdev.cloud` (gateway expuesto vía Openship → puerto 8080).
+- Compose producción/Openship: `compose.yaml` en la raíz (contexts `./apps/*`, sin `..`).
+- Compose local: `infra/compose/compose.yaml`.
+- Dockerfiles: `apps/api/Dockerfile` y `apps/web/Dockerfile`.
+- Demo Pública: `https://salda.edggdev.cloud` (gateway → puerto 8080).
 - NATS en compose cuando se necesita bus durable/realtime; sin `NATS_URL` → in-memory.
 - Health: web `/health`; gateway `/health` · `/ready`.
