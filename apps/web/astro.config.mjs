@@ -1,9 +1,12 @@
 // @ts-check
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig, sessionDrivers } from 'astro/config';
 import react from '@astrojs/react';
 import node from '@astrojs/node';
 
 const apiOrigin = process.env.API_ORIGIN || 'http://127.0.0.1:8180';
+const srcDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'src');
 
 export default defineConfig({
   output: 'server',
@@ -19,6 +22,11 @@ export default defineConfig({
     port: 5173
   },
   vite: {
+    resolve: {
+      alias: {
+        '@': srcDir
+      }
+    },
     server: {
       proxy: {
         '/api': {
