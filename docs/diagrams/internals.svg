@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="576" viewBox="0 0 1180 576" role="img" aria-labelledby="t d">
+  <title id="t">salda internal architecture</title>
+  <desc id="d">Actors clients modules adapters and pey rail</desc>
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6" fill="none" stroke="#b4532a" stroke-width="1.2"/>
+    </marker>
+    <style>
+      .s { font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; }
+      .m { font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace; }
+    </style>
+  </defs>
+  <rect width="1180" height="576" fill="#0c0a09"/>
+  
+  <text x="40" y="36" class="m" font-size="16" font-weight="700" fill="#ebe4dc" text-anchor="start">salda — internal architecture</text>
+  <text x="40" y="56" class="m" font-size="12" font-weight="400" fill="#8a7d70" text-anchor="start">who does what · what is implemented · how pieces connect</text>
+
+  <text x="40" y="78" class="m" font-size="11" font-weight="600" fill="#e24a00" text-anchor="start">actors + clients</text>
+  
+  <rect x="40" y="92" width="300" height="104" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
+  <text x="54" y="112" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">operator</text>
+  <text x="54" y="132" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">issues rooms &amp; charges</text>
+<text x="54" y="148" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">holds PEY_API_KEY (server)</text>
+<text x="54" y="164" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">uses apps/web /app</text>
+
+
+  <rect x="440" y="92" width="300" height="104" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
+  <text x="454" y="112" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">apps/web</text>
+  <text x="454" y="132" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Astro pages + React islands</text>
+<text x="454" y="148" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">/app  features/* console</text>
+<text x="454" y="164" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">/pay/:roomId  public room</text>
+
+
+  <rect x="840" y="92" width="300" height="104" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
+  <text x="854" y="112" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">participant</text>
+  <text x="854" y="132" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">opens shared room URL</text>
+<text x="854" y="148" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">pays in bank CoDi UX</text>
+<text x="854" y="164" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">never sees API secrets</text>
+
+  
+  <line x1="340" y1="144" x2="440" y2="144" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
+  <text x="390.0" y="134" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">drives /app</text>
+
+  
+  <line x1="740" y1="144" x2="840" y2="144" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
+  <text x="790.0" y="134" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">serves /pay</text>
+
+
+  <text x="40" y="224" class="m" font-size="11" font-weight="600" fill="#e24a00" text-anchor="start">apps/api modules (implemented)</text>
+  
+  <rect x="40" y="238" width="300" height="120" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
+  <text x="54" y="258" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">modules/settlements</text>
+  <text x="54" y="278" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">SettlementUseCases</text>
+<text x="54" y="294" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">optimizer.py · splitter.py</text>
+<text x="54" y="310" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">StaticPresetCatalogAdapter</text>
+<text x="54" y="326" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">POST /api/settlements/*</text>
+
+
+  <rect x="440" y="238" width="300" height="120" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
+  <text x="454" y="258" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">modules/rooms</text>
+  <text x="454" y="278" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">RoomUseCases · ClearingRoom</text>
+<text x="454" y="294" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">MemoryRoomRepository</text>
+<text x="454" y="310" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">WS room progress feed</text>
+<text x="454" y="326" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">POST /api/rooms · /pay data</text>
+
+
+  <rect x="840" y="238" width="300" height="120" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
+  <text x="854" y="258" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">modules/payments</text>
+  <text x="854" y="278" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">CodiUseCases · PaymentLinkUC</text>
+<text x="854" y="294" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">WebhookUseCases</text>
+<text x="854" y="310" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PeyGatewayAdapter + ledger</text>
+<text x="854" y="326" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">POST /payments · /webhooks/pey</text>
+
+  
+  <line x1="590" y1="196" x2="590" y2="238" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
+  <text x="600" y="221.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="start">HTTPS /api/*</text>
+
+  
+  <line x1="340" y1="298" x2="440" y2="298" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
+  <text x="390.0" y="288" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">residual → room</text>
+
+  
+  <line x1="740" y1="298" x2="840" y2="298" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
+  <text x="790.0" y="288" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">issue MC / leg</text>
+
+
+  <text x="40" y="386" class="m" font-size="11" font-weight="600" fill="#e24a00" text-anchor="start">runtime + external rail</text>
+  
+  <rect x="40" y="400" width="300" height="120" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
+  <text x="54" y="420" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">shared/ runtime</text>
+  <text x="54" y="440" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">SecurityMiddleware · rate_limit</text>
+<text x="54" y="456" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">health readiness probe</text>
+<text x="54" y="472" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">EventBus InMemory | NATS JS</text>
+<text x="54" y="488" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">ChargePaid → RoomUpdated</text>
+
+
+  <rect x="440" y="400" width="300" height="120" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
+  <text x="454" y="420" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">composition root</text>
+  <text x="454" y="440" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">salda.main:create_app()</text>
+<text x="454" y="456" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">modules/*/bootstrap/providers</text>
+<text x="454" y="472" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">wires ports → adapters</text>
+<text x="454" y="488" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">live PeyGateway by default</text>
+
+
+  <rect x="840" y="400" width="300" height="120" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
+  <text x="854" y="420" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">pey · Banxico rail</text>
+  <text x="854" y="440" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">api.pey.mx CoDi endpoints</text>
+<text x="854" y="456" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Standard Webhooks HMAC</text>
+<text x="854" y="472" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">SPEI bank → bank credit</text>
+<text x="854" y="488" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">Salda holds $0</text>
+
+  
+  <line x1="190" y1="358" x2="190" y2="400" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
+  <text x="200" y="383.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="start">events + middleware</text>
+
+  
+  <line x1="590" y1="358" x2="590" y2="400" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
+  <text x="600" y="383.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="start">providers.py</text>
+
+  
+  <line x1="990" y1="358" x2="990" y2="400" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
+  <text x="980" y="383.0" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="end">PeyGatewayPort</text>
+
+  
+  <line x1="740" y1="460" x2="840" y2="460" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
+  <text x="790.0" y="450" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">live HTTP + webhook</text>
+
+
+  <text x="40" y="556" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">money path stays outside Salda; modules only orchestrate state + pey calls</text>
+
+</svg>

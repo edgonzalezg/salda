@@ -56,6 +56,11 @@ const diagrams = [
     caption: 'Operador, Salda, participante, pey, Banxico SPEI y banca: HTTPS JSON, PeyGatewayPort, Standard Webhooks.'
   },
   {
+    src: '/diagrams/internals.svg',
+    title: 'Internal architecture',
+    caption: 'Actores, apps/web, módulos settlements/rooms/payments, runtime compartido y rail pey: quién hace qué y qué está implementado.'
+  },
+  {
     src: '/diagrams/hexagonal.svg',
     title: 'Hexagonal map',
     caption: 'entrypoints → application (CodiUseCases) → domain → adapters/ports reales en apps/api/src/salda.'
@@ -132,7 +137,7 @@ const diagrams = [
           <p class="speech-kicker">Arquitectura</p>
           <h2 id="speech-diagrams-title" class="speech-section-title">Diagramas de flujo</h2>
           <p class="speech-lede">
-            Cuatro diagramas técnicos (sin mock de UI): contexto, hexagonal, CoDi y settlement.
+            Cinco diagramas técnicos (sin mock de UI): contexto, internals, hexagonal, CoDi y settlement.
             Generados en Python; nomenclatura de packages y puertos reales.
           </p>
         </div>

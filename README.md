@@ -44,11 +44,14 @@ Generados con `python3 scripts/generate_architecture_diagrams.py`. Embebidos en 
 | Diagrama | Archivo |
 | --- | --- |
 | System context (C4 L1) | [`docs/diagrams/context.svg`](docs/diagrams/context.svg) |
+| Internal architecture | [`docs/diagrams/internals.svg`](docs/diagrams/internals.svg) |
 | Hexagonal map | [`docs/diagrams/hexagonal.svg`](docs/diagrams/hexagonal.svg) |
 | CoDi issue + confirm | [`docs/diagrams/codi-flow.svg`](docs/diagrams/codi-flow.svg) |
 | Settlement → clearing | [`docs/diagrams/settlement-flow.svg`](docs/diagrams/settlement-flow.svg) |
 
 ![System context](docs/diagrams/context.svg)
+
+![Internal architecture](docs/diagrams/internals.svg)
 
 ![Hexagonal map](docs/diagrams/hexagonal.svg)
 

@@ -10,6 +10,12 @@ Diagramas en `docs/diagrams/` (SVG plano, tipografía IBM Plex, nomenclatura de 
 
 Operador y participante hablan con Salda por HTTPS; Salda emite cobros vía `PeyGatewayPort` hacia `api.pey.mx`; Banxico/SPEI liquida banco→banco; Standard Webhooks confirman el cargo.
 
+## Internal architecture
+
+![Internal architecture](diagrams/internals.svg)
+
+Actores y clientes (`/app`, `/pay`) → módulos implementados (`settlements`, `rooms`, `payments`) → runtime compartido (`SecurityMiddleware`, EventBus) y rail pey/Banxico. El dinero no entra a Salda.
+
 ## Hexagonal map
 
 ![Hexagonal map](diagrams/hexagonal.svg)
