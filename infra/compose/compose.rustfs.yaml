@@ -1,0 +1,43 @@
+x-local-storage: &local-storage
+  S3_BUCKET: ${S3_BUCKET:-salda-artifacts}
+  S3_REGION: us-east-1
+  S3_ENDPOINT_URL: http://rustfs:9000
+  S3_FORCE_PATH_STYLE: "true"
+  AWS_ACCESS_KEY_ID: ${RUSTFS_ACCESS_KEY:?Set RUSTFS_ACCESS_KEY}
+  AWS_SECRET_ACCESS_KEY: ${RUSTFS_SECRET_KEY:?Set RUSTFS_SECRET_KEY}
+
+services:
+  api:
+    environment: *local-storage
+    depends_on:
+      storage-init:
+        condition: service_completed_successfully
+
+  rustfs:
+    image: rustfs/rustfs:1.0.1
+    networks: [internal]
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:?Set RUSTFS_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:?Set RUSTFS_SECRET_KEY}
+      RUSTFS_CONSOLE_ENABLE: "false"
+    volumes:
+      - rustfs-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  storage-init:
+    build:
+      context: ../../apps/api
+      dockerfile: ../../infra/docker/api/Dockerfile
+    networks: [internal]
+    entrypoint: ["python", "-c", "from salda.shared.adapters.storage import initialize_local_bucket; initialize_local_bucket()"]
+    environment: *local-storage
+    depends_on:
+      rustfs:
+        condition: service_healthy
+
+volumes:
+  rustfs-data:
