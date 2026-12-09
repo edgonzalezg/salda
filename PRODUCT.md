@@ -8,42 +8,43 @@ web
 
 ## Users
 
-Primary: the Hackatón México (pey) jury. They must understand Salda in seconds and operate the CoDi console at `/app`. Secondary: friends, roommates and small Mexican suppliers who need to split or net balances and collect without TPV fees.
+Primary: Hackatón México (pey) jury. They must understand Salda in seconds and operate the CoDi console at `/app`. Secondary: friends, roommates and small Mexican suppliers who split or net balances and collect without TPV fees.
 
 ## Product Purpose
 
-Salda splits, nets and collects balances in Mexico over CoDi via pey with no terminal fee and no fund custody. Success: the jury opens `/app`, issues a CoDi charge, sees confirmation, and trusts the pey integration.
+Salda splits, nets and collects balances in Mexico over CoDi via pey with no terminal fee and no fund custody. Success: the jury opens `/app`, issues a live CoDi charge, sees webhook confirmation, and trusts the pey integration.
 
 ## Positioning
 
-Salda is the layer that decides who pays whom, then fires only the residual CoDi messages that matter—QR, Push or Link—straight to the beneficiary account.
+Salda decides who pays whom, then fires only the residual CoDi messages that matter—QR, Push or Link—straight to the beneficiary account. It is not a wallet and does not hold funds.
 
 ## Operating Context
 
-Hackatón México 2026 (deadline 15 Dec 2026). Delivery needs a working pey integration, public demo, ≤3 min video of a full CoDi charge flow, source repo, test instructions and prior-component declaration. Optional pitch deck included.
+Hackatón México 2026. Delivery needs a working pey integration, public demo, ≤3 min pitch of a full CoDi charge flow, source repo, test instructions and prior-component declaration.
 
 ## Capabilities and Constraints
 
-- Live console at `/app`: rooms, settlements/split, direct channels, results feed.
-- API hexagonal modules: payments (pey + webhooks), rooms (realtime), settlements (optimize/split).
-- Simulation fallback keeps the pitch operable when portal CoDi is not enabled; never claim custody or fake live when simulating.
+- Live console at `/app`: Cobros (rooms), Dividir (settlements/split), Canales (QR · Push · Link), Resultados (webhook timeline).
+- Dual-panel console shell with subtle ink smoke backdrop, module-aware site tour, and Salda Obsidian Ember UI.
+- API hexagonal modules: payments (pey + signed webhooks), rooms (shareable clearing rooms), settlements (optimize/split).
+- Live-only CoDi: no local payment simulation. API errors surface in the UI when pey is misconfigured.
 - UI Spanish; code English.
 
 ## Brand Commitments
 
-- Name: **Salda** (not Destraba).
-- Visual world: Obsidian Ember—glass, smoke ink-field, restrained controls, real CoDi/Banxico/SPEI/pey marks.
-- Rejected: flat X/Twitter chrome, emoji clutter, exposed API paths in UI, purple-ring/floating-receipt aesthetics.
+- Name: **Salda**.
+- Visual world: Obsidian Ember—restrained surfaces, subtle smoke field, 12px control radius, real CoDi/Banxico/SPEI/pey marks.
+- Rejected: AI-slab cards, status badge clutter, nested iframe shells, exposed API paths in UI.
 
 ## Evidence on Hand
 
-Synthetic scenarios, operable simulation path, and pey-backed charge creation when credentials + CoDi portal enablement are present. Do not invent customers or metrics.
+Synthetic settlement scenarios for demos, plus pey-backed live charge creation when `PEY_API_KEY` and portal CoDi enablement are present. Do not invent customers or metrics.
 
 ## Product Principles
 
 - Show the mechanism: netting → residual → CoDi → webhook → room progress.
-- Honest about live vs simulation.
-- One composition, few buttons, product-first console.
+- Honest live-only integration: if pey fails, show the failure.
+- One primary action per view; dual panel for work vs result.
 
 ## Accessibility & Inclusion
 
