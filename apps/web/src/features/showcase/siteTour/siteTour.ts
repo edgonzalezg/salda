@@ -2,199 +2,270 @@ import { driver, type DriveStep } from 'driver.js';
 import 'driver.js/dist/driver.css';
 
 type TourSurface = 'landing' | 'console' | 'speech' | 'privacy';
+type ConsoleModule = 'rooms' | 'settlements' | 'direct' | 'webhooks';
+type LandingModule =
+  | 'hero'
+  | 'protocol'
+  | 'usecases'
+  | 'codi'
+  | 'hardware'
+  | 'legacy'
+  | 'breakdown'
+  | 'closing'
+  | 'nav';
 
-const STORAGE_PREFIX = 'salda.site.tour.v2';
+const STORAGE_PREFIX = 'salda.site.tour.v3';
+const ONCE_PREFIX = `${STORAGE_PREFIX}.once`;
 
-const LANDING_STEPS: DriveStep[] = [
-  {
-    element: '[data-tour="site-nav"]',
-    popover: {
-      title: 'Navegación',
-      description:
-        'Desde aquí saltas a Cobros, Consola, Speech, Mostrador, Seguridad y Privacidad.',
-      side: 'bottom',
-      align: 'start'
-    }
-  },
-  {
-    element: '[data-tour="site-hero"]',
-    popover: {
-      title: 'Hero Salda',
-      description:
-        'La promesa del producto: dividir, compensar y cobrar por CoDi. El preview abre la consola en vivo.',
-      side: 'bottom',
-      align: 'center'
-    }
-  },
-  {
-    element: '[data-tour="site-protocol"]',
-    popover: {
-      title: 'Red de pagos',
-      description: 'CoDi, Banxico, SPEI y pey: la riel sobre la que Salda liquida sin custodia.',
-      side: 'bottom',
-      align: 'center'
-    }
-  },
-  {
-    element: '[data-tour="site-usecases"]',
-    popover: {
-      title: 'Amigos, viajes y roomies',
-      description:
-        'Casos reales: salas compartidas, cobro en mostrador y compensación entre negocios. Cada tarjeta lanza la demo.',
-      side: 'top',
-      align: 'center'
-    }
-  },
-  {
-    element: '[data-tour="site-codi"]',
-    popover: {
-      title: 'Cobrar por CoDi',
-      description:
-        '0% comisión, liquidación 24/7 y cero custodia. Los nodos muestran QR, Push y Link listos.',
-      side: 'left',
-      align: 'start'
-    }
-  },
-  {
-    element: '[data-tour="site-hardware"]',
-    popover: {
-      title: 'Mostrador CoDi',
-      description:
-        'Escena 3D del mostrador: terminal de caja y pantalla QR para visualizar el cobro en contexto.',
-      side: 'top',
-      align: 'center'
-    }
-  },
-  {
-    element: '[data-tour="site-legacy"]',
-    popover: {
-      title: 'Antes vs ahora',
-      description:
-        'El contraste editorial: comisiones del 3.5% y capturas de WhatsApp frente a cobro directo.',
-      side: 'top',
-      align: 'center'
-    }
-  },
-  {
-    element: '[data-tour="site-breakdown"]',
-    popover: {
-      title: 'Desglose del producto',
-      description:
-        'El recorrido sticky explica módulos, flujo de liquidación y cómo se organiza cada cobro.',
-      side: 'top',
-      align: 'center'
-    }
-  },
-  {
-    element: '[data-tour="site-closing"]',
-    popover: {
-      title: 'Cierre',
-      description:
-        'CTA final a la consola. Desde ahí operas salas, splits, canales CoDi y resultados en vivo.',
-      side: 'top',
-      align: 'center'
-    }
-  },
-  {
-    element: '[data-tour="site-tour"]',
-    popover: {
-      title: 'Sigue el tour',
-      description:
-        'Repite este recorrido cuando quieras. En Consola (/app) y Speech (/speech) hay tours propios.',
-      side: 'bottom',
-      align: 'end'
-    }
-  }
+const LANDING_SECTION_MAP: ReadonlyArray<{ id: LandingModule; selector: string; hash?: string }> = [
+  { id: 'hero', selector: '[data-tour="site-hero"]', hash: '' },
+  { id: 'protocol', selector: '[data-tour="site-protocol"]' },
+  { id: 'usecases', selector: '[data-tour="site-usecases"]', hash: '#channels' },
+  { id: 'codi', selector: '[data-tour="site-codi"]', hash: '#trust' },
+  { id: 'hardware', selector: '[data-tour="site-hardware"]', hash: '#hardware' },
+  { id: 'legacy', selector: '[data-tour="site-legacy"]' },
+  { id: 'breakdown', selector: '[data-tour="site-breakdown"]', hash: '#breakdown' },
+  { id: 'closing', selector: '[data-tour="site-closing"]' }
 ];
 
-const CONSOLE_STEPS: DriveStep[] = [
-  {
-    element: '[data-tour="dash-back"]',
-    popover: {
-      title: 'Inicio',
-      description: 'Abajo en el nav, a la izquierda: vuelve al sitio principal sin salir del shell.',
-      side: 'top',
-      align: 'start'
+const LANDING_MODULE_STEPS: Record<LandingModule, DriveStep[]> = {
+  nav: [
+    {
+      element: '[data-tour="site-nav"]',
+      popover: {
+        title: 'Navegación',
+        description: 'Cobros, Consola, Speech, Mostrador, Seguridad y Privacidad.',
+        side: 'bottom',
+        align: 'start'
+      }
     }
-  },
-  {
-    element: '[data-tour="dash-modules"]',
-    popover: {
-      title: 'Módulos',
-      description:
-        'Cobros, Dividir, Canales y Resultados. Un nav limpio, sin acentos laterales ni badges de status.',
-      side: 'right',
-      align: 'start'
+  ],
+  hero: [
+    {
+      element: '[data-tour="site-hero"]',
+      popover: {
+        title: 'Hero Salda',
+        description: 'Divide, compensa y cobra por CoDi. El CTA abre la consola live.',
+        side: 'bottom',
+        align: 'center'
+      }
     }
-  },
-  {
-    element: '[data-tour="dash-head"]',
-    popover: {
-      title: 'Header',
-      description:
-        'Breadcrumbs de la vista activa y el Tour. Sin indicadores de status genéricos.',
-      side: 'bottom',
-      align: 'start'
+  ],
+  protocol: [
+    {
+      element: '[data-tour="site-protocol"]',
+      popover: {
+        title: 'Red de pagos',
+        description: 'CoDi, Banxico, SPEI y pey: la riel sin custodia.',
+        side: 'bottom',
+        align: 'center'
+      }
     }
-  },
-  {
-    element: '[data-tour="dash-overview"]',
-    popover: {
-      title: 'Métrica de la vista',
-      description:
-        'Número clave de la vista actual y, si aplica, una sola acción primaria.',
-      side: 'bottom',
-      align: 'start'
+  ],
+  usecases: [
+    {
+      element: '[data-tour="site-usecases"]',
+      popover: {
+        title: 'Amigos, viajes y roomies',
+        description: 'Casos reales. Cada tarjeta lanza el módulo correcto en /app.',
+        side: 'top',
+        align: 'center'
+      }
     }
-  },
-  {
-    element: '[data-tour="dash-workspace"]',
-    popover: {
-      title: 'Doble panel',
-      description:
-        'Dos superficies lado a lado sobre el humo sutil: trabajo a la izquierda, resultado a la derecha. Sin marcos anidados.',
-      side: 'top',
-      align: 'center'
+  ],
+  codi: [
+    {
+      element: '[data-tour="site-codi"]',
+      popover: {
+        title: 'Cobrar por CoDi',
+        description: '0% comisión, liquidación 24/7 y cero custodia.',
+        side: 'left',
+        align: 'start'
+      }
     }
-  },
-  {
-    element: '[data-tour="dash-rail"]',
-    popover: {
-      title: 'Resultado',
-      description:
-        'QR, Push o Link del cobro activo. Confirmación solo por webhook pey: no hay simulación local.',
-      side: 'left',
-      align: 'start'
+  ],
+  hardware: [
+    {
+      element: '[data-tour="site-hardware"]',
+      popover: {
+        title: 'Mostrador CoDi',
+        description: 'Escena 3D: terminal de caja y pantalla QR en contexto.',
+        side: 'top',
+        align: 'center'
+      }
     }
-  },
-  {
-    element: '[data-tour="dash-live"]',
-    popover: {
-      title: 'Cobro real',
-      description:
-        'Este panel muestra el cobro en vivo. Si pey falla, verás el error aquí: no hay modo demo falso.',
-      side: 'left',
-      align: 'start'
+  ],
+  legacy: [
+    {
+      element: '[data-tour="site-legacy"]',
+      popover: {
+        title: 'Antes vs ahora',
+        description: 'Del 3.5% y WhatsApp al cobro directo CoDi.',
+        side: 'top',
+        align: 'center'
+      }
     }
+  ],
+  breakdown: [
+    {
+      element: '[data-tour="site-breakdown"]',
+      popover: {
+        title: 'Desglose del producto',
+        description: 'Recorrido sticky de módulos y liquidación.',
+        side: 'top',
+        align: 'center'
+      }
+    }
+  ],
+  closing: [
+    {
+      element: '[data-tour="site-closing"]',
+      popover: {
+        title: 'Cierre',
+        description: 'CTA a la consola para operar salas y canales CoDi.',
+        side: 'top',
+        align: 'center'
+      }
+    }
+  ]
+};
+
+const CONSOLE_ONCE_INICIO: DriveStep = {
+  element: '[data-tour="dash-back"]',
+  popover: {
+    title: 'Inicio',
+    description: 'Abajo en el nav: vuelve al sitio principal.',
+    side: 'top',
+    align: 'start'
   }
-];
+};
+
+const CONSOLE_ONCE_MODULES: DriveStep = {
+  element: '[data-tour="dash-modules"]',
+  popover: {
+    title: 'Módulos',
+    description: 'Cobros, Dividir, Canales y Resultados.',
+    side: 'right',
+    align: 'start'
+  }
+};
+
+const CONSOLE_MODULE_STEPS: Record<ConsoleModule, DriveStep[]> = {
+  rooms: [
+    {
+      element: '[data-tour="dash-overview"]',
+      popover: {
+        title: 'Cobros',
+        description: 'Progreso de la sala activa y acceso a la vista pública.',
+        side: 'bottom',
+        align: 'start'
+      }
+    },
+    {
+      element: '[data-tour="dash-workspace"]',
+      popover: {
+        title: 'Sala',
+        description: 'Escenarios, legs y emisión CoDi en el panel de trabajo.',
+        side: 'top',
+        align: 'center'
+      }
+    },
+    {
+      element: '[data-tour="dash-rail"]',
+      popover: {
+        title: 'Resultado',
+        description: 'QR, Push o Link del leg seleccionado. Solo cobro live pey.',
+        side: 'left',
+        align: 'start'
+      }
+    }
+  ],
+  settlements: [
+    {
+      element: '[data-tour="dash-overview"]',
+      popover: {
+        title: 'Dividir',
+        description: 'Residual neto tras compensación y acción para abrir sala.',
+        side: 'bottom',
+        align: 'start'
+      }
+    },
+    {
+      element: '[data-tour="dash-workspace"]',
+      popover: {
+        title: 'Netting',
+        description: 'Obligaciones o split grupal. El motor deja solo saldos CoDi.',
+        side: 'top',
+        align: 'center'
+      }
+    },
+    {
+      element: '[data-tour="dash-rail"]',
+      popover: {
+        title: 'Impacto',
+        description: 'Ahorro de liquidez y residual listo para cobrar.',
+        side: 'left',
+        align: 'start'
+      }
+    }
+  ],
+  direct: [
+    {
+      element: '[data-tour="dash-overview"]',
+      popover: {
+        title: 'Canales',
+        description: 'Último cobro o cero si aún no emitiste.',
+        side: 'bottom',
+        align: 'start'
+      }
+    },
+    {
+      element: '[data-tour="dash-workspace"]',
+      popover: {
+        title: 'Emitir',
+        description: 'QR, Push o Link. Una emisión primaria por formulario.',
+        side: 'top',
+        align: 'center'
+      }
+    },
+    {
+      element: '[data-tour="dash-rail"]',
+      popover: {
+        title: 'Payload',
+        description: 'El artefacto CoDi activo para compartir o escanear.',
+        side: 'left',
+        align: 'start'
+      }
+    }
+  ],
+  webhooks: [
+    {
+      element: '[data-tour="dash-overview"]',
+      popover: {
+        title: 'Resultados',
+        description: 'Confirmaciones pey y cobros pendientes.',
+        side: 'bottom',
+        align: 'start'
+      }
+    },
+    {
+      element: '[data-tour="dash-workspace"]',
+      popover: {
+        title: 'Timeline',
+        description: 'Actividad en vivo. Sin simulación: solo webhooks firmados.',
+        side: 'top',
+        align: 'center'
+      }
+    }
+  ]
+};
 
 const SPEECH_STEPS: DriveStep[] = [
   {
     element: '[data-tour="speech-head"]',
     popover: {
       title: 'Speech',
-      description:
-        'Guion ≤ 3 min para el jurado. Úsalo junto a la consola abierta en otra pestaña.',
-      side: 'bottom',
-      align: 'start'
-    }
-  },
-  {
-    element: '[data-tour="speech-actions"]',
-    popover: {
-      title: 'Atajos',
-      description: 'Abre la consola o vuelve al inicio sin perder el hilo del pitch.',
+      description: 'Guion ≤ 3 min. Úsalo junto a la consola.',
       side: 'bottom',
       align: 'start'
     }
@@ -202,9 +273,8 @@ const SPEECH_STEPS: DriveStep[] = [
   {
     element: '[data-tour="speech-beats"]',
     popover: {
-      title: 'Bloques del pitch',
-      description:
-        'Apertura, problema, solución, demo en vivo y cierre. Cada bloque es un tramo oral.',
+      title: 'Bloques',
+      description: 'Apertura, problema, solución, demo y cierre.',
       side: 'top',
       align: 'center'
     }
@@ -216,8 +286,7 @@ const PRIVACY_STEPS: DriveStep[] = [
     element: '[data-tour="privacy-head"]',
     popover: {
       title: 'Privacidad',
-      description:
-        'Aviso LFPDPPP: minimización de datos, sin custodia y verificación criptográfica de webhooks.',
+      description: 'LFPDPPP, minimización y cero custodia.',
       side: 'bottom',
       align: 'start'
     }
@@ -225,21 +294,13 @@ const PRIVACY_STEPS: DriveStep[] = [
   {
     element: '[data-tour="privacy-grid"]',
     popover: {
-      title: 'Operación sin custodia',
-      description:
-        'Qué no se almacena, qué sí se retiene y cómo se liquida directo a cuenta vía pey.',
+      title: 'Operación',
+      description: 'Qué no se guarda y cómo liquida pey.',
       side: 'top',
       align: 'center'
     }
   }
 ];
-
-const STEPS_BY_SURFACE: Record<TourSurface, DriveStep[]> = {
-  landing: LANDING_STEPS,
-  console: CONSOLE_STEPS,
-  speech: SPEECH_STEPS,
-  privacy: PRIVACY_STEPS
-};
 
 function resolveSurface(pathname = window.location.pathname): TourSurface {
   if (pathname.startsWith('/app')) return 'console';
@@ -252,22 +313,71 @@ function storageKey(surface: TourSurface): string {
   return `${STORAGE_PREFIX}.${surface}`;
 }
 
-export function hasCompletedSiteTour(surface?: TourSurface): boolean {
-  const key = storageKey(surface ?? resolveSurface());
+function onceKey(id: string): string {
+  return `${ONCE_PREFIX}.${id}`;
+}
+
+function hasSeenOnce(id: string): boolean {
   try {
-    return window.localStorage.getItem(key) === 'done';
+    return window.localStorage.getItem(onceKey(id)) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markSeenOnce(id: string): void {
+  try {
+    window.localStorage.setItem(onceKey(id), '1');
+  } catch {
+    // ignore
+  }
+}
+
+export function hasCompletedSiteTour(surface?: TourSurface): boolean {
+  try {
+    return window.localStorage.getItem(storageKey(surface ?? resolveSurface())) === 'done';
   } catch {
     return false;
   }
 }
 
 export function markSiteTourDone(surface?: TourSurface): void {
-  const key = storageKey(surface ?? resolveSurface());
   try {
-    window.localStorage.setItem(key, 'done');
+    window.localStorage.setItem(storageKey(surface ?? resolveSurface()), 'done');
   } catch {
-    // ignore quota / private mode
+    // ignore
   }
+}
+
+function detectConsoleModule(): ConsoleModule {
+  const selected = document.querySelector<HTMLElement>(
+    '[data-tour="dash-modules"] [role="tab"][aria-selected="true"]'
+  );
+  const label = selected?.textContent?.trim().toLowerCase() ?? '';
+  if (label.includes('divid')) return 'settlements';
+  if (label.includes('canal')) return 'direct';
+  if (label.includes('result')) return 'webhooks';
+  return 'rooms';
+}
+
+function detectLandingModule(): LandingModule {
+  const hash = window.location.hash;
+  const byHash = LANDING_SECTION_MAP.find((item) => item.hash && item.hash === hash);
+  if (byHash) return byHash.id;
+
+  let best: LandingModule = 'hero';
+  let bestScore = Number.NEGATIVE_INFINITY;
+  for (const item of LANDING_SECTION_MAP) {
+    const el = document.querySelector<HTMLElement>(item.selector);
+    if (!el) continue;
+    const rect = el.getBoundingClientRect();
+    const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+    if (visible > bestScore) {
+      bestScore = visible;
+      best = item.id;
+    }
+  }
+  return best;
 }
 
 function availableSteps(steps: DriveStep[]): DriveStep[] {
@@ -277,13 +387,52 @@ function availableSteps(steps: DriveStep[]): DriveStep[] {
   });
 }
 
+function buildLandingSteps(): { steps: DriveStep[]; onceIds: string[] } {
+  const module = detectLandingModule();
+  const onceIds: string[] = [];
+  const steps: DriveStep[] = [];
+
+  if (!hasSeenOnce('landing-nav')) {
+    steps.push(...LANDING_MODULE_STEPS.nav);
+    onceIds.push('landing-nav');
+  }
+
+  steps.push(...LANDING_MODULE_STEPS[module]);
+  return { steps: availableSteps(steps), onceIds };
+}
+
+function buildConsoleSteps(): { steps: DriveStep[]; onceIds: string[] } {
+  const module = detectConsoleModule();
+  const onceIds: string[] = [];
+  const steps: DriveStep[] = [];
+
+  if (!hasSeenOnce('console-inicio')) {
+    steps.push(CONSOLE_ONCE_INICIO);
+    onceIds.push('console-inicio');
+  }
+  if (!hasSeenOnce('console-modules')) {
+    steps.push(CONSOLE_ONCE_MODULES);
+    onceIds.push('console-modules');
+  }
+
+  steps.push(...CONSOLE_MODULE_STEPS[module]);
+  return { steps: availableSteps(steps), onceIds };
+}
+
+function buildSteps(surface: TourSurface): { steps: DriveStep[]; onceIds: string[] } {
+  if (surface === 'landing') return buildLandingSteps();
+  if (surface === 'console') return buildConsoleSteps();
+  if (surface === 'speech') return { steps: availableSteps(SPEECH_STEPS), onceIds: [] };
+  return { steps: availableSteps(PRIVACY_STEPS), onceIds: [] };
+}
+
 export function startSiteTour(options?: { force?: boolean; surface?: TourSurface }): void {
   if (typeof window === 'undefined') return;
 
   const surface = options?.surface ?? resolveSurface();
   if (!options?.force && hasCompletedSiteTour(surface)) return;
 
-  const steps = availableSteps(STEPS_BY_SURFACE[surface]);
+  const { steps, onceIds } = buildSteps(surface);
   if (steps.length === 0) return;
 
   const tour = driver({
@@ -302,6 +451,7 @@ export function startSiteTour(options?: { force?: boolean; surface?: TourSurface
     progressText: '{{current}} / {{total}}',
     steps,
     onDestroyed: () => {
+      onceIds.forEach(markSeenOnce);
       markSiteTourDone(surface);
     }
   });
@@ -309,7 +459,6 @@ export function startSiteTour(options?: { force?: boolean; surface?: TourSurface
   tour.drive();
 }
 
-/** Console alias used by BackOfficeWorkbench. */
 export function startConsoleTour(options?: { force?: boolean }): void {
   startSiteTour({ ...options, surface: 'console' });
 }
