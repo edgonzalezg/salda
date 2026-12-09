@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="440" viewBox="0 0 860 440" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="454" viewBox="0 0 1120 454" role="img" aria-labelledby="t d">
   <title id="t">salda settlement clearing</title>
   <desc id="d">Net obligations into ClearingRoom residual CoDi legs</desc>
   <defs>
@@ -11,75 +11,73 @@
       .m { font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace; }
     </style>
   </defs>
-  <rect width="860" height="440" fill="#0c0a09"/>
+  <rect width="1120" height="454" fill="#0c0a09"/>
   
-  <text x="36" y="36" class="m" font-size="16" font-weight="700" fill="#ebe4dc" text-anchor="start">salda — settlement → clearing</text>
-  <text x="36" y="56" class="m" font-size="12" font-weight="400" fill="#8a7d70" text-anchor="start">domain netting then residual CoDi legs · no console UI</text>
-
-  <text x="36" y="88" class="m" font-size="11" font-weight="600" fill="#e24a00" text-anchor="start">settlements/</text>
-  
-  <rect x="36" y="100" width="210" height="100" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="48" y="122" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">Obligation graph</text>
-  <text x="48" y="142" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">from → to → amount</text>
-<text x="48" y="157" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">or SplitBill lines</text>
-<text x="48" y="172" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">domain/obligation.py</text>
+  <text x="40" y="36" class="m" font-size="16" font-weight="700" fill="#ebe4dc" text-anchor="start">salda — settlement → clearing</text>
+  <text x="40" y="56" class="m" font-size="12" font-weight="400" fill="#8a7d70" text-anchor="start">domain netting then residual CoDi legs</text>
+  <text x="40" y="78" class="m" font-size="11" font-weight="600" fill="#e24a00" text-anchor="start">settlements/</text>
 
   
-  <rect x="290" y="100" width="230" height="100" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
-  <text x="302" y="122" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">optimizer / splitter</text>
-  <text x="302" y="142" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">collapse cycles</text>
-<text x="302" y="157" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">min transfer count</text>
-<text x="302" y="172" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">domain/optimizer.py</text>
+  <rect x="40" y="94" width="280" height="104" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
+  <text x="54" y="114" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">Obligation graph</text>
+  <text x="54" y="134" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">from → to → amount</text>
+<text x="54" y="150" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">or SplitBill lines</text>
+<text x="54" y="166" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">domain/obligation.py</text>
+
+
+  <rect x="420" y="94" width="280" height="104" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
+  <text x="434" y="114" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">optimizer / splitter</text>
+  <text x="434" y="134" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">collapse cycles</text>
+<text x="434" y="150" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">min transfer count</text>
+<text x="434" y="166" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">domain/optimizer.py</text>
+
+
+  <rect x="800" y="94" width="280" height="104" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
+  <text x="814" y="114" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">SettlementPlan</text>
+  <text x="814" y="134" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">residual edges only</text>
+<text x="814" y="150" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">input to rooms module</text>
+<text x="814" y="166" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">no I/O here</text>
 
   
-  <rect x="564" y="100" width="260" height="100" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="576" y="122" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">SettlementPlan</text>
-  <text x="576" y="142" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">residual edges only</text>
-<text x="576" y="157" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">input to rooms module</text>
-<text x="576" y="172" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">no I/O here</text>
-
+  <line x1="320" y1="146" x2="420" y2="146" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
+  <text x="370.0" y="136" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">optimize()</text>
 
   
-  <line x1="246" y1="150" x2="290" y2="150" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="268.0" y="143" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">optimize()</text>
+  <line x1="700" y1="146" x2="800" y2="146" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
+  <text x="750.0" y="136" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">plan</text>
+
+
+  <text x="40" y="276" class="m" font-size="11" font-weight="600" fill="#e24a00" text-anchor="start">rooms/ + payments/</text>
+  
+  <rect x="40" y="294" width="280" height="104" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
+  <text x="54" y="314" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">ClearingRoom</text>
+  <text x="54" y="334" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">POST /rooms → OPEN</text>
+<text x="54" y="350" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">N × RoomLeg</text>
+<text x="54" y="366" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">shareable room_id</text>
+
+
+  <rect x="420" y="294" width="280" height="104" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
+  <text x="434" y="314" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">issue residual MCs</text>
+  <text x="434" y="334" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">CodiUseCases per leg</text>
+<text x="434" y="350" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PeyGatewayPort live</text>
+<text x="434" y="366" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">charge_id on leg</text>
+
+
+  <rect x="800" y="294" width="280" height="104" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
+  <text x="814" y="314" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">confirm</text>
+  <text x="814" y="334" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">webhook → PAID</text>
+<text x="814" y="350" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">progress_ratio</text>
+<text x="814" y="366" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">1.0 ⇒ SETTLED</text>
 
   
-  <line x1="520" y1="150" x2="564" y2="150" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="542.0" y="143" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">plan</text>
-
-
-  <text x="36" y="240" class="m" font-size="11" font-weight="600" fill="#e24a00" text-anchor="start">rooms/ + payments/</text>
-  
-  <rect x="36" y="252" width="220" height="110" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="48" y="274" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">ClearingRoom</text>
-  <text x="48" y="294" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">POST /rooms → OPEN</text>
-<text x="48" y="309" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">N × RoomLeg</text>
-<text x="48" y="324" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">shareable room_id</text>
+  <line x1="320" y1="346" x2="420" y2="346" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
+  <text x="370.0" y="336" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">create + attach</text>
 
   
-  <rect x="300" y="252" width="250" height="110" rx="3" fill="#161210" stroke="#4a3f36" stroke-width="1"/>
-  <text x="312" y="274" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">issue residual MCs</text>
-  <text x="312" y="294" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">CodiUseCases per leg</text>
-<text x="312" y="309" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">PeyGatewayPort live</text>
-<text x="312" y="324" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">charge_id on leg</text>
-
-  
-  <rect x="594" y="252" width="230" height="110" rx="3" fill="#161210" stroke="#e24a00" stroke-width="1.25"/>
-  <text x="606" y="274" class="m" font-size="12" font-weight="650" fill="#ebe4dc" text-anchor="start">confirm</text>
-  <text x="606" y="294" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">webhook → PAID</text>
-<text x="606" y="309" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">progress_ratio</text>
-<text x="606" y="324" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">1.0 ⇒ SETTLED</text>
+  <line x1="700" y1="346" x2="800" y2="346" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
+  <text x="750.0" y="336" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">HMAC webhook</text>
 
 
-  
-  <line x1="256" y1="307" x2="300" y2="307" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="278.0" y="300" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">create + attach</text>
-
-  
-  <line x1="550" y1="307" x2="594" y2="307" stroke="#b4532a" stroke-width="1.15" marker-end="url(#a)"/>
-  <text x="572.0" y="300" class="m" font-size="10" font-weight="400" fill="#8a7d70" text-anchor="middle">HMAC webhook</text>
-
-
-  <text x="36" y="400" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">replaces prior room-flow (UI panels) and netting-flow (demo names)</text>
+  <text x="40" y="434" class="m" font-size="11" font-weight="400" fill="#8a7d70" text-anchor="start">pipeline ends when progress_ratio = 1.0 → room SETTLED</text>
 
 </svg>

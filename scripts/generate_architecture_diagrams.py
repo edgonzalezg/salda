@@ -1,22 +1,18 @@
 #!/usr/bin/env python3
 """Hand-authored technical SVGs for Salda architecture.
 
-Aesthetic rules (anti–AI-diagram):
-  - Flat dark field, no decorative gradients or glow
-  - Hairline boxes, small radius, monospace technical labels
-  - Real package / class / port names from apps/api
-  - Every arrow carries a protocol or method, never vague verbs alone
-  - No UI mockups, no demo names, no filler copy
+Layout contract (no overlaps):
+  - Fixed column/row grid with ≥88px gutters for edge labels
+  - Edge labels sit in gutters only (never inside nodes)
+  - Node height fits title + N lines with padding
+  - Flat field, hairline boxes, real package/port names
+  - No UI mockups, no demo names, no decorative filler
 
-Outputs (4):
-  context.svg
-  hexagonal.svg
-  codi-flow.svg
-  settlement-flow.svg
+Outputs:
+  context.svg | hexagonal.svg | codi-flow.svg | settlement-flow.svg
 
-Removed (narrative / UI-ish):
-  room-flow.svg
-  netting-flow.svg
+Removed:
+  room-flow.svg | netting-flow.svg
 """
 
 from __future__ import annotations
@@ -35,6 +31,17 @@ EDGE = "#b4532a"
 OK = "#2f9e6e"
 
 REMOVED = ("room-flow.svg", "netting-flow.svg")
+
+TITLE_H = 22
+LINE_H = 16
+PAD_TOP = 18
+PAD_BOT = 16
+GUTTER_X = 100
+GUTTER_Y = 72
+
+
+def node_h(n_lines: int) -> int:
+    return PAD_TOP + TITLE_H + n_lines * LINE_H + PAD_BOT
 
 
 def svg(w: int, h: int, body: str, title: str, desc: str) -> str:
@@ -57,265 +64,283 @@ def svg(w: int, h: int, body: str, title: str, desc: str) -> str:
 '''
 
 
-def t(x: float, y: float, text: str, *, size: int = 12, fill: str = INK, weight: str = "600", mono: bool = False, anchor: str = "start") -> str:
-    cls = "m" if mono else "s"
+def txt(x: float, y: float, text: str, *, size: int = 12, fill: str = INK, weight: str = "600", anchor: str = "start") -> str:
     return (
-        f'<text x="{x}" y="{y}" class="{cls}" font-size="{size}" font-weight="{weight}" '
+        f'<text x="{x}" y="{y}" class="m" font-size="{size}" font-weight="{weight}" '
         f'fill="{fill}" text-anchor="{anchor}">{text}</text>'
     )
 
 
-def rect(x: int, y: int, w: int, h: int, *, fill: str = PANEL, stroke: str = STROKE, sw: float = 1) -> str:
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
-
-
-def node(x: int, y: int, w: int, h: int, title: str, lines: list[str], *, strong: bool = False) -> str:
+def node(x: int, y: int, w: int, title: str, lines: list[str], *, strong: bool = False) -> str:
+    h = node_h(len(lines))
     stroke = ACCENT if strong else STROKE
     sw = 1.25 if strong else 1
     rows = "\n".join(
-        t(x + 12, y + 42 + i * 15, line, size=11, fill=DIM, weight="400", mono=True)
+        txt(x + 14, y + PAD_TOP + TITLE_H + i * LINE_H, line, size=11, fill=DIM, weight="400")
         for i, line in enumerate(lines)
     )
-    return f"""
-  {rect(x, y, w, h, stroke=stroke, sw=sw)}
-  {t(x + 12, y + 22, title, size=12, fill=INK, weight="650", mono=True)}
+    return f'''
+  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{PANEL}" stroke="{stroke}" stroke-width="{sw}"/>
+  {txt(x + 14, y + PAD_TOP + 2, title, size=12, fill=INK, weight="650")}
   {rows}
-"""
+'''
 
 
-def hline(x1: float, y: float, x2: float, label: str) -> str:
+def h_edge(x1: int, y: int, x2: int, label: str) -> str:
+    """Horizontal connector; label centered in gutter, well above the stroke."""
     mid = (x1 + x2) / 2
-    return f"""
+    return f'''
   <line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="{EDGE}" stroke-width="1.15" marker-end="url(#a)"/>
-  {t(mid, y - 7, label, size=10, fill=DIM, weight="400", mono=True, anchor="middle")}
-"""
+  {txt(mid, y - 10, label, size=10, fill=DIM, weight="400", anchor="middle")}
+'''
 
 
-def vline(x: float, y1: float, y2: float, label: str) -> str:
-    mid = (y1 + y2) / 2
-    return f"""
+def v_edge(x: int, y1: int, y2: int, label: str, *, label_side: str = "right") -> str:
+    """Vertical connector; label parked beside the gutter, not on the line."""
+    mid = (y1 + y2) / 2 + 4
+    lx = x + 10 if label_side == "right" else x - 10
+    anchor = "start" if label_side == "right" else "end"
+    return f'''
   <line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" stroke="{EDGE}" stroke-width="1.15" marker-end="url(#a)"/>
-  {t(x + 8, mid + 4, label, size=10, fill=DIM, weight="400", mono=True)}
-"""
+  {txt(lx, mid, label, size=10, fill=DIM, weight="400", anchor=anchor)}
+'''
 
 
 def write_context() -> None:
-    body = f"""
-  {t(36, 36, "salda — system context", size=16, mono=True, weight="700")}
-  {t(36, 56, "C4 L1 · trust boundaries and protocols", size=12, fill=DIM, weight="400", mono=True)}
+    # Row 1 actors. Row 2 infra aligned under salda→pey vertical.
+    w1, w2, w3 = 200, 300, 200
+    x1, x2, x3 = 40, 40 + w1 + GUTTER_X, 40 + w1 + GUTTER_X + w2 + GUTTER_X
+    y1 = 88
+    lines1 = ["owns PEY credentials", "calls apps/api HTTP", "drives room creation"]
+    lines2 = ["apps/web  Astro+React", "apps/api  FastAPI", "payments | rooms | settlements"]
+    lines3 = ["opens /pay/:roomId", "pays in bank CoDi UX", "no API keys in browser"]
+    h1 = max(node_h(len(lines1)), node_h(len(lines2)), node_h(len(lines3)))
 
-  {node(36, 90, 180, 108, "operator", [
-    "owns PEY credentials",
-    "calls apps/api HTTP",
-    "drives room creation",
-  ])}
-  {node(280, 84, 280, 120, "salda", [
-    "apps/web  Astro+React",
-    "apps/api  FastAPI",
-    "payments | rooms | settlements",
-  ], strong=True)}
-  {node(624, 90, 180, 108, "participant", [
-    "opens /pay/:roomId",
-    "pays in bank CoDi UX",
-    "no API keys in browser",
-  ])}
+    y2 = y1 + h1 + GUTTER_Y
+    bw = 260
+    # pey centered under salda so the vertical edge lands cleanly
+    bx1 = x2 + (w2 - bw) // 2
+    bx2 = bx1 + bw + GUTTER_X
+    bx3 = bx2 + bw + GUTTER_X
+    bl1 = ["POST codi qr|push|link", "auth: server API key", "Standard Webhooks out"]
+    bl2 = ["instant MXN rails", "bank → bank credit", "Salda holds $0"]
+    bl3 = ["CoDi challenge UI", "SPEI authorization", "status → pey"]
+    h2 = node_h(len(bl1))
 
-  {hline(216, 140, 280, "HTTPS JSON")}
-  {hline(560, 140, 624, "public room URL")}
+    canvas_w = max(x3 + w3, bx3 + bw) + 40
+    canvas_h = y2 + h2 + 56
+    pey_cx = bx1 + bw // 2
 
-  {node(80, 280, 220, 120, "pey  api.pey.mx", [
-    "POST codi qr|push|link",
-    "auth: server API key",
-    "Standard Webhooks out",
-  ], strong=True)}
-  {node(360, 280, 220, 120, "Banxico SPEI", [
-    "instant MXN rails",
-    "bank → bank credit",
-    "Salda holds $0",
-  ])}
-  {node(640, 280, 200, 120, "payer bank", [
-    "CoDi challenge UI",
-    "SPEI authorization",
-    "status → pey",
-  ])}
+    body = f'''
+  {txt(40, 36, "salda — system context", size=16, weight="700")}
+  {txt(40, 56, "C4 L1 · trust boundaries and protocols", size=12, fill=DIM, weight="400")}
 
-  {vline(340, 204, 280, "PeyGatewayPort")}
-  {hline(300, 340, 360, "SPEI")}
-  {hline(580, 340, 640, "present MC")}
+  {node(x1, y1, w1, "operator", lines1)}
+  {node(x2, y1, w2, "salda", lines2, strong=True)}
+  {node(x3, y1, w3, "participant", lines3)}
 
-  {t(36, 440, "secrets: PEY_API_KEY + webhook HMAC stay in apps/api process env", size=11, fill=DIM, weight="400", mono=True)}
-"""
+  {h_edge(x1 + w1, y1 + h1 // 2, x2, "HTTPS JSON")}
+  {h_edge(x2 + w2, y1 + h1 // 2, x3, "public room URL")}
+
+  {node(bx1, y2, bw, "pey  api.pey.mx", bl1, strong=True)}
+  {node(bx2, y2, bw, "Banxico SPEI", bl2)}
+  {node(bx3, y2, bw, "payer bank", bl3)}
+
+  {v_edge(pey_cx, y1 + h1, y2, "PeyGatewayPort", label_side="right")}
+  {h_edge(bx1 + bw, y2 + h2 // 2, bx2, "SPEI")}
+  {h_edge(bx2 + bw, y2 + h2 // 2, bx3, "present MC")}
+
+  {txt(40, canvas_h - 20, "secrets: PEY_API_KEY + webhook HMAC stay in apps/api process env", size=11, fill=DIM, weight="400")}
+'''
     (OUT / "context.svg").write_text(
-        svg(880, 470, body, "salda system context", "C4 L1 context with pey Banxico and banks"),
+        svg(canvas_w, canvas_h, body, "salda system context", "C4 L1 context with pey Banxico and banks"),
         encoding="utf-8",
     )
 
 
 def write_hexagonal() -> None:
-    body = f"""
-  {t(36, 36, "salda — hexagonal map", size=16, mono=True, weight="700")}
-  {t(36, 56, "apps/api/src/salda · ports are typing.Protocol", size=12, fill=DIM, weight="400", mono=True)}
+    col_w = 260
+    x1, x2, x3 = 40, 40 + col_w + GUTTER_X, 40 + 2 * (col_w + GUTTER_X)
+    y1 = 88
 
-  {node(36, 90, 240, 150, "entrypoints/", [
-    "payments_router.py",
-    "webhooks_router.py",
-    "rooms/.../router.py",
-    "settlements/.../router.py",
-    "security_middleware.py",
-  ], strong=True)}
+    e_lines = [
+        "payments_router.py",
+        "webhooks_router.py",
+        "rooms/.../router.py",
+        "settlements/.../router.py",
+        "security_middleware.py",
+    ]
+    a_lines = [
+        "CodiUseCases",
+        "PaymentLinkUseCases",
+        "WebhookUseCases",
+        "rooms.use_cases",
+        "OptimizeSettlement",
+    ]
+    d_lines = [
+        "PaymentCharge",
+        "ClearingRoom / RoomLeg",
+        "Obligation",
+        "optimizer.py",
+        "splitter.py",
+    ]
+    h1 = node_h(len(e_lines))
 
-  {node(320, 90, 260, 150, "application/", [
-    "CodiUseCases",
-    "PaymentLinkUseCases",
-    "WebhookUseCases",
-    "rooms.use_cases",
-    "OptimizeSettlement",
-  ])}
+    y2 = y1 + h1 + GUTTER_Y
+    p_lines = [
+        "PeyGatewayAdapter",
+        "PeyHttpTransport",
+        "StandardWebhookVerifier",
+        "MemoryPaymentLedger",
+        "S3LedgerSnapshotStore?",
+    ]
+    r_lines = [
+        "InMemoryRoomRepository",
+        "implements RoomRepositoryPort",
+    ]
+    port_lines = [
+        "PeyGatewayPort",
+        "PaymentLedgerPort",
+        "WebhookVerifierPort",
+        "RoomRepositoryPort",
+        "PresetCatalogPort",
+    ]
+    # Pad shorter columns to same visual band via node_h of max lines
+    h2 = node_h(max(len(p_lines), len(r_lines), len(port_lines)))
 
-  {node(624, 90, 220, 150, "domain/", [
-    "PaymentCharge",
-    "ClearingRoom / RoomLeg",
-    "Obligation",
-    "optimizer.py",
-    "splitter.py",
-  ], strong=True)}
+    canvas_w = x3 + col_w + 40
+    canvas_h = y2 + h2 + 56
 
-  {hline(276, 160, 320, "DTO → UC")}
-  {hline(580, 160, 624, "entities")}
+    body = f'''
+  {txt(40, 36, "salda — hexagonal map", size=16, weight="700")}
+  {txt(40, 56, "apps/api/src/salda · ports are typing.Protocol", size=12, fill=DIM, weight="400")}
 
-  {node(36, 290, 270, 140, "adapters/pey + ledger", [
-    "PeyGatewayAdapter",
-    "PeyHttpTransport",
-    "StandardWebhookVerifier",
-    "MemoryPaymentLedger",
-    "S3LedgerSnapshotStore?",
-  ])}
-  {node(330, 290, 230, 140, "adapters/rooms", [
-    "InMemoryRoomRepository",
-    "implements",
-    "RoomRepositoryPort",
-  ])}
-  {node(590, 290, 254, 140, "application/ports/", [
-    "PeyGatewayPort",
-    "PaymentLedgerPort",
-    "WebhookVerifierPort",
-    "RoomRepositoryPort",
-    "PresetCatalogPort",
-  ], strong=True)}
+  {node(x1, y1, col_w, "entrypoints/", e_lines, strong=True)}
+  {node(x2, y1, col_w, "application/", a_lines)}
+  {node(x3, y1, col_w, "domain/", d_lines, strong=True)}
 
-  {vline(170, 240, 290, "implements")}
-  {vline(720, 240, 290, "contracts")}
+  {h_edge(x1 + col_w, y1 + h1 // 2, x2, "DTO → UC")}
+  {h_edge(x2 + col_w, y1 + h1 // 2, x3, "entities")}
 
-  {t(36, 470, "wiring: modules/*/bootstrap/providers.py — UCs never import adapters", size=11, fill=DIM, weight="400", mono=True)}
-"""
+  {node(x1, y2, col_w, "adapters/pey + ledger", p_lines)}
+  {_node_fixed(x2, y2, col_w, h2, "adapters/rooms", r_lines)}
+  {node(x3, y2, col_w, "application/ports/", port_lines, strong=True)}
+
+  {v_edge(x1 + col_w // 2, y1 + h1, y2, "implements", label_side="right")}
+  {v_edge(x3 + col_w // 2, y1 + h1, y2, "contracts", label_side="left")}
+
+  {txt(40, canvas_h - 20, "wiring: modules/*/bootstrap/providers.py — UCs never import adapters", size=11, fill=DIM, weight="400")}
+'''
     (OUT / "hexagonal.svg").write_text(
-        svg(880, 500, body, "salda hexagonal map", "Ports adapters and modules in apps/api"),
+        svg(canvas_w, canvas_h, body, "salda hexagonal map", "Ports adapters and modules in apps/api"),
         encoding="utf-8",
     )
 
 
+def _node_fixed(x: int, y: int, w: int, h: int, title: str, lines: list[str], *, strong: bool = False) -> str:
+    stroke = ACCENT if strong else STROKE
+    sw = 1.25 if strong else 1
+    rows = "\n".join(
+        txt(x + 14, y + PAD_TOP + TITLE_H + i * LINE_H, line, size=11, fill=DIM, weight="400")
+        for i, line in enumerate(lines)
+    )
+    return f'''
+  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{PANEL}" stroke="{stroke}" stroke-width="{sw}"/>
+  {txt(x + 14, y + PAD_TOP + 2, title, size=12, fill=INK, weight="650")}
+  {rows}
+'''
+
+
 def write_codi() -> None:
-    body = f"""
-  {t(36, 36, "salda — CoDi issue + confirm", size=16, mono=True, weight="700")}
-  {t(36, 56, "live path only · Standard Webhooks · zero custody", size=12, fill=DIM, weight="400", mono=True)}
+    # Two rows of three; gutters wide enough for long edge labels.
+    col_w = 280
+    x1, x2, x3 = 40, 40 + col_w + GUTTER_X, 40 + 2 * (col_w + GUTTER_X)
+    y1 = 88
 
-  {node(36, 96, 200, 100, "1  HTTP", [
-    "POST /payments/codi/qr",
-    "POST /payments/codi/push",
-    "POST /payments/links",
-  ], strong=True)}
-  {node(280, 96, 220, 100, "2  CodiUseCases", [
-    "_select(PeyGatewayPort)",
-    "_quantize(MXN)",
-    "ledger.save_charge()",
-  ])}
-  {node(548, 96, 260, 100, "3  PeyGatewayAdapter", [
-    "PeyHttpTransport.request",
-    "api.pey.mx + API key",
-    "external_id on charge",
-  ], strong=True)}
+    r1 = [
+        (x1, "1  HTTP", ["POST /payments/codi/qr", "POST /payments/codi/push", "POST /payments/links"], True),
+        (x2, "2  CodiUseCases", ["_select(PeyGatewayPort)", "_quantize(MXN)", "ledger.save_charge()"], False),
+        (x3, "3  PeyGatewayAdapter", ["PeyHttpTransport.request", "api.pey.mx + API key", "external_id on charge"], True),
+    ]
+    h1 = node_h(3)
+    y2 = y1 + h1 + GUTTER_Y
+    r2 = [
+        (x1, "4  Banxico CoDi", ["MC presented to payer", "SPEI credit destination", "Salda not on money path"], False),
+        (x2, "5  webhooks_router", ["POST /webhooks/pey", "StandardWebhookVerifier", "idempotent msg_id"], True),
+        (x3, "6  ledger", ["status → PAID", "RoomLeg.mark_paid", "maybe room SETTLED"], False),
+    ]
+    h2 = node_h(3)
+    canvas_w = x3 + col_w + 40
+    canvas_h = y2 + h2 + 72
 
-  {hline(236, 146, 280, "create_qr|push")}
-  {hline(500, 146, 548, "gateway call")}
+    nodes = "\n".join(node(x, y1, col_w, title, lines, strong=strong) for x, title, lines, strong in r1)
+    nodes2 = "\n".join(node(x, y2, col_w, title, lines, strong=strong) for x, title, lines, strong in r2)
 
-  {node(36, 260, 230, 110, "4  Banxico CoDi", [
-    "MC presented to payer",
-    "SPEI credit destination",
-    "Salda not on money path",
-  ])}
-  {node(310, 260, 250, 110, "5  webhooks_router", [
-    "POST /webhooks/pey",
-    "StandardWebhookVerifier",
-    "idempotent msg_id",
-  ], strong=True)}
-  {node(604, 260, 204, 110, "6  ledger", [
-    "status → PAID",
-    "RoomLeg.mark_paid",
-    "maybe room SETTLED",
-  ])}
+    body = f'''
+  {txt(40, 36, "salda — CoDi issue + confirm", size=16, weight="700")}
+  {txt(40, 56, "live path only · Standard Webhooks · zero custody", size=12, fill=DIM, weight="400")}
 
-  {vline(680, 196, 260, "async callback")}
-  {hline(266, 315, 310, "HMAC body")}
-  {hline(560, 315, 604, "transition")}
+  {nodes}
+  {h_edge(x1 + col_w, y1 + h1 // 2, x2, "create_qr | push")}
+  {h_edge(x2 + col_w, y1 + h1 // 2, x3, "gateway.call")}
 
-  {t(36, 410, f"fail-closed: missing webhook secret → reject  ·  upstream pey errors → typed HTTP errors", size=11, fill=DIM, weight="400", mono=True)}
-  {t(36, 430, f"channels = codi_qr | codi_push | payment_link", size=11, fill=OK, weight="500", mono=True)}
-"""
+  {nodes2}
+  {v_edge(x3 + col_w // 2, y1 + h1, y2, "async callback", label_side="left")}
+  {h_edge(x1 + col_w, y2 + h2 // 2, x2, "HMAC body")}
+  {h_edge(x2 + col_w, y2 + h2 // 2, x3, "transition")}
+
+  {txt(40, canvas_h - 36, "fail-closed: missing webhook secret → reject · upstream pey errors → typed HTTP", size=11, fill=DIM, weight="400")}
+  {txt(40, canvas_h - 16, "channels = codi_qr | codi_push | payment_link", size=11, fill=OK, weight="500")}
+'''
     (OUT / "codi-flow.svg").write_text(
-        svg(860, 460, body, "salda CoDi pipeline", "Issue charge via pey and confirm with Standard Webhooks"),
+        svg(canvas_w, canvas_h, body, "salda CoDi pipeline", "Issue charge via pey and confirm with Standard Webhooks"),
         encoding="utf-8",
     )
 
 
 def write_settlement() -> None:
-    body = f"""
-  {t(36, 36, "salda — settlement → clearing", size=16, mono=True, weight="700")}
-  {t(36, 56, "domain netting then residual CoDi legs · no console UI", size=12, fill=DIM, weight="400", mono=True)}
+    col_w = 280
+    x1, x2, x3 = 40, 40 + col_w + GUTTER_X, 40 + 2 * (col_w + GUTTER_X)
+    band = 78
+    y1 = band + 16
 
-  {t(36, 88, "settlements/", size=11, fill=ACCENT, weight="600", mono=True)}
-  {node(36, 100, 210, 100, "Obligation graph", [
-    "from → to → amount",
-    "or SplitBill lines",
-    "domain/obligation.py",
-  ], strong=True)}
-  {node(290, 100, 230, 100, "optimizer / splitter", [
-    "collapse cycles",
-    "min transfer count",
-    "domain/optimizer.py",
-  ])}
-  {node(564, 100, 260, 100, "SettlementPlan", [
-    "residual edges only",
-    "input to rooms module",
-    "no I/O here",
-  ], strong=True)}
+    top = [
+        (x1, "Obligation graph", ["from → to → amount", "or SplitBill lines", "domain/obligation.py"], True),
+        (x2, "optimizer / splitter", ["collapse cycles", "min transfer count", "domain/optimizer.py"], False),
+        (x3, "SettlementPlan", ["residual edges only", "input to rooms module", "no I/O here"], True),
+    ]
+    h1 = node_h(3)
+    y2 = y1 + h1 + GUTTER_Y + 24
+    bottom = [
+        (x1, "ClearingRoom", ["POST /rooms → OPEN", "N × RoomLeg", "shareable room_id"], True),
+        (x2, "issue residual MCs", ["CodiUseCases per leg", "PeyGatewayPort live", "charge_id on leg"], False),
+        (x3, "confirm", ["webhook → PAID", "progress_ratio", "1.0 ⇒ SETTLED"], True),
+    ]
+    h2 = node_h(3)
+    canvas_w = x3 + col_w + 40
+    canvas_h = y2 + h2 + 56
 
-  {hline(246, 150, 290, "optimize()")}
-  {hline(520, 150, 564, "plan")}
+    nodes1 = "\n".join(node(x, y1, col_w, title, lines, strong=strong) for x, title, lines, strong in top)
+    nodes2 = "\n".join(node(x, y2, col_w, title, lines, strong=strong) for x, title, lines, strong in bottom)
 
-  {t(36, 240, "rooms/ + payments/", size=11, fill=ACCENT, weight="600", mono=True)}
-  {node(36, 252, 220, 110, "ClearingRoom", [
-    "POST /rooms → OPEN",
-    "N × RoomLeg",
-    "shareable room_id",
-  ], strong=True)}
-  {node(300, 252, 250, 110, "issue residual MCs", [
-    "CodiUseCases per leg",
-    "PeyGatewayPort live",
-    "charge_id on leg",
-  ])}
-  {node(594, 252, 230, 110, "confirm", [
-    "webhook → PAID",
-    "progress_ratio",
-    "1.0 ⇒ SETTLED",
-  ], strong=True)}
+    body = f'''
+  {txt(40, 36, "salda — settlement → clearing", size=16, weight="700")}
+  {txt(40, 56, "domain netting then residual CoDi legs", size=12, fill=DIM, weight="400")}
+  {txt(40, band, "settlements/", size=11, fill=ACCENT, weight="600")}
 
-  {hline(256, 307, 300, "create + attach")}
-  {hline(550, 307, 594, "HMAC webhook")}
+  {nodes1}
+  {h_edge(x1 + col_w, y1 + h1 // 2, x2, "optimize()")}
+  {h_edge(x2 + col_w, y1 + h1 // 2, x3, "plan")}
 
-  {t(36, 400, "replaces prior room-flow (UI panels) and netting-flow (demo names)", size=11, fill=DIM, weight="400", mono=True)}
-"""
+  {txt(40, y2 - 18, "rooms/ + payments/", size=11, fill=ACCENT, weight="600")}
+  {nodes2}
+  {h_edge(x1 + col_w, y2 + h2 // 2, x2, "create + attach")}
+  {h_edge(x2 + col_w, y2 + h2 // 2, x3, "HMAC webhook")}
+
+  {txt(40, canvas_h - 20, "pipeline ends when progress_ratio = 1.0 → room SETTLED", size=11, fill=DIM, weight="400")}
+'''
     (OUT / "settlement-flow.svg").write_text(
-        svg(860, 440, body, "salda settlement clearing", "Net obligations into ClearingRoom residual CoDi legs"),
+        svg(canvas_w, canvas_h, body, "salda settlement clearing", "Net obligations into ClearingRoom residual CoDi legs"),
         encoding="utf-8",
     )
 
