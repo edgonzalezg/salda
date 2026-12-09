@@ -1,0 +1,215 @@
+---
+import { SiGithub } from '@icons-pack/react-simple-icons';
+import BrandMark from '@/components/atoms/BrandMark/BrandMark.astro';
+
+const productLinks = [
+  { label: 'Formas de cobrar', href: '/#channels' },
+  { label: 'Consola Salda', href: '/app' },
+  { label: 'Speech', href: '/speech' },
+  { label: 'Mostrador CoDi', href: '/#hardware' },
+  { label: 'Seguridad', href: '/#trust' }
+] as const;
+
+const developerLinks = [
+  { label: 'Repositorio GitHub', href: 'https://github.com/edgonzalezg/salda', external: true }
+] as const;
+
+const legalLinks = [
+  { label: 'Aviso de Privacidad', href: '/privacy' },
+  { label: 'Cero custodia (LFPDPPP)', href: '/privacy#compliance' }
+] as const;
+---
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <a class="footer-brand-link" href="/" aria-label="Salda, ir al inicio">
+          <BrandMark />
+        </a>
+        <p class="footer-tagline">
+          Cobros CoDi, Push al celular, links compartibles y compensación de saldos directa a cuenta.
+        </p>
+        <a
+          class="footer-repo"
+          href="https://github.com/edgonzalezg/salda"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <SiGithub size={15} color="currentColor" aria-hidden="true" />
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Producto</h3>
+        <ul class="footer-list">
+          {productLinks.map((item) => (
+            <li>
+              <a class="footer-link" href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Código</h3>
+        <ul class="footer-list">
+          {developerLinks.map((item) => (
+            <li>
+              <a
+                class="footer-link"
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Cumplimiento</h3>
+        <ul class="footer-list">
+          {legalLinks.map((item) => (
+            <li>
+              <a class="footer-link" href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-legal">© 2026 Salda · Hackatón México</p>
+      <p class="footer-legal">Construido sobre la API de pey · Sin custodia de fondos</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    z-index: 2;
+    background: transparent;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: clamp(3.5rem, 6vw, 4.75rem);
+    padding-bottom: 2.25rem;
+    overflow: clip;
+  }
+
+  .footer-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 2.75rem;
+    align-items: start;
+    padding-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
+  }
+
+  .footer-brand-col {
+    max-width: 310px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.95rem;
+  }
+
+  .footer-brand-link {
+    display: inline-flex;
+  }
+
+  .footer-tagline {
+    font-size: var(--text-14);
+    color: var(--ink-gray-60);
+    line-height: 1.55;
+  }
+
+  .footer-repo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.38rem 0.7rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(14, 12, 11, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: var(--text-12);
+    color: var(--ink-gray-80);
+    transition: border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+  }
+
+  .footer-repo:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    color: var(--ink-white);
+  }
+
+  .footer-heading {
+    font-family: var(--font-body);
+    font-size: var(--text-13);
+    font-weight: 600;
+    color: var(--ink-white);
+    margin-bottom: 0.9rem;
+    letter-spacing: 0.01em;
+  }
+
+  .footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .footer-link {
+    font-size: var(--text-14);
+    color: var(--ink-gray-50);
+    transition: color 180ms var(--ease-out);
+  }
+
+  .footer-link:hover {
+    color: var(--ink-white);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    padding-top: 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+  }
+
+  .footer-legal {
+    font-size: var(--text-13);
+    color: var(--ink-gray-50);
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.25rem 2rem;
+    }
+
+    .footer-brand-col {
+      grid-column: 1 / -1;
+      max-width: 420px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>
