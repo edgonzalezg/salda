@@ -1,0 +1,138 @@
+---
+import EyebrowBadge from '@/components/atoms/EyebrowBadge/EyebrowBadge.astro';
+import PillButton from '@/components/atoms/PillButton/PillButton.astro';
+import BaseLayout from '@/layouts/BaseLayout/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Aviso de Privacidad · Salda"
+  description="Aviso de Privacidad simplificado e integral conforme a la LFPDPPP y lineamientos de seguridad del Hackatón México 2026."
+>
+  <section class="privacy-page">
+    <div class="shell privacy-shell">
+      <div class="privacy-head" data-tour="privacy-head">
+        <EyebrowBadge variant="dot" label="Cumplimiento LFPDPPP · Hackatón México 2026" />
+        <h1 class="t-h1 privacy-title">Aviso de Privacidad y Operación Sin Custodia</h1>
+        <p class="t-18 privacy-lead">
+          Salda opera bajo principio de minimización de datos, verificación criptográfica de
+          webhooks y dispersión directa a cuentas beneficiarias mediante la API de pey.
+        </p>
+      </div>
+
+      <div class="privacy-grid" data-tour="privacy-grid">
+        <article class="privacy-card">
+          <h2 class="privacy-card-title">1. Datos que nunca almacenamos</h2>
+          <p class="privacy-card-body">
+            Salda no recaba ni persiste cuentas CLABE en claro, números telefónicos completos,
+            credenciales bancarias, tarjetas ni datos personales identificables de terceros. Cuando
+            solicitas una notificación Push CoDi, el número de 10 dígitos se envía en tránsito a{' '}
+            <span class="t-mono">api.pey.mx</span> y en registros operativos únicamente conservamos
+            los últimos 4 dígitos enmascarados (<span class="t-mono">••••••1234</span>).
+          </p>
+        </article>
+
+        <article class="privacy-card">
+          <h2 class="privacy-card-title">2. Datos operativos permitidos y retención</h2>
+          <p class="privacy-card-body">
+            Únicamente conservamos referencias operativas no personales: montos en MXN, conceptos
+            comerciales, identificadores técnicos de pey/Banxico, estado del cobro y sello de
+            verificación criptográfica. Los registros operativos se cifran con AES-256 en
+            almacenamiento aislado y expiran automáticamente a los 30 días.
+          </p>
+        </article>
+
+        <article id="compliance" class="privacy-card">
+          <h2 class="privacy-card-title">3. Cero custodia de fondos (Sección 7)</h2>
+          <p class="privacy-card-body">
+            Salda nunca concentra fondos de terceros en cuentas propias. Las liquidaciones ocurren
+            directamente hacia la cuenta destino configurada por referencia ULID
+            (<span class="t-mono">bankAccountId</span>) en el ecosistema CoDi de Banxico vía pey.
+          </p>
+        </article>
+
+        <article class="privacy-card">
+          <h2 class="privacy-card-title">4. Seguridad de webhooks y derechos ARCO</h2>
+          <p class="privacy-card-body">
+            Todos los webhooks productivos validan firma Standard Webhooks HMAC-SHA256 con ventana
+            anti-replay de 300 segundos y deduplicación de IDs. Los cobros reales de{' '}
+            <span class="t-mono">api.pey.mx</span> bloquean cualquier simulación local (HTTP 403).
+            En entorno demo, los casos de compensación están marcados como datos de ejemplo
+            sintéticos.
+          </p>
+        </article>
+      </div>
+
+      <div class="privacy-back">
+        <PillButton variant="orange" label="Volver a la consola Salda" href="/app" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy-page {
+    background: transparent;
+    padding-top: clamp(8rem, 12vw, 10rem);
+    padding-bottom: clamp(4.5rem, 8vw, 7rem);
+  }
+
+  .privacy-shell {
+    max-width: 960px;
+  }
+
+  .privacy-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+
+  .privacy-title {
+    max-width: 18ch;
+  }
+
+  .privacy-lead {
+    color: var(--ink-gray-60);
+    max-width: 60ch;
+  }
+
+  .privacy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .privacy-card {
+    background: rgba(14, 12, 11, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-surface);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .privacy-card-title {
+    font-size: 1.0625rem;
+    color: var(--ink-white);
+  }
+
+  .privacy-card-body {
+    font-size: var(--text-14);
+    color: var(--ink-gray-60);
+    line-height: 1.6;
+  }
+
+  .privacy-back {
+    margin-top: 2.75rem;
+  }
+
+  @media (max-width: 760px) {
+    .privacy-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
