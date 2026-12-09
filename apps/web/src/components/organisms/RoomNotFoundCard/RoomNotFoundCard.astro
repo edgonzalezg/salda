@@ -1,0 +1,24 @@
+---
+import { AlertCircle, ArrowLeft } from 'lucide-react';
+
+interface Props {
+  roomId: string;
+}
+
+const { roomId } = Astro.props;
+---
+
+<div class="public-room-not-found">
+  <div class="public-room-404-icon" aria-hidden="true">
+    <AlertCircle size={24} strokeWidth={1.9} />
+  </div>
+  <h1 class="t-h4">Sala no encontrada</h1>
+  <p class="public-room-404-copy">
+    La sala <span class="t-mono">{roomId || 'solicitada'}</span> no existe o expiró en esta sesión.
+    Abre una sala nueva desde la consola Salda.
+  </p>
+  <a href="/app" class="wb-primary-btn">
+    <ArrowLeft size={15} aria-hidden="true" />
+    <span>Volver a Salda</span>
+  </a>
+</div>
