@@ -20,7 +20,7 @@ Salda decides who pays whom, then fires only the residual CoDi messages that mat
 
 ## Operating Context
 
-Hackatón México 2026. Delivery needs a working pey integration, public demo, ≤3 min pitch of a full CoDi charge flow, source repo, test instructions and prior-component declaration.
+Hackatón México 2026 (rules §10). Delivery needs productive pey/CoDi, public demo at https://salda.edggdev.cloud, ≤3 min video of a full live CoDi charge, source repo, ≤1000-word test instructions and prior-component declaration. Portal package: `docs/SUBMISSION.md`.
 
 ## Capabilities and Constraints
 

@@ -1,10 +1,10 @@
 # Speech · Salda (≈ 2:30–3:00)
 
-Versión para presentar con la UI en `/speech` y la consola en `/app`.
+Para el video ≤ 3 min y la UI `/speech`. Cobros en demo: **live** vía pey.
 
 ## Apertura (20 s)
 
-«En México dividir una cuenta todavía se resuelve con capturas de WhatsApp o con una terminal que cobra 3.5%. **Salda** cambia eso: divide, compensa y cobra con CoDi, sin comisión y sin quedarnos con el dinero.»
+«En México dividir una cuenta todavía se resuelve con capturas de WhatsApp o con una terminal que cobra comisión. **Salda** cambia eso: divide, compensa y cobra con CoDi, sin comisión de terminal y sin quedarnos con el dinero.»
 
 ## Problema (25 s)
 
@@ -17,24 +17,26 @@ Versión para presentar con la UI en `/speech` y la consola en `/app`.
 1. **Cobros** — salas compartibles que se liquidan en vivo.
 2. **Dividir cuentas** — gastos grupales o deudas cruzadas al mínimo de transferencias.
 3. **Canales** — QR CoDi, Push al celular o Link.
-4. **Resultados** — confirmación bancaria y timeline.
+4. **Resultados** — confirmación y timeline.
 
 Todo viaja por el API de pey hacia Banxico. El depósito es directo a la cuenta destino.»
 
 ## Demo en vivo (60–70 s)
 
-1. Abrir `/app` → Cobros → escenario cena → emitir QR.
-2. Mostrar rail con QR y estado.
-3. Dividir cuentas → optimizar → abrir sala.
-4. Confirmar cobro (webhook o simulación operable si el portal aún no tiene CoDi habilitado).
-5. Cerrar: «La sala llega a 100% cuando CoDi confirma.»
+1. Abrir la Demo Pública → `/app` → Cobros o Canales.
+2. Emitir QR / Push / Link **live**.
+3. Mostrar rail con estado del Mensaje de Cobro.
+4. Confirmar resultado (webhook firmado o estatus live).
+5. Mostrar sala `/pay/{roomId}` o Resultados.
+6. Cerrar: «La sala llega a 100% cuando CoDi confirma.»
 
 ## Cierre (20 s)
 
-«Salda no es un wallet ni un concentrador: es la capa que organiza quién paga a quién y dispara CoDi solo por el saldo que importa. Open source en GitHub. Gracias.»
+«Salda no es un wallet ni un concentrador: organiza quién paga a quién y dispara CoDi solo por el saldo que importa. Código en GitHub. Gracias.»
 
-## Notas
+## Notas (reglas)
 
-- No decir «somos pey» ni «somos CoDi».
-- Declarar si el cobro es live o simulación.
-- Tiempo total ≤ 3 minutos (requisito de video).
+- No sugerir que somos producto oficial de pey o de Banco de México / CoDi.
+- El video debe verse el cobro CoDi funcionando de punta a punta.
+- Tiempo total ≤ 3 minutos.
+- Demo estable: https://salda.edggdev.cloud

@@ -47,7 +47,7 @@ services:
     <<: *hardening
     build:
       context: ../../apps/api
-      dockerfile: ../../infra/docker/api/Dockerfile
+      dockerfile: Dockerfile
     mem_limit: 512m
     networks: [edge, internal]
     depends_on:
@@ -72,7 +72,7 @@ services:
     <<: *hardening
     build:
       context: ../../apps/web
-      dockerfile: ../../infra/docker/web/Dockerfile
+      dockerfile: Dockerfile
     mem_limit: 512m
     networks: [edge]
     environment:

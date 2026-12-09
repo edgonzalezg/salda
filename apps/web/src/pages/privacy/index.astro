@@ -32,32 +32,32 @@ import BaseLayout from '@/layouts/BaseLayout/BaseLayout.astro';
         </article>
 
         <article class="privacy-card">
-          <h2 class="privacy-card-title">2. Datos operativos permitidos y retención</h2>
+          <h2 class="privacy-card-title">2. Datos operativos y retención</h2>
           <p class="privacy-card-body">
-            Únicamente conservamos referencias operativas no personales: montos en MXN, conceptos
-            comerciales, identificadores técnicos de pey/Banxico, estado del cobro y sello de
-            verificación criptográfica. Los registros operativos se cifran con AES-256 en
-            almacenamiento aislado y expiran automáticamente a los 30 días.
+            Conservamos referencias operativas mínimas: montos en MXN, conceptos, identificadores
+            técnicos de pey/Banxico, estado del cobro y metadatos de verificación de webhooks.
+            Escenarios de asentamiento en la consola usan datos sintéticos de demostración. No
+            cargamos datos personales reales de terceros en demos, videos ni repositorio.
           </p>
         </article>
 
         <article id="compliance" class="privacy-card">
-          <h2 class="privacy-card-title">3. Cero custodia de fondos (Sección 7)</h2>
+          <h2 class="privacy-card-title">3. Cero custodia de fondos</h2>
           <p class="privacy-card-body">
-            Salda nunca concentra fondos de terceros en cuentas propias. Las liquidaciones ocurren
-            directamente hacia la cuenta destino configurada por referencia ULID
-            (<span class="t-mono">bankAccountId</span>) en el ecosistema CoDi de Banxico vía pey.
+            Salda nunca concentra fondos de terceros. Las liquidaciones van directo a la cuenta
+            destino (<span class="t-mono">bankAccountId</span>) en el ecosistema CoDi/SPEI vía pey.
+            Respecto de datos transmitidos a pey, pey actúa como encargado conforme a sus Términos
+            del API.
           </p>
         </article>
 
         <article class="privacy-card">
-          <h2 class="privacy-card-title">4. Seguridad de webhooks y derechos ARCO</h2>
+          <h2 class="privacy-card-title">4. Webhooks y derechos ARCO</h2>
           <p class="privacy-card-body">
-            Todos los webhooks productivos validan firma Standard Webhooks HMAC-SHA256 con ventana
-            anti-replay de 300 segundos y deduplicación de IDs. Los cobros reales de{' '}
-            <span class="t-mono">api.pey.mx</span> bloquean cualquier simulación local (HTTP 403).
-            En entorno demo, los casos de compensación están marcados como datos de ejemplo
-            sintéticos.
+            Webhooks productivos: firma Standard Webhooks HMAC-SHA256, ventana anti-replay y
+            deduplicación. Los cargos <span class="t-mono">live</span> rechazan simulación local
+            (HTTP 403). Responsable del tratamiento en este Proyecto: Eduardo González. Derechos
+            ARCO / contacto: <span class="t-mono">edglz.dev@gmail.com</span>.
           </p>
         </article>
       </div>
