@@ -1,0 +1,253 @@
+---
+import { CheckCircle2 } from 'lucide-react';
+import BrandMark from '@/components/atoms/BrandMark/BrandMark.astro';
+import PillButton from '@/components/atoms/PillButton/PillButton.astro';
+
+const settledLegs = [
+  { initial: 'S', name: 'Sofía a Mateo', channel: 'QR CoDi', amount: '$600.00' },
+  { initial: 'D', name: 'Diego a Mateo', channel: 'Push celular', amount: '$600.00' },
+  { initial: 'V', name: 'Valeria a Mateo', channel: 'Link de pago', amount: '$600.00' }
+] as const;
+---
+
+<section class="closing-section" data-tour="site-closing">
+  <div class="shell">
+    <div class="closing-layout" data-reveal>
+      <div class="closing-preview" aria-hidden="true">
+        <div class="closing-feed-head">
+          <div>
+            <strong class="closing-feed-title">Cena Roma Norte</strong>
+            <span class="closing-feed-sub">3 de 3 saldados · $0.00 comisión</span>
+          </div>
+          <span class="closing-feed-total t-num">$1,800.00</span>
+        </div>
+
+        <ul class="closing-feed-list">
+          {settledLegs.map((leg) => (
+            <li class="closing-feed-row">
+              <span class="closing-avatar">{leg.initial}</span>
+              <div class="closing-row-body">
+                <span class="closing-row-name">
+                  <strong>{leg.name}</strong>
+                  <CheckCircle2 size={14} className="closing-verified" />
+                </span>
+                <span class="closing-row-meta">{leg.channel} · Liquidado</span>
+              </div>
+              <strong class="closing-row-amount t-num">{leg.amount}</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="closing-copy">
+        <BrandMark compact />
+        <h2 class="t-h3 closing-title">Salda cuentas sin perseguir transferencias.</h2>
+        <p class="closing-text">
+          Dividir en grupo o cobrar en caja no debería depender de capturas de WhatsApp ni 3.5% de
+          comisión. <strong>Con Salda y CoDi se liquida al instante.</strong>
+        </p>
+        <div class="closing-cta">
+          <PillButton variant="orange" label="Abrir consola Salda" href="/app" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .closing-section {
+    padding-top: clamp(3rem, 6vw, 5rem);
+    padding-bottom: clamp(5rem, 9vw, 7.5rem);
+    background: transparent;
+  }
+
+  .closing-layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    background:
+      linear-gradient(145deg, rgba(245, 73, 0, 0.08) 0%, transparent 40%),
+      var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-surface);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+  }
+
+  .closing-layout::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 220, 180, 0.32), transparent);
+    pointer-events: none;
+  }
+
+  .closing-preview {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .closing-feed-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 0 1.1rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .closing-feed-title {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink-white);
+    letter-spacing: -0.015em;
+  }
+
+  .closing-feed-sub {
+    display: block;
+    font-size: var(--text-13);
+    color: var(--ink-gray-60);
+    margin-top: 0.2rem;
+  }
+
+  .closing-feed-total {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink-white);
+    letter-spacing: -0.02em;
+  }
+
+  .closing-feed-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .closing-feed-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .closing-feed-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .closing-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: #e7e9ea;
+    font-size: var(--text-12);
+    font-weight: 650;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .closing-row-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+  }
+
+  .closing-row-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--text-14);
+    color: #e7e9ea;
+  }
+
+  .closing-row-name strong {
+    font-weight: 600;
+  }
+
+  .closing-verified {
+    color: #00ba7c;
+    flex-shrink: 0;
+  }
+
+  .closing-row-meta {
+    font-size: var(--text-13);
+    color: #71767b;
+  }
+
+  .closing-row-amount {
+    font-size: var(--text-14);
+    font-weight: 700;
+    color: #e7e9ea;
+  }
+
+  .closing-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding-left: clamp(0.5rem, 2vw, 1.25rem);
+    border-left: 1px solid var(--glass-border);
+  }
+
+  .closing-title {
+    max-width: 15ch;
+    text-wrap: balance;
+  }
+
+  .closing-text {
+    font-size: var(--text-18);
+    color: #71767b;
+    line-height: 1.5;
+    max-width: 36ch;
+  }
+
+  .closing-text strong {
+    color: #e7e9ea;
+    font-weight: 600;
+  }
+
+  .closing-cta {
+    margin-top: 0.15rem;
+  }
+
+  @media (max-width: 900px) {
+    .closing-layout {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .closing-copy {
+      order: 1;
+      padding-left: 0;
+      border-left: none;
+    }
+
+    .closing-preview {
+      order: 2;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1.25rem;
+    }
+  }
+</style>
