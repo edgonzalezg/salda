@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Copy,
   ExternalLink,
-  Radio,
   RefreshCw
 } from 'lucide-react';
 
@@ -13,7 +12,7 @@ import { RoomLegRow } from '@/components/molecules/RoomLegRow/RoomLegRow';
 import type { PaymentGatewayClient } from '@/features/payments/client/client';
 import { mapPaymentError } from '@/features/payments/errors/errors';
 import type { PaymentChannel, PaymentCharge } from '@/features/payments/types/types';
-import type { RoomClient, RoomConnectionState } from '@/features/rooms/client/client';
+import type { RoomClient } from '@/features/rooms/client/client';
 import { buildRoomSharePath, buildRoomShareUrl } from '@/features/rooms/helpers/helpers';
 import { issueLegCharge } from '@/features/rooms/issueLegCharge/issueLegCharge';
 import {
@@ -61,7 +60,6 @@ export function ClearingRoomPanel({
   const [issuingLegId, setIssuingLegId] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
-  const [wsState, setWsState] = useState<RoomConnectionState>('offline');
   const [error, setError] = useState<PanelError | null>(null);
   const didAutoOpenRef = useRef(false);
 
@@ -110,14 +108,13 @@ export function ClearingRoomPanel({
 
   useEffect(() => {
     if (!activeRoom || activeRoom.status === 'SETTLED' || !roomClient.subscribeRoom) {
-      setWsState('offline');
       return;
     }
     return roomClient.subscribeRoom(activeRoom.room_id, {
       onRoom: (updated) => {
         onRoomChange(updated, activeScenarioId);
       },
-      onStateChange: setWsState
+      onStateChange: () => undefined
     });
   }, [activeRoom?.room_id, activeRoom?.status, activeScenarioId, onRoomChange, roomClient]);
 
@@ -223,12 +220,6 @@ export function ClearingRoomPanel({
               <div className="wb-room-title-row">
                 <h3 className="wb-room-title">{activeRoom.title}</h3>
                 <span className="wb-room-code">{activeRoom.room_id}</span>
-                {!isSettled && wsState === 'live' && (
-                  <span className="wb-live-inline" title="Sincronización en vivo">
-                    <Radio size={12} aria-hidden="true" />
-                    <span>En vivo</span>
-                  </span>
-                )}
               </div>
               {activeRoom.saved_cents > 0 && (
                 <p className="wb-room-savings">
