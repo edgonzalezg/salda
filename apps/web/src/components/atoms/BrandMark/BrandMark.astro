@@ -1,0 +1,52 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<span class:list={['brand-mark', { compact }]}>
+  <span class="brand-emblem" aria-hidden="true">
+    <img src="/salda.svg" alt="" width={compact ? 34 : 26} height={compact ? 34 : 26} />
+  </span>
+  {!compact && <span class="brand-wordmark">Salda</span>}
+</span>
+
+<style>
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    line-height: 1;
+  }
+
+  .brand-emblem {
+    display: inline-flex;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .brand-mark.compact .brand-emblem {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+  }
+
+  .brand-emblem img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .brand-wordmark {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.1875rem;
+    letter-spacing: -0.025em;
+    color: var(--ink-white);
+  }
+</style>
