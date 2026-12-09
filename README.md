@@ -37,14 +37,26 @@ Abre `http://127.0.0.1:5173/app`. Las credenciales pey nunca van al cliente.
 
 Docker / Envoy: `infra/compose`.
 
+## Backend (apps/api)
+
+| | |
+| --- | --- |
+| Stack | Python ≥3.14 · FastAPI · uvicorn · uv · httpx · pydantic-settings · boto3 · nats-py |
+| Orquestador | `create_app()` + lifespan (bus → payments → rooms). **No** Temporal/Celery |
+| Event bus | `EventBusPort`: NATS JetStream + Core si `NATS_URL`; si no, `InMemoryEventBus` |
+| Eventos | `ChargePaidEvent` → `salda.payments.paid` (JetStream durable `salda-rooms-reconciler`) → `RoomUseCases.on_charge_paid` → `RoomUpdatedEvent` → `salda.rooms.{id}` (Core) → WebSocket |
+| Módulos | `payments` · `rooms` · `settlements` (hexagonal; import-linter) |
+
+Detalle: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
 ## Diagramas de arquitectura
 
-Generados con `python3 scripts/generate_architecture_diagrams.py`. Embebidos en `/speech` y en `docs/ARCHITECTURE.md`. Estética sobria (sin mock de UI); nombres de packages/ports reales.
+`python3 scripts/generate_architecture_diagrams.py` · también en `/speech`.
 
 | Diagrama | Archivo |
 | --- | --- |
 | System context (C4 L1) | [`docs/diagrams/context.svg`](docs/diagrams/context.svg) |
-| Internal architecture | [`docs/diagrams/internals.svg`](docs/diagrams/internals.svg) |
+| Internal architecture (unificado: stack · módulos · NATS · rail) | [`docs/diagrams/internals.svg`](docs/diagrams/internals.svg) |
 | Hexagonal map | [`docs/diagrams/hexagonal.svg`](docs/diagrams/hexagonal.svg) |
 | CoDi issue + confirm | [`docs/diagrams/codi-flow.svg`](docs/diagrams/codi-flow.svg) |
 | Settlement → clearing | [`docs/diagrams/settlement-flow.svg`](docs/diagrams/settlement-flow.svg) |

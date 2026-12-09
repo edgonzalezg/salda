@@ -32,20 +32,20 @@ const beats = [
 
 const productPillars = [
   {
-    title: 'Qué es Salda',
-    body: 'Plataforma de cobro grupal CoDi para México. Organiza deudas, reduce transferencias con netting y dispara Mensajes de Cobro vía pey → Banxico. El dinero nunca entra a Salda: viaja banco a banco.'
+    title: 'Producto',
+    body: 'Capa de organización de pagos grupales sobre CoDi. Divide, netea y cobra vía pey → Banxico. El dinero nunca entra a Salda.'
   },
   {
-    title: 'Consola /app',
-    body: 'Workbench dual panel con cuatro módulos: Cobros (salas live), Dividir cuentas (split + compensación), Canales (QR · Push · Link) y Resultados (timeline bancario). Tour contextual Obsidian Ember.'
+    title: 'Monorepo',
+    body: 'apps/web (Astro + React) y apps/api (FastAPI hexagonal). Módulos payments, rooms y settlements. Composition root: create_app + lifespan.'
   },
   {
-    title: 'API hexagonal',
-    body: 'apps/api en FastAPI Clean Architecture: dominio (SettlementPlan, ClearingRoom, PaymentCharge), use cases y adaptadores pey con webhooks HMAC. Sin modo demo: solo live.'
+    title: 'Orquestación + NATS',
+    body: 'Sin Temporal/Celery. EventBusPort: JetStream durable (ChargePaid) y Core realtime (RoomUpdated). Fallback InMemory si no hay NATS_URL. settlements es solo HTTP sync.'
   },
   {
-    title: 'Por qué gana el pitch',
-    body: 'Cero comisión de terminal, cero custodia, open source. Resuelve un dolor cotidiano (WhatsApp + TPV) con infraestructura real de Banxico CoDi/SPEI.'
+    title: 'Rail externo',
+    body: 'PeyGatewayAdapter → api.pey.mx · Standard Webhooks HMAC · Banxico SPEI banco a banco.'
   }
 ] as const;
 
@@ -53,34 +53,34 @@ const diagrams = [
   {
     src: '/diagrams/context.svg',
     title: 'System context (C4 L1)',
-    caption: 'Operador, Salda, participante, pey, Banxico SPEI y banca: HTTPS JSON, PeyGatewayPort, Standard Webhooks.'
+    caption: 'Límites de confianza y protocolos entre operador, Salda, participante, pey y Banxico SPEI.'
   },
   {
     src: '/diagrams/internals.svg',
     title: 'Internal architecture',
-    caption: 'Actores, apps/web, módulos settlements/rooms/payments, runtime compartido y rail pey: quién hace qué y qué está implementado.'
+    caption: 'Mapa único: actores, stack FastAPI/uv, orquestador lifespan, módulos, NATS (subjects y eventos) y rail pey/Banxico.'
   },
   {
     src: '/diagrams/hexagonal.svg',
     title: 'Hexagonal map',
-    caption: 'entrypoints → application (CodiUseCases) → domain → adapters/ports reales en apps/api/src/salda.'
+    caption: 'entrypoints → application → domain · ports y adapters reales en apps/api/src/salda.'
   },
   {
     src: '/diagrams/codi-flow.svg',
     title: 'CoDi issue + confirm',
-    caption: 'POST /payments/codi → CodiUseCases → PeyGatewayAdapter → Banxico → POST /webhooks/pey HMAC → PAID.'
+    caption: 'HTTP → CodiUseCases → PeyGatewayAdapter → Banxico → webhook HMAC → ledger PAID.'
   },
   {
     src: '/diagrams/settlement-flow.svg',
     title: 'Settlement → clearing',
-    caption: 'Obligation graph → optimizer → SettlementPlan → ClearingRoom legs → residual CoDi → SETTLED.'
+    caption: 'Obligation graph → optimizer → SettlementPlan → ClearingRoom → residual CoDi → SETTLED.'
   }
 ] as const;
 ---
 
 <BaseLayout
   title="Salda · Speech Hackatón México"
-  description="Producto, guion y diagramas de arquitectura de Salda para el jurado del Hackatón México."
+  description="Guion, producto y arquitectura técnica de Salda para el Hackatón México."
 >
   <section class="speech-page">
     <div class="shell speech-inner">
@@ -88,19 +88,19 @@ const diagrams = [
         <p class="speech-kicker">Hackatón México · ≤ 3 min</p>
         <h1 class="t-h3 speech-title">Speech de Salda</h1>
         <p class="speech-lede">
-          Presenta con esta página abierta junto a la consola. Abajo: qué es el producto con detalle
-          técnico y los diagramas de flujo de la plataforma.
+          Guion oral, definición de producto y diagramas de arquitectura del monorepo.
+          Sin mock de pantallas: solo contratos, módulos y flujos reales.
         </p>
         <div class="speech-actions" data-tour="speech-actions">
           <PillButton variant="orange" label="Abrir consola" href="/app" />
-          <PillButton variant="ghost" label="Volver al inicio" href="/" />
+          <PillButton variant="ghost" label="Inicio" href="/" />
           <button type="button" class="speech-tour-btn" data-start-site-tour>Tour</button>
         </div>
       </header>
 
       <ol class="speech-beats" data-tour="speech-beats">
         {beats.map((beat, index) => (
-          <li class="speech-beat" data-reveal>
+          <li class="speech-beat">
             <div class="speech-beat-meta">
               <span class="speech-time">{beat.t}</span>
               <span class="speech-index">{String(index + 1).padStart(2, '0')}</span>
@@ -115,16 +115,12 @@ const diagrams = [
 
       <section class="speech-product" data-tour="speech-product" aria-labelledby="speech-product-title">
         <div class="speech-section-head">
-          <p class="speech-kicker">Producto</p>
-          <h2 id="speech-product-title" class="speech-section-title">Qué es Salda, con detalle</h2>
-          <p class="speech-lede">
-            Capa de organización de pagos grupales sobre CoDi. Divide, compensa y cobra sin custodiar
-            fondos ni cobrar comisión de terminal.
-          </p>
+          <p class="speech-kicker">Producto y backend</p>
+          <h2 id="speech-product-title" class="speech-section-title">Qué es y cómo está construido</h2>
         </div>
         <div class="speech-pillars">
           {productPillars.map((pillar) => (
-            <article class="speech-pillar" data-reveal>
+            <article class="speech-pillar">
               <h3 class="speech-pillar-title">{pillar.title}</h3>
               <p class="speech-pillar-body">{pillar.body}</p>
             </article>
@@ -135,15 +131,15 @@ const diagrams = [
       <section class="speech-diagrams" data-tour="speech-diagrams" aria-labelledby="speech-diagrams-title">
         <div class="speech-section-head">
           <p class="speech-kicker">Arquitectura</p>
-          <h2 id="speech-diagrams-title" class="speech-section-title">Diagramas de flujo</h2>
+          <h2 id="speech-diagrams-title" class="speech-section-title">Diagramas</h2>
           <p class="speech-lede">
-            Cinco diagramas técnicos (sin mock de UI): contexto, internals, hexagonal, CoDi y settlement.
-            Generados en Python; nomenclatura de packages y puertos reales.
+            Generados con <code class="speech-code">scripts/generate_architecture_diagrams.py</code>.
+            Internals unifica organización, stack, módulos y messaging NATS.
           </p>
         </div>
         <div class="speech-diagram-list">
           {diagrams.map((diagram) => (
-            <figure class="speech-diagram" data-reveal>
+            <figure class="speech-diagram">
               <figcaption class="speech-diagram-cap">
                 <strong>{diagram.title}</strong>
                 <span>{diagram.caption}</span>
@@ -152,9 +148,10 @@ const diagrams = [
                 class="speech-diagram-img"
                 src={diagram.src}
                 alt={diagram.title}
-                width="800"
-                height="440"
+                width="1180"
+                height="576"
                 loading="lazy"
+                decoding="async"
               />
             </figure>
           ))}
@@ -174,21 +171,21 @@ const diagrams = [
 
 <style>
   .speech-page {
-    padding-block: clamp(6.5rem, 10vw, 8.5rem) clamp(4rem, 8vw, 6rem);
+    padding-block: clamp(6.5rem, 10vw, 8.5rem) clamp(4rem, 8vw, 6.5rem);
   }
 
   .speech-inner {
     display: flex;
     flex-direction: column;
-    gap: clamp(2.5rem, 5vw, 4rem);
-    max-width: 56rem;
+    gap: clamp(2.75rem, 5vw, 4.25rem);
+    max-width: 64rem;
   }
 
   .speech-head,
   .speech-section-head {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.7rem;
   }
 
   .speech-kicker {
@@ -200,15 +197,16 @@ const diagrams = [
     color: var(--accent-orange, #f54900);
   }
 
-  .speech-title,
-  .speech-section-title {
+  .speech-title {
     margin: 0;
     letter-spacing: -0.03em;
   }
 
   .speech-section-title {
-    font-size: var(--text-24, 1.5rem);
+    margin: 0;
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
     font-weight: 650;
+    letter-spacing: -0.03em;
   }
 
   .speech-lede {
@@ -216,14 +214,20 @@ const diagrams = [
     color: var(--ink-gray-60);
     font-size: var(--text-16);
     line-height: 1.55;
-    max-width: 42rem;
+    max-width: 44rem;
+  }
+
+  .speech-code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    color: var(--ink-gray-80);
   }
 
   .speech-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 0.5rem;
+    margin-top: 0.35rem;
   }
 
   .speech-tour-btn {
@@ -248,24 +252,21 @@ const diagrams = [
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
     border-top: 1px solid var(--glass-border);
   }
 
   .speech-beat {
     display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
+    grid-template-columns: 7rem minmax(0, 1fr);
     gap: 1.25rem;
-    padding: 1.35rem 0;
+    padding: 1.25rem 0;
     border-bottom: 1px solid var(--glass-border);
   }
 
   .speech-beat-meta {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.3rem;
   }
 
   .speech-time {
@@ -281,7 +282,7 @@ const diagrams = [
   }
 
   .speech-beat-title {
-    margin: 0 0 0.4rem;
+    margin: 0 0 0.35rem;
     font-size: var(--text-18);
     font-weight: 650;
     letter-spacing: -0.02em;
@@ -298,18 +299,24 @@ const diagrams = [
   .speech-pillars {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 1.5rem;
-    margin-top: 1.5rem;
-  }
-
-  .speech-pillar {
-    padding-top: 1rem;
+    gap: 0;
+    margin-top: 1.25rem;
     border-top: 1px solid var(--glass-border);
   }
 
+  .speech-pillar {
+    padding: 1.15rem 1.25rem 1.15rem 0;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .speech-pillar:nth-child(even) {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--glass-border);
+  }
+
   .speech-pillar-title {
-    margin: 0 0 0.45rem;
-    font-size: var(--text-16);
+    margin: 0 0 0.4rem;
+    font-size: var(--text-15);
     font-weight: 650;
     letter-spacing: -0.02em;
   }
@@ -317,25 +324,25 @@ const diagrams = [
   .speech-diagram-list {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-    margin-top: 1.5rem;
+    gap: 2.25rem;
+    margin-top: 1.35rem;
   }
 
   .speech-diagram {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.75rem;
   }
 
   .speech-diagram-cap {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    gap: 0.25rem;
   }
 
   .speech-diagram-cap strong {
-    font-size: var(--text-16);
+    font-size: var(--text-15);
     font-weight: 650;
     letter-spacing: -0.02em;
   }
@@ -344,24 +351,30 @@ const diagrams = [
     color: var(--ink-gray-60);
     font-size: var(--text-14);
     line-height: 1.45;
+    max-width: 48rem;
   }
 
   .speech-diagram-img {
     width: 100%;
     height: auto;
     border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    background: #090706;
+    border-radius: 4px;
+    background: #0c0a09;
   }
 
   @media (max-width: 720px) {
     .speech-beat {
       grid-template-columns: 1fr;
-      gap: 0.55rem;
+      gap: 0.45rem;
     }
 
     .speech-pillars {
       grid-template-columns: 1fr;
+    }
+
+    .speech-pillar:nth-child(even) {
+      padding-left: 0;
+      border-left: 0;
     }
   }
 </style>

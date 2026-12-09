@@ -10,10 +10,10 @@ Layout contract (no overlaps):
 
 Outputs:
   context.svg | hexagonal.svg | codi-flow.svg | settlement-flow.svg
-  internals.svg
+  internals.svg   (unified: actors, stack, modules, NATS events, pey rail)
 
-Removed:
-  room-flow.svg | netting-flow.svg
+Removed / not published:
+  room-flow.svg | netting-flow.svg | nats-flow.svg | internal-errors.svg
 """
 
 from __future__ import annotations
@@ -357,140 +357,100 @@ def write_settlement() -> None:
 
 
 def write_internals() -> None:
-    """Who does what inside Salda: actors, clients, modules, adapters."""
+    """One unified internals map: actors, stack, modules, NATS events, pey rail."""
+    gutter_x = 130
+    gap_y = 100
     col_w = 300
-    x1, x2, x3 = 40, 40 + col_w + GUTTER_X, 40 + 2 * (col_w + GUTTER_X)
-    band1 = 78
-    y1 = band1 + 14
+    x1, x2, x3 = 40, 40 + col_w + gutter_x, 40 + 2 * (col_w + gutter_x)
 
-    # Row 1 — actors + web surfaces (no UI chrome; routes/features only)
+    band1 = 74
+    y1 = 92
     r1 = [
-        (x1, "operator", ["issues rooms & charges", "holds PEY_API_KEY (server)", "uses apps/web /app"], False),
-        (x2, "apps/web", ["Astro pages + React islands", "/app  features/* console", "/pay/:roomId  public room"], True),
-        (x3, "participant", ["opens shared room URL", "pays in bank CoDi UX", "never sees API secrets"], False),
+        (x1, "operator", ["drives /app console", "PEY secrets server-side", "HTTPS → apps/api"], False),
+        (x2, "apps/web + apps/api", ["Astro/React clients", "FastAPI create_app()", "monorepo · uv + pnpm"], True),
+        (x3, "participant", ["opens /pay/:roomId", "pays in bank CoDi UX", "WS room progress"], False),
     ]
     h1 = node_h(3)
 
-    band2 = y1 + h1 + 28
-    y2 = band2 + 14
-    # Row 2 — FastAPI modules (what is implemented)
+    band2 = y1 + h1 + 18
+    y2 = y1 + h1 + gap_y
     r2 = [
-        (
-            x1,
-            "modules/settlements",
-            [
-                "SettlementUseCases",
-                "optimizer.py · splitter.py",
-                "StaticPresetCatalogAdapter",
-                "POST /api/settlements/*",
-            ],
-            True,
-        ),
-        (
-            x2,
-            "modules/rooms",
-            [
-                "RoomUseCases · ClearingRoom",
-                "MemoryRoomRepository",
-                "WS room progress feed",
-                "POST /api/rooms · /pay data",
-            ],
-            True,
-        ),
-        (
-            x3,
-            "modules/payments",
-            [
-                "CodiUseCases · PaymentLinkUC",
-                "WebhookUseCases",
-                "PeyGatewayAdapter + ledger",
-                "POST /payments · /webhooks/pey",
-            ],
-            True,
-        ),
+        (x1, "runtime stack", ["Python ≥3.14 · uv", "FastAPI + uvicorn", "httpx · pydantic-settings", "boto3 ledger snapshots"], True),
+        (x2, "orchestrator", ["lifespan: bus→pay→rooms", "bootstrap/providers.py", "SecurityMiddleware", "no Temporal/Celery"], True),
+        (x3, "NATS EventBusPort", ["NatsJetStreamEventBus", "stream SALDA_PAYMENTS", "or InMemoryEventBus", "event_catalog.py routes"], False),
     ]
     h2 = node_h(4)
 
-    band3 = y2 + h2 + 28
-    y3 = band3 + 14
-    # Row 3 — shared runtime + external rail
+    band3 = y2 + h2 + 18
+    y3 = y2 + h2 + gap_y
     r3 = [
-        (
-            x1,
-            "shared/ runtime",
-            [
-                "SecurityMiddleware · rate_limit",
-                "health readiness probe",
-                "EventBus InMemory | NATS JS",
-                "ChargePaid → RoomUpdated",
-            ],
-            False,
-        ),
-        (
-            x2,
-            "composition root",
-            [
-                "salda.main:create_app()",
-                "modules/*/bootstrap/providers",
-                "wires ports → adapters",
-                "live PeyGateway by default",
-            ],
-            True,
-        ),
-        (
-            x3,
-            "pey · Banxico rail",
-            [
-                "api.pey.mx CoDi endpoints",
-                "Standard Webhooks HMAC",
-                "SPEI bank → bank credit",
-                "Salda holds $0",
-            ],
-            False,
-        ),
+        (x1, "modules/settlements", ["SettlementUseCases", "optimizer · splitter", "sync HTTP only", "no NATS publish/sub"], True),
+        (x2, "modules/rooms", ["RoomUseCases · ClearingRoom", "sub ChargePaidEvent", "pub RoomUpdatedEvent", "WS fan-out"], True),
+        (x3, "modules/payments", ["CodiUseCases · webhooks", "PeyGatewayAdapter", "ledger + HMAC verify", "pub ChargePaidEvent"], True),
     ]
     h3 = node_h(4)
 
-    canvas_w = x3 + col_w + 40
-    canvas_h = y3 + h3 + 56
+    band4 = y3 + h3 + 18
+    y4 = y3 + h3 + gap_y
+    r4 = [
+        (x1, "ChargePaid · JetStream", ["salda.payments.paid", "durable salda-rooms-reconciler", "Nats-Msg-Id = charge_id", "pey webhook → PAID"], True),
+        (x2, "on_charge_paid → Core", ["leg PAID · progress_ratio", "RoomUpdatedEvent", "salda.rooms.{room_id}", "Core realtime"], False),
+        (x3, "pey · Banxico rail", ["api.pey.mx CoDi", "Standard Webhooks", "SPEI bank→bank", "Salda holds $0"], True),
+    ]
+    h4 = node_h(4)
 
-    n1 = "\n".join(node(x, y1, col_w, title, lines, strong=strong) for x, title, lines, strong in r1)
-    n2 = "\n".join(node(x, y2, col_w, title, lines, strong=strong) for x, title, lines, strong in r2)
-    n3 = "\n".join(node(x, y3, col_w, title, lines, strong=strong) for x, title, lines, strong in r3)
+    canvas_w = x3 + col_w + 40
+    canvas_h = y4 + h4 + 56
+
+    n1 = "\n".join(node(x, y1, col_w, t, lines, strong=s) for x, t, lines, s in r1)
+    n2 = "\n".join(node(x, y2, col_w, t, lines, strong=s) for x, t, lines, s in r2)
+    n3 = "\n".join(node(x, y3, col_w, t, lines, strong=s) for x, t, lines, s in r3)
+    n4 = "\n".join(node(x, y4, col_w, t, lines, strong=s) for x, t, lines, s in r4)
 
     body = f'''
-  {txt(40, 36, "salda — internal architecture", size=16, weight="700")}
-  {txt(40, 56, "who does what · what is implemented · how pieces connect", size=12, fill=DIM, weight="400")}
+  {txt(40, 34, "salda — internal architecture", size=16, weight="700")}
+  {txt(40, 52, "organization · stack · modules · NATS messaging · pey rail (one map)", size=12, fill=DIM, weight="400")}
 
   {txt(40, band1, "actors + clients", size=11, fill=ACCENT, weight="600")}
   {n1}
-  {h_edge(x1 + col_w, y1 + h1 // 2, x2, "drives /app")}
-  {h_edge(x2 + col_w, y1 + h1 // 2, x3, "serves /pay")}
+  {h_edge(x1 + col_w, y1 + h1 // 2, x2, "HTTPS")}
+  {h_edge(x2 + col_w, y1 + h1 // 2, x3, "/pay")}
 
-  {txt(40, band2, "apps/api modules (implemented)", size=11, fill=ACCENT, weight="600")}
+  {txt(40, band2, "how it is built", size=11, fill=ACCENT, weight="600")}
   {n2}
-  {v_edge(x2 + col_w // 2, y1 + h1, y2, "HTTPS /api/*", label_side="right")}
-  {h_edge(x1 + col_w, y2 + h2 // 2, x2, "residual → room")}
-  {h_edge(x2 + col_w, y2 + h2 // 2, x3, "issue MC / leg")}
+  {v_edge(x2 + col_w // 2, y1 + h1, y2, "compose", label_side="right")}
+  {h_edge(x1 + col_w, y2 + h2 // 2, x2, "create_app")}
+  {h_edge(x2 + col_w, y2 + h2 // 2, x3, "lifespan")}
 
-  {txt(40, band3, "runtime + external rail", size=11, fill=ACCENT, weight="600")}
+  {txt(40, band3, "bounded contexts", size=11, fill=ACCENT, weight="600")}
   {n3}
-  {v_edge(x1 + col_w // 2, y2 + h2, y3, "events + middleware", label_side="right")}
-  {v_edge(x2 + col_w // 2, y2 + h2, y3, "providers.py", label_side="right")}
-  {v_edge(x3 + col_w // 2, y2 + h2, y3, "PeyGatewayPort", label_side="left")}
-  {h_edge(x2 + col_w, y3 + h3 // 2, x3, "live HTTP + webhook")}
+  {v_edge(x2 + col_w // 2, y2 + h2, y3, "wire UCs", label_side="right")}
+  {h_edge(x1 + col_w, y3 + h3 // 2, x2, "residual")}
+  {h_edge(x2 + col_w, y3 + h3 // 2, x3, "issue MC")}
 
-  {txt(40, canvas_h - 20, "money path stays outside Salda; modules only orchestrate state + pey calls", size=11, fill=DIM, weight="400")}
+  {txt(40, band4, "NATS events + external rail", size=11, fill=ACCENT, weight="600")}
+  {n4}
+  {v_edge(x3 + col_w // 2, y3 + h3, y4, "publish", label_side="left")}
+  {h_edge(x1 + col_w, y4 + h4 // 2, x2, "JetStream")}
+  {h_edge(x2 + col_w, y4 + h4 // 2, x3, "CoDi/SPEI")}
+
+  {txt(40, canvas_h - 18, "E2E: webhook → ChargePaid (JetStream) → rooms → RoomUpdated (Core) → WS · settlements = sync HTTP only", size=11, fill=DIM, weight="400")}
 '''
     (OUT / "internals.svg").write_text(
-        svg(canvas_w, canvas_h, body, "salda internal architecture", "Actors clients modules adapters and pey rail"),
+        svg(
+            canvas_w,
+            canvas_h,
+            body,
+            "salda internal architecture",
+            "Unified actors stack modules NATS events and pey rail",
+        ),
         encoding="utf-8",
     )
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for name in REMOVED:
+    for name in (*REMOVED, "nats-flow.svg", "internal-errors.svg"):
         path = OUT / name
         if path.exists():
             path.unlink()
