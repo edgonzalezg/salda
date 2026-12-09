@@ -1,0 +1,365 @@
+---
+import { SiGithub } from '@icons-pack/react-simple-icons';
+import { ArrowUpRight } from 'lucide-react';
+import BrandMark from '@/components/atoms/BrandMark/BrandMark.astro';
+import PillButton from '@/components/atoms/PillButton/PillButton.astro';
+
+const navLinks = [
+  { label: 'Cobros', href: '/#channels' },
+  { label: 'Consola', href: '/app' },
+  { label: 'Speech', href: '/speech' },
+  { label: 'Mostrador', href: '/#hardware' },
+  { label: 'Seguridad', href: '/#trust' },
+  { label: 'Privacidad', href: '/privacy' }
+] as const;
+---
+
+<header class="nav-shell" data-nav data-tour="site-nav">
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="brand" href="/" aria-label="Salda, ir al inicio">
+      <BrandMark />
+    </a>
+
+    <ul class="links">
+      {navLinks.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="actions">
+      <button type="button" class="repo-link" data-tour="site-tour" data-start-site-tour>
+        <span>Tour</span>
+      </button>
+      <a
+        class="repo-link"
+        href="https://github.com/edgonzalezg/salda"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Repositorio de Salda en GitHub"
+      >
+        <SiGithub size={16} color="currentColor" aria-hidden="true" />
+        <span>GitHub</span>
+      </a>
+      <PillButton variant="orange" label="Abrir consola" href="/app" />
+    </div>
+
+    <details class="mobile-menu" data-mobile-menu>
+      <summary aria-label="Abrir menú de navegación">
+        <span aria-hidden="true"></span>
+      </summary>
+      <div class="menu-panel">
+        <ul class="menu-links">
+          {navLinks.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+          <li>
+            <a
+              class="menu-link-external"
+              href="https://github.com/edgonzalezg/salda"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+            </a>
+          </li>
+        </ul>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<script>
+  import { startSiteTour } from '@/features/showcase/siteTour/siteTour';
+
+  const header = document.querySelector<HTMLElement>('[data-nav]');
+  const menu = header?.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+
+  document.querySelectorAll<HTMLElement>('[data-start-site-tour]').forEach((button) => {
+    button.addEventListener('click', () => startSiteTour({ force: true }));
+  });
+
+  window.setTimeout(() => startSiteTour(), 900);
+
+  if (header) {
+    const updateHeader = () => {
+      const y = window.scrollY;
+      header.toggleAttribute('data-compact', y > 150);
+      header.toggleAttribute('data-mini', y > (header.hasAttribute('data-mini') ? 60 : 100));
+    };
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+  }
+
+  if (menu) {
+    menu.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a')) {
+        menu.open = false;
+      }
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .nav-shell {
+    --nav-bg: rgba(14, 10, 8, 0.46);
+    --nav-fg: var(--ink-white);
+    --nav-line: var(--glass-border);
+    --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+
+    position: fixed;
+    inset: calc(var(--gutter) * 0.48) 0 auto;
+    z-index: 60;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .nav {
+    pointer-events: auto;
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    align-items: center;
+    width: calc(100% - 2 * var(--gutter));
+    gap: clamp(1rem, 2vw, 2rem);
+    padding: 0.42rem 0.48rem 0.42rem 0.95rem;
+    border: 1px solid var(--nav-line);
+    border-radius: var(--radius-control);
+    background:
+      linear-gradient(180deg, rgba(255, 220, 180, 0.06), transparent 55%),
+      var(--nav-bg);
+    color: var(--nav-fg);
+    box-shadow:
+      0 1px 0 rgba(255, 220, 180, 0.1) inset,
+      0 16px 42px rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(28px) saturate(165%);
+    -webkit-backdrop-filter: blur(28px) saturate(165%);
+    transition:
+      width 0.65s var(--ease-io),
+      padding 0.4s var(--ease-io),
+      background-color 0.4s var(--ease-out),
+      border-color 0.4s var(--ease-out);
+  }
+
+  .nav-shell[data-compact] .nav {
+    width: min(calc(100% - 2 * var(--gutter)), var(--container-max));
+    background:
+      linear-gradient(180deg, rgba(255, 220, 180, 0.07), transparent 50%),
+      rgba(14, 10, 8, 0.68);
+    border-color: rgba(255, 196, 150, 0.22);
+  }
+
+  .nav-shell[data-mini] .nav {
+    padding-block: 0.28rem;
+  }
+
+  .brand {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    font-size: var(--text-14);
+    font-weight: 500;
+    color: var(--ink-gray-60);
+  }
+
+  .links a {
+    position: relative;
+    white-space: nowrap;
+    transition: color 200ms var(--ease-out);
+  }
+
+  .links a:hover {
+    color: var(--ink-white);
+  }
+
+  .links a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -3px;
+    height: 1px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-io);
+  }
+
+  .links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 1.15rem;
+  }
+
+  .repo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-size: var(--text-13);
+    font-weight: 500;
+    color: var(--ink-gray-60);
+    white-space: nowrap;
+    transition: color 180ms var(--ease-out);
+  }
+
+  .repo-link:hover {
+    color: var(--ink-white);
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+
+  @media (max-width: 1020px) {
+    .links,
+    .repo-link {
+      display: none;
+    }
+
+    .nav {
+      position: relative;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 0.55rem;
+      padding: 0.36rem 0.42rem 0.36rem 0.75rem;
+    }
+
+    .mobile-menu {
+      display: block;
+    }
+
+    .mobile-menu summary {
+      display: grid;
+      place-items: center;
+      width: 2.35rem;
+      aspect-ratio: 1;
+      border: 1px solid var(--nav-line);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      list-style: none;
+      color: var(--ink-white);
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mobile-menu summary span,
+    .mobile-menu summary span::after {
+      width: 0.9rem;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: var(--radius-xs);
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .mobile-menu summary span {
+      transform: translateY(-0.18rem);
+    }
+
+    .mobile-menu summary span::after {
+      content: '';
+      display: block;
+      transform: translateY(0.36rem);
+    }
+
+    .mobile-menu[open] summary span {
+      transform: rotate(45deg);
+    }
+
+    .mobile-menu[open] summary span::after {
+      transform: rotate(-90deg);
+    }
+
+    .menu-panel {
+      position: absolute;
+      inset: calc(100% + 0.55rem) 0 auto;
+      padding: 0.65rem 1.25rem 0.9rem;
+      border: 1px solid var(--nav-line);
+      border-radius: var(--radius-control);
+      background: rgba(12, 12, 12, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72);
+      animation: menu-in 0.25s var(--ease-out) both;
+    }
+
+    .menu-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 0.75rem;
+      font-size: var(--text-15);
+      font-weight: 500;
+      color: var(--ink-gray-100);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .menu-links li:last-child a {
+      border-bottom: none;
+    }
+
+    .menu-link-external {
+      color: var(--ink-gray-60);
+    }
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.35rem);
+    }
+  }
+
+  @media (max-width: 400px) {
+    .actions :global(.pill-btn) {
+      font-size: var(--text-12);
+      padding: 0.42rem 0.45rem 0.42rem 0.85rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav,
+    .links a::after,
+    .mobile-menu summary span,
+    .mobile-menu summary span::after {
+      transition: none;
+    }
+
+    .menu-panel {
+      animation: none;
+    }
+  }
+</style>
